@@ -94,31 +94,31 @@
 
       <circle cx="40" cy="412" r="8" fill="#E7F4EC"/>
       <path d="M36,412 L39,415 L44,409" stroke="#2E7D52" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="56" y="416" font-size="13" font-weight="600" fill="#1E2421">หมูสับ</text>
+      <text x="56" y="416" font-size="13" font-weight="600" fill="#1E2421">🥩 หมูสับ</text>
       <text x="359" y="416" text-anchor="end" font-size="12" fill="#5C6660">200 กรัม</text>
       <line x1="34" y1="428" x2="359" y2="428" stroke="#F2EFE9" stroke-width="1"/>
 
       <circle cx="40" cy="443" r="8" fill="#E7F4EC"/>
       <path d="M36,443 L39,446 L44,440" stroke="#2E7D52" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="56" y="447" font-size="13" font-weight="600" fill="#1E2421">ไข่ไก่</text>
+      <text x="56" y="447" font-size="13" font-weight="600" fill="#1E2421">🥚 ไข่ไก่</text>
       <text x="359" y="447" text-anchor="end" font-size="12" fill="#5C6660">2 ฟอง</text>
       <line x1="34" y1="459" x2="359" y2="459" stroke="#F2EFE9" stroke-width="1"/>
 
       <circle cx="40" cy="474" r="8" fill="#E7F4EC"/>
       <path d="M36,474 L39,477 L44,471" stroke="#2E7D52" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="56" y="478" font-size="13" font-weight="600" fill="#1E2421">พริกขี้หนู + กระเทียม</text>
+      <text x="56" y="478" font-size="13" font-weight="600" fill="#1E2421">🌶️ 🧄 พริกขี้หนู + กระเทียม</text>
       <text x="359" y="478" text-anchor="end" font-size="12" fill="#5C6660">1 ช้อนโต๊ะ</text>
       <line x1="34" y1="490" x2="359" y2="490" stroke="#F2EFE9" stroke-width="1"/>
 
       <circle cx="40" cy="505" r="8" fill="#E7F4EC"/>
       <path d="M36,505 L39,508 L44,502" stroke="#2E7D52" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="56" y="509" font-size="13" font-weight="600" fill="#1E2421">ซอสหอยนางรม + น้ำปลา</text>
+      <text x="56" y="509" font-size="13" font-weight="600" fill="#1E2421">🫙 ซอสหอยนางรม + น้ำปลา</text>
       <text x="359" y="509" text-anchor="end" font-size="12" fill="#5C6660">2 ช้อนโต๊ะ</text>
       <line x1="34" y1="521" x2="359" y2="521" stroke="#F2EFE9" stroke-width="1"/>
 
       <!-- Missing ingredient + substitution tip -->
       <circle cx="40" cy="538" r="8" fill="#FFF1E6" stroke="#E87A24" stroke-width="1.2"/>
-      <text x="56" y="542" font-size="13" font-weight="600" fill="#1E2421">ใบกะเพรา</text>
+      <text x="56" y="542" font-size="13" font-weight="600" fill="#1E2421">🌿 ใบกะเพรา</text>
       <rect x="262" y="529" width="42" height="18" rx="9" fill="#FFF1E6"/>
       <text x="283" y="541" text-anchor="middle" font-size="10" font-weight="700" fill="#E87A24">ขาด</text>
       <text x="359" y="542" text-anchor="end" font-size="12" fill="#5C6660">1 กำมือ</text>

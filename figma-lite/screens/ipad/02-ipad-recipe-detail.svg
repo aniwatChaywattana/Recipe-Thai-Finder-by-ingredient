@@ -132,7 +132,7 @@
         <rect x="244" y="388" width="452" height="54" rx="12" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1"/>
         <rect x="258" y="403" width="24" height="24" rx="7" fill="#2E7D52"/>
         <path d="M264 415 l4 4 l8 -8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="294" y="413" font-size="13.5" font-weight="700" fill="#1E2421">หมูสับ</text>
+        <text x="294" y="413" font-size="13.5" font-weight="700" fill="#1E2421">🥩 หมูสับ</text>
         <text x="294" y="430" font-size="11.5" fill="#5C6660">200 กรัม</text>
         <rect x="620" y="403" width="62" height="24" rx="12" fill="#E7F4EC"/>
         <text x="651" y="419" text-anchor="middle" font-size="11" font-weight="700" fill="#2E7D52">มีแล้ว</text>
@@ -143,7 +143,7 @@
         <rect x="244" y="450" width="452" height="54" rx="12" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1"/>
         <rect x="258" y="465" width="24" height="24" rx="7" fill="#2E7D52"/>
         <path d="M264 477 l4 4 l8 -8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="294" y="475" font-size="13.5" font-weight="700" fill="#1E2421">ไข่ไก่ (ทำไข่ดาว)</text>
+        <text x="294" y="475" font-size="13.5" font-weight="700" fill="#1E2421">🥚 ไข่ไก่ (ทำไข่ดาว)</text>
         <text x="294" y="492" font-size="11.5" fill="#5C6660">2 ฟอง</text>
         <rect x="620" y="465" width="62" height="24" rx="12" fill="#E7F4EC"/>
         <text x="651" y="481" text-anchor="middle" font-size="11" font-weight="700" fill="#2E7D52">มีแล้ว</text>
@@ -154,7 +154,7 @@
         <rect x="244" y="512" width="452" height="54" rx="12" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1"/>
         <rect x="258" y="527" width="24" height="24" rx="7" fill="#2E7D52"/>
         <path d="M264 539 l4 4 l8 -8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="294" y="537" font-size="13.5" font-weight="700" fill="#1E2421">พริกขี้หนู + กระเทียมตำ</text>
+        <text x="294" y="537" font-size="13.5" font-weight="700" fill="#1E2421">🌶️🧄 พริกขี้หนู + กระเทียมตำ</text>
         <text x="294" y="554" font-size="11.5" fill="#5C6660">1.5 ช้อนโต๊ะ</text>
         <rect x="620" y="527" width="62" height="24" rx="12" fill="#E7F4EC"/>
         <text x="651" y="543" text-anchor="middle" font-size="11" font-weight="700" fill="#2E7D52">มีแล้ว</text>
@@ -165,7 +165,7 @@
         <rect x="244" y="574" width="452" height="54" rx="12" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1"/>
         <rect x="258" y="589" width="24" height="24" rx="7" fill="#2E7D52"/>
         <path d="M264 601 l4 4 l8 -8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="294" y="599" font-size="13.5" font-weight="700" fill="#1E2421">น้ำปลา + ซอสหอยนางรม</text>
+        <text x="294" y="599" font-size="13.5" font-weight="700" fill="#1E2421">🫙 น้ำปลา + ซอสหอยนางรม</text>
         <text x="294" y="616" font-size="11.5" fill="#5C6660">อย่างละ 1 ช้อนโต๊ะ</text>
         <rect x="620" y="589" width="62" height="24" rx="12" fill="#E7F4EC"/>
         <text x="651" y="605" text-anchor="middle" font-size="11" font-weight="700" fill="#2E7D52">มีแล้ว</text>
@@ -176,7 +176,7 @@
         <rect x="244" y="636" width="452" height="54" rx="12" fill="#FFFFFF" stroke="#E5E0D8" stroke-width="1"/>
         <rect x="258" y="651" width="24" height="24" rx="7" fill="#2E7D52"/>
         <path d="M264 663 l4 4 l8 -8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="294" y="661" font-size="13.5" font-weight="700" fill="#1E2421">น้ำมันพืช + น้ำตาลทราย</text>
+        <text x="294" y="661" font-size="13.5" font-weight="700" fill="#1E2421">🫙 น้ำมันพืช + น้ำตาลทราย</text>
         <text x="294" y="678" font-size="11.5" fill="#5C6660">เล็กน้อย</text>
         <rect x="620" y="651" width="62" height="24" rx="12" fill="#E7F4EC"/>
         <text x="651" y="667" text-anchor="middle" font-size="11" font-weight="700" fill="#2E7D52">มีแล้ว</text>
@@ -186,7 +186,7 @@
       <g id="ing-6-missing">
         <rect x="244" y="700" width="452" height="96" rx="12" fill="#FFF1E6" stroke="#E87A24" stroke-width="1.4"/>
         <rect x="258" y="714" width="24" height="24" rx="7" fill="#FFFFFF" stroke="#E87A24" stroke-width="1.5"/>
-        <text x="294" y="724" font-size="13.5" font-weight="700" fill="#1E2421">ใบกะเพราเด็ดใบ</text>
+        <text x="294" y="724" font-size="13.5" font-weight="700" fill="#1E2421">🌿 ใบกะเพราเด็ดใบ</text>
         <text x="294" y="741" font-size="11.5" fill="#5C6660">1 ถ้วย</text>
         <rect x="620" y="714" width="62" height="24" rx="12" fill="#E87A24"/>
         <text x="651" y="730" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">ขาด</text>

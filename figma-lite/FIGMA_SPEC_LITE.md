@@ -127,10 +127,23 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | `Nav/BottomTabBar` | Horizontal, Space Around | `12px 16px 24px`, gap `8px` | `activeTab`: `search` (`ค้นเมนู`), `fridge` (`ตู้เย็นฉัน`), `profile` (`โปรไฟล์`) · Height `84px`, Mobile 3-Tab |
 | `Nav/iPadSidebar` | Vertical, Hug/Fill | `24px 16px`, gap `8px` | `state`: `expanded (220px)` · `activeTab`: `search` (`ค้นเมนูจากของที่มี`), `fridge` (`ตู้เย็นของฉัน`), `profile` (`โปรไฟล์ & สูตรของฉัน`) |
-| `Chip/Ingredient` | Horizontal, Center | `8px 14px`, gap `6px`, radius `999px` | `state`: `default (#F2EFE9)`, `selected (#E7F4EC + #2E7D52 border)` |
+| `Chip/Ingredient` (Emoji Tile) | Horizontal/Grid, Center | `48 × 48 px` (Mobile Fridge), `44 × 44 px` (Quick Chips / iPad), radius `14px` | **Emoji-only tactile tile** (`23px–24px` emoji, ไม่มีข้อความในปุ่ม + `title` tooltip) · `state`: `default (#F2EFE9 / #E5E0D8)`, `selected (#E7F4EC + #2E7D52 border)` |
 | `Badge/MatchStatus` | Horizontal, Center | `4px 10px`, gap `4px`, radius `999px` | `type`: `full (#E7F4EC / #2E7D52)`, `missing (#FFF1E6 / #E87A24)` |
 | `Button/Primary` | Horizontal, Center | `14px 20px`, gap `8px`, radius `12px` | `variant`: `primary (#2E7D52)`, `accent (#E87A24)`, `secondary (#F2EFE9)` · `size`: `md (44px)` |
 | `Card/Recipe` | Vertical (Grid) / Horizontal (List) | `12px`, gap `10px`, radius `16px` | `isSaved`: boolean · `matchPercent`: text · `missingItems`: text · `substitutionTip`: text · `time`: text · `kcal`: text · `spice`: enum (ไม่มีราคา ฿ และไม่มี `+ แผนมื้อ`) |
+
+### 5.1 Emoji-First Ingredient Tile System & Emoji Mapping
+
+เพื่อให้การเลือกวัตถุดิบใน **ค้นเมนู (Quick Chips & iPad Split Pantry)** และ **ตู้เย็นฉัน (My Fridge Picker)** ทำได้รวดเร็วและลดความรกของตัวหนังสือ ตัวเลือกวัตถุดิบทั้งหมดจึงใช้ **Emoji-only Tactile Tiles** แทนคำข้อความ:
+- **รูปแบบปุ่ม:** กล่องสี่เหลี่ยมมุมมน (`48 × 48 px` ใน `ตู้เย็นฉัน` และ `44 × 44 px` ในแถบ Quick Chips / iPad Split Pantry, `border-radius: 13–14px`) วางอีโมจิขนาด `23px–24px` กึ่งกลางปุ่ม **ไม่มีข้อความกำกับในปุ่ม** พร้อม `title` และ `aria-label` สำหรับ Hover Tooltip เพื่อยืนยันชื่อวัตถุดิบ
+- **หน้ารายละเอียดสูตร (Recipe Detail):** แถวเช็กลิสต์วัตถุดิบยังคงแสดงชื่อและปริมาณชัดเจน พร้อมขึ้นต้นแต่ละแถวด้วยอีโมจิประจำวัตถุดิบนั้นๆ และ Badge สถานะ `มีแล้ว` / `ขาด`
+
+| หมวดหมู่ | วัตถุดิบ & อีโมจิเฉพาะตัว (Distinct Emoji Mapping) |
+| :--- | :--- |
+| **เนื้อสัตว์** | หมูสับ `🥩` · ไก่ `🍗` · กุ้ง `🍤` |
+| **ผักสมุนไพร** | กะเพรา `🌿` · กระเทียม `🧄` · พริก `🌶️` · คะน้า `🥬` · มะนาว `🍋` · มะละกอ `🥭` · ผักกาดขาว `🥗` · มันฝรั่ง `🥔` · เครื่องต้มยำ `🫚` |
+| **ไข่/เต้าหู้** | ไข่ไก่ `🥚` · เต้าหู้ `🧈` |
+| **เครื่องปรุงติดครัวไทย** | พริกแกงเขียวหวาน `🫙` · พริกแกงมัสมั่น `🍛` · กะทิ `🥥` · เส้นใหญ่ `🍜` · เส้นจันท์ `🍝` · วุ้นเส้น `🥢` · ข้าวคั่ว `🌾` · ถั่วลิสงคั่ว `🥜` |
 
 ---
 
