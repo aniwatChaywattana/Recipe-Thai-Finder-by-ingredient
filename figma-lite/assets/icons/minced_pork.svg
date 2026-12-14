@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Pork mound -->
+  <path d="M9 26 C9 15, 16 10, 24 10 C32 10, 39 15, 39 26 Z" fill="#F28585" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M12 24 C13 16, 18 12, 24 12 C28 12, 32 14, 34 18 C30 15, 22 15, 16 20 Z" fill="#FFB3B3" opacity="0.65"/>
+  <!-- Distinct minced pork granules -->
+  <circle cx="17" cy="21" r="2.2" fill="#E06363" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="24" cy="17" r="2.4" fill="#FA9E9E" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="30" cy="20" r="2.1" fill="#D95757" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="21" cy="24" r="2.3" fill="#FA9E9E" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="27" cy="24" r="2.0" fill="#E06363" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="14" cy="24" r="1.7" fill="#D95757" stroke="#3A281E" stroke-width="1.0"/>
+  <circle cx="34" cy="24" r="1.7" fill="#FA9E9E" stroke="#3A281E" stroke-width="1.0"/>
+  <!-- Small white bowl -->
+  <path d="M6 26 H42 C41 35, 34 40, 24 40 C14 40, 7 35, 6 26 Z" fill="#FFFFFF" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M9 29 C11 35, 17 38, 24 38 C31 38, 37 35, 39 29 C35 33, 29 35, 24 35 C19 35, 13 33, 9 29 Z" fill="#E6E1DA"/>
+  <rect x="17" y="40" width="14" height="3" rx="1.2" fill="#E6E1DA" stroke="#3A281E" stroke-width="1.6"/>
+</svg>

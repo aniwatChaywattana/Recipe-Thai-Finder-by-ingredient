@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Whole warm-beige egg -->
+  <path d="M16 7 C11 7, 7 15, 7 22 C7 27.5, 11 31, 16 31 C21 31, 25 27.5, 25 22 C25 15, 21 7, 16 7 Z" fill="#F2CEAA" stroke="#3A281E" stroke-width="1.8"/>
+  <path d="M13 11 C11 13, 10 17, 10 21" fill="none" stroke="#FFF4E6" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Sunny-side-up egg white -->
+  <path d="M17 26 C15 21, 20 17, 26 18 C32 19, 38 17, 41 22 C44 27, 42 35, 37 38 C32 41, 25 41, 20 39 C15 37, 13 31, 17 26 Z" fill="#FFFFFF" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M19 36 C24 39, 32 39, 37 36" fill="none" stroke="#E5E0D8" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Bright yellow yolk -->
+  <circle cx="29" cy="29" r="6.8" fill="#FFC124" stroke="#3A281E" stroke-width="1.7"/>
+  <path d="M26 26 C27.5 24.5, 30 24.5, 31.5 25.5" fill="none" stroke="#FFE787" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

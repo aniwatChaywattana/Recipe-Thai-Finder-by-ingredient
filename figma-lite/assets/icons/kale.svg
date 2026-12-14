@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Broad dark-green Chinese kale leaves -->
+  <path d="M22 25 C12 24, 7 18, 9 12 C11 8, 17 8, 22 13 Z" fill="#2F8A42" stroke="#3A281E" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M26 23 C36 22, 41 16, 39 10 C37 6, 31 6, 26 11 Z" fill="#2F8A42" stroke="#3A281E" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M24 22 C16 17, 15 9, 20 6 C24 4, 29 5, 31 10 C33 15, 29 20, 24 22 Z" fill="#3FA654" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Crisp thick light-green stem -->
+  <path d="M21 43 L22 20 L26 20 L27 43 C25 44, 23 44, 21 43 Z" fill="#9EE075" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Pale veins -->
+  <path d="M24 22 L24 10" fill="none" stroke="#B7EB96" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22 21 L13 14 M26 19 L35 12" fill="none" stroke="#B7EB96" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

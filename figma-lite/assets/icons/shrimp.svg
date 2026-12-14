@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Feelers / antennae -->
+  <path d="M31 11 C36 6, 41 6, 44 9" fill="none" stroke="#D9541E" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M32 13 C38 10, 42 11, 44 15" fill="none" stroke="#D9541E" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Tail fan -->
+  <path d="M24 36 L17 42 C16 39, 17 36, 20 35 Z" fill="#FF6B2B" stroke="#3A281E" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M26 36 L24 44 C21.5 42, 21.5 39, 23 36 Z" fill="#FF8C4D" stroke="#3A281E" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Curved shrimp body -->
+  <path d="M32 11 C25 7, 14 9, 10 17 C6 25, 9 34, 17 37 C21 38.5, 25 38, 27 36 C25 33, 21 32, 18 30 C15 28, 14 23, 17 19 C20 15, 26 15, 30 18 C33 20, 35 17, 34 14 C33.5 12.5, 33 11.5, 32 11 Z" fill="#FF7F3F" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Segment lines -->
+  <path d="M16 11 C17 14, 19 16, 21 17" fill="none" stroke="#3A281E" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M10 18 C12 19.5, 14.5 20.5, 16.5 21" fill="none" stroke="#3A281E" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M9 26 C11.5 26.5, 14 26.5, 15.5 26" fill="none" stroke="#3A281E" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M13 33.5 C15.5 33, 17.5 32, 18.5 30.5" fill="none" stroke="#3A281E" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Highlight & eye -->
+  <path d="M20 10.5 C15 11.5, 12 14.5, 11 18" fill="none" stroke="#FFC299" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="30" cy="13.5" r="1.4" fill="#2A1C16"/>
+  <circle cx="30.4" cy="13.1" r="0.45" fill="#FFFFFF"/>
+</svg>

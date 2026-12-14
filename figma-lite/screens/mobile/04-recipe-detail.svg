@@ -94,31 +94,112 @@
 
       <circle cx="40" cy="412" r="8" fill="#E7F4EC"/>
       <path d="M36,412 L39,415 L44,409" stroke="#2E7D52" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="56" y="416" font-size="13" font-weight="600" fill="#1E2421">🥩 หมูสับ</text>
+      <g transform="translate(56,402) scale(0.38)">
+        <!-- Pork mound -->
+  <path d="M9 26 C9 15, 16 10, 24 10 C32 10, 39 15, 39 26 Z" fill="#F28585" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M12 24 C13 16, 18 12, 24 12 C28 12, 32 14, 34 18 C30 15, 22 15, 16 20 Z" fill="#FFB3B3" opacity="0.65"/>
+  <!-- Distinct minced pork granules -->
+  <circle cx="17" cy="21" r="2.2" fill="#E06363" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="24" cy="17" r="2.4" fill="#FA9E9E" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="30" cy="20" r="2.1" fill="#D95757" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="21" cy="24" r="2.3" fill="#FA9E9E" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="27" cy="24" r="2.0" fill="#E06363" stroke="#3A281E" stroke-width="1.1"/>
+  <circle cx="14" cy="24" r="1.7" fill="#D95757" stroke="#3A281E" stroke-width="1.0"/>
+  <circle cx="34" cy="24" r="1.7" fill="#FA9E9E" stroke="#3A281E" stroke-width="1.0"/>
+  <!-- Small white bowl -->
+  <path d="M6 26 H42 C41 35, 34 40, 24 40 C14 40, 7 35, 6 26 Z" fill="#FFFFFF" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M9 29 C11 35, 17 38, 24 38 C31 38, 37 35, 39 29 C35 33, 29 35, 24 35 C19 35, 13 33, 9 29 Z" fill="#E6E1DA"/>
+  <rect x="17" y="40" width="14" height="3" rx="1.2" fill="#E6E1DA" stroke="#3A281E" stroke-width="1.6"/>
+      </g>
+      <text x="78" y="416" font-size="13" font-weight="600" fill="#1E2421">หมูสับ</text>
       <text x="359" y="416" text-anchor="end" font-size="12" fill="#5C6660">200 กรัม</text>
       <line x1="34" y1="428" x2="359" y2="428" stroke="#F2EFE9" stroke-width="1"/>
 
       <circle cx="40" cy="443" r="8" fill="#E7F4EC"/>
       <path d="M36,443 L39,446 L44,440" stroke="#2E7D52" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="56" y="447" font-size="13" font-weight="600" fill="#1E2421">🥚 ไข่ไก่</text>
+      <g transform="translate(56,433) scale(0.38)">
+        <!-- Whole warm-beige egg -->
+  <path d="M16 7 C11 7, 7 15, 7 22 C7 27.5, 11 31, 16 31 C21 31, 25 27.5, 25 22 C25 15, 21 7, 16 7 Z" fill="#F2CEAA" stroke="#3A281E" stroke-width="1.8"/>
+  <path d="M13 11 C11 13, 10 17, 10 21" fill="none" stroke="#FFF4E6" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Sunny-side-up egg white -->
+  <path d="M17 26 C15 21, 20 17, 26 18 C32 19, 38 17, 41 22 C44 27, 42 35, 37 38 C32 41, 25 41, 20 39 C15 37, 13 31, 17 26 Z" fill="#FFFFFF" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M19 36 C24 39, 32 39, 37 36" fill="none" stroke="#E5E0D8" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Bright yellow yolk -->
+  <circle cx="29" cy="29" r="6.8" fill="#FFC124" stroke="#3A281E" stroke-width="1.7"/>
+  <path d="M26 26 C27.5 24.5, 30 24.5, 31.5 25.5" fill="none" stroke="#FFE787" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <text x="78" y="447" font-size="13" font-weight="600" fill="#1E2421">ไข่ไก่</text>
       <text x="359" y="447" text-anchor="end" font-size="12" fill="#5C6660">2 ฟอง</text>
       <line x1="34" y1="459" x2="359" y2="459" stroke="#F2EFE9" stroke-width="1"/>
 
       <circle cx="40" cy="474" r="8" fill="#E7F4EC"/>
       <path d="M36,474 L39,477 L44,471" stroke="#2E7D52" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="56" y="478" font-size="13" font-weight="600" fill="#1E2421">🌶️ 🧄 พริกขี้หนู + กระเทียม</text>
+      <g transform="translate(56,464) scale(0.38)">
+        <!-- Green bird's eye chili (back) -->
+  <path d="M14 14 C18 22, 25 32, 36 39 C37 39.5, 37.5 38.5, 36.5 37.5 C29 29, 23 20, 18 12 Z" fill="#4BB543" stroke="#3A281E" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M18 12 C16 10, 13 10, 11 11 C12 12.5, 13 14, 14 14 Z" fill="#2D7A27" stroke="#3A281E" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M12 10 L9 7" fill="none" stroke="#2D7A27" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Red bird's eye chili (front) -->
+  <path d="M34 14 C30 22, 23 32, 12 39 C11 39.5, 10.5 38.5, 11.5 37.5 C19 29, 25 20, 30 12 Z" fill="#E83838" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M30 12 C32 10, 35 10, 37 11 C36 12.5, 35 14, 34 14 Z" fill="#3D9943" stroke="#3A281E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M36 10 L39 7" fill="none" stroke="#3D9943" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Glossy highlight on red chili -->
+  <path d="M29 17 C26 23, 22 28, 17 33" fill="none" stroke="#FF8F8F" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(76,464) scale(0.38)">
+        <!-- Root tuft -->
+  <path d="M21 40 L20 43 M24 40 L24 44 M27 40 L28 43" fill="none" stroke="#A6896B" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Garlic bulb -->
+  <path d="M24 6 C23 9, 21 12, 18 15 C11 19, 8 26, 9 33 C10 38, 16 41, 24 41 C32 41, 38 38, 39 33 C40 26, 37 19, 30 15 C27 12, 25 9, 24 6 Z" fill="#FAF2E1" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Clove segment lines -->
+  <path d="M24 12 C21 18, 20 30, 22 40" fill="none" stroke="#D4BFA0" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M24 12 C27 18, 28 30, 26 40" fill="none" stroke="#D4BFA0" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M18 16 C14 21, 13 30, 15 38" fill="none" stroke="#D4BFA0" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M30 16 C34 21, 35 30, 33 38" fill="none" stroke="#D4BFA0" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Soft highlight -->
+  <path d="M14 23 C13 27, 13 31, 14 34" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <text x="98" y="478" font-size="13" font-weight="600" fill="#1E2421">พริกขี้หนู + กระเทียม</text>
       <text x="359" y="478" text-anchor="end" font-size="12" fill="#5C6660">1 ช้อนโต๊ะ</text>
       <line x1="34" y1="490" x2="359" y2="490" stroke="#F2EFE9" stroke-width="1"/>
 
       <circle cx="40" cy="505" r="8" fill="#E7F4EC"/>
       <path d="M36,505 L39,508 L44,502" stroke="#2E7D52" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="56" y="509" font-size="13" font-weight="600" fill="#1E2421">🫙 ซอสหอยนางรม + น้ำปลา</text>
+      <g transform="translate(56,495) scale(0.38)">
+        <!-- Red cap -->
+  <rect x="20" y="5" width="8" height="4.5" rx="1.2" fill="#D93829" stroke="#3A281E" stroke-width="1.6"/>
+  <!-- Dark brown bottle -->
+  <path d="M21 9.5 L27 9.5 L27.5 14 C31.5 16, 33.5 19, 33.5 23 L33.5 40 C33.5 42, 32 43, 30 43 L18 43 C16 43, 14.5 42, 14.5 40 L14.5 23 C14.5 19, 16.5 16, 20.5 14 Z" fill="#4A2919" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Bottle highlight -->
+  <path d="M17 21 L17 39" fill="none" stroke="#7A4C35" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Gold label -->
+  <rect x="16.5" y="23" width="15" height="13" rx="1.2" fill="#F2B738" stroke="#3A281E" stroke-width="1.4"/>
+  <rect x="18.5" y="25.5" width="11" height="8" rx="0.8" fill="#FFF3C4" stroke="#B87D14" stroke-width="1.1"/>
+  <circle cx="24" cy="29.5" r="2.2" fill="#C78A18"/>
+      </g>
+      <text x="78" y="509" font-size="13" font-weight="600" fill="#1E2421">ซอสหอยนางรม + น้ำปลา</text>
       <text x="359" y="509" text-anchor="end" font-size="12" fill="#5C6660">2 ช้อนโต๊ะ</text>
       <line x1="34" y1="521" x2="359" y2="521" stroke="#F2EFE9" stroke-width="1"/>
 
       <!-- Missing ingredient + substitution tip -->
       <circle cx="40" cy="538" r="8" fill="#FFF1E6" stroke="#E87A24" stroke-width="1.2"/>
-      <text x="56" y="542" font-size="13" font-weight="600" fill="#1E2421">🌿 ใบกะเพรา</text>
+      <g transform="translate(56,528) scale(0.38)">
+        <!-- Purple-red holy basil stem -->
+  <path d="M24 43 L24 22" fill="none" stroke="#8E3B68" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M24 32 L15 26" fill="none" stroke="#8E3B68" stroke-width="2" stroke-linecap="round"/>
+  <path d="M24 30 L33 25" fill="none" stroke="#8E3B68" stroke-width="2" stroke-linecap="round"/>
+  <!-- Left serrated basil leaf -->
+  <path d="M16 27 C11 27, 6 24, 6 19 C7 17, 9 16, 10 14 C12 14, 15 15, 17 18 C19 21, 18 25, 16 27 Z" fill="#46AD53" stroke="#3A281E" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M15 25 L10 17" fill="none" stroke="#2B7534" stroke-width="1.3" stroke-linecap="round"/>
+  <!-- Right serrated basil leaf -->
+  <path d="M32 26 C37 26, 42 23, 42 18 C41 16, 39 15, 38 13 C36 13, 33 14, 31 17 C29 20, 30 24, 32 26 Z" fill="#46AD53" stroke="#3A281E" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M33 24 L38 16" fill="none" stroke="#2B7534" stroke-width="1.3" stroke-linecap="round"/>
+  <!-- Top center serrated basil leaf -->
+  <path d="M24 24 C19 23, 17 18, 18 14 C19 12, 20 10, 21 8 C22.5 6.5, 24 5, 24 5 C24 5, 25.5 6.5, 27 8 C28 10, 29 12, 30 14 C31 18, 29 23, 24 24 Z" fill="#5CC468" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M24 22 L24 9" fill="none" stroke="#2B7534" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M24 16 L20 13 M24 14 L28 11" fill="none" stroke="#2B7534" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+      <text x="78" y="542" font-size="13" font-weight="600" fill="#1E2421">ใบกะเพรา</text>
       <rect x="262" y="529" width="42" height="18" rx="9" fill="#FFF1E6"/>
       <text x="283" y="541" text-anchor="middle" font-size="10" font-weight="700" fill="#E87A24">ขาด</text>
       <text x="359" y="542" text-anchor="end" font-size="12" fill="#5C6660">1 กำมือ</text>
