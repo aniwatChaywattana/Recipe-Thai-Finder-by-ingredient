@@ -1,0 +1,28 @@
+{
+  "size": 128,
+  "format": "png",
+  "icons": {
+    "minced_pork": "assets/icons-3d/minced_pork.png",
+    "chicken": "assets/icons-3d/chicken.png",
+    "shrimp": "assets/icons-3d/shrimp.png",
+    "fish": "assets/icons-3d/fish.png",
+    "squid": "assets/icons-3d/squid.png",
+    "egg": "assets/icons-3d/egg.png",
+    "basil": "assets/icons-3d/basil.png",
+    "garlic": "assets/icons-3d/garlic.png",
+    "chili": "assets/icons-3d/chili.png",
+    "kale": "assets/icons-3d/kale.png",
+    "lime": "assets/icons-3d/lime.png",
+    "shallot": "assets/icons-3d/shallot.png",
+    "tomato": "assets/icons-3d/tomato.png",
+    "tofu": "assets/icons-3d/tofu.png",
+    "noodles": "assets/icons-3d/noodles.png",
+    "fish_sauce": "assets/icons-3d/fish_sauce.png",
+    "curry_paste": "assets/icons-3d/curry_paste.png",
+    "coconut_milk": "assets/icons-3d/coconut_milk.png",
+    "oyster_sauce": "assets/icons-3d/oyster_sauce.png",
+    "oil": "assets/icons-3d/oil.png",
+    "palm_sugar": "assets/icons-3d/palm_sugar.png",
+    "lemongrass": "assets/icons-3d/lemongrass.png"
+  }
+}

@@ -127,24 +127,24 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | `Nav/BottomTabBar` | Horizontal, Space Around | `12px 16px 24px`, gap `8px` | `activeTab`: `search` (`ค้นเมนู`), `fridge` (`ตู้เย็นฉัน`), `profile` (`โปรไฟล์` — ใช้ไอคอน `nav-profile` รูปหัว+ไหล่ผู้ใช้) · Height `84px`, Mobile 3-Tab |
 | `Nav/iPadSidebar` | Vertical, Hug/Fill | `24px 16px`, gap `8px` | `state`: `expanded (220px)` · `activeTab`: `search` (`ค้นเมนูจากของที่มี`), `fridge` (`ตู้เย็นของฉัน`), `profile` (`โปรไฟล์ & สูตรของฉัน` — ไอคอน `nav-profile` รูปหัว+ไหล่ผู้ใช้) |
-| `Chip/Ingredient` (Vector Icon Tile) | Horizontal/Grid, Center | `48 × 48 px` (Mobile Fridge), `44 × 44 px` (Quick Chips / iPad), radius `14px` | **Icon-only tactile tile** (Custom Vector SVG `48 × 48` จาก `figma-lite/assets/icons/*.svg` แสดงผลที่ `25px–28px`, ไม่มีข้อความในปุ่ม + `title` tooltip) · `state`: `default (#F2EFE9 / #E5E0D8)`, `selected (#E7F4EC + #2E7D52 border)` |
+| `Chip/Ingredient` (3D Glossy Emoji Tile) | Horizontal/Grid, Center | `48 × 48 px` (Mobile Fridge), `44 × 44 px` (Quick Chips / iPad), radius `14px` | **Icon-only tactile tile** (3D Glossy Ingredient PNG `128 × 128` จาก `figma-lite/assets/icons-3d/<id>.png` แสดงผลที่ `30–34px`, `object-fit: contain`, subtle drop-shadow, ไม่มีข้อความในปุ่ม + `title` tooltip) · `state`: `default (#F2EFE9 / #E5E0D8)`, `selected (#E7F4EC + #2E7D52 border)` |
 | `Badge/MatchStatus` | Horizontal, Center | `4px 10px`, gap `4px`, radius `999px` | `type`: `full (#E7F4EC / #2E7D52)`, `missing (#FFF1E6 / #E87A24)` |
 | `Button/Primary` | Horizontal, Center | `14px 20px`, gap `8px`, radius `12px` | `variant`: `primary (#2E7D52)`, `accent (#E87A24)`, `secondary (#F2EFE9)` · `size`: `md (44px)` |
 | `Card/Recipe` | Vertical (Grid) / Horizontal (List) | `12px`, gap `10px`, radius `16px` | `isSaved`: boolean · `matchPercent`: text · `missingItems`: text · `substitutionTip`: text · `time`: text · `kcal`: text · `spice`: enum (ไม่มีราคา ฿ และไม่มี `+ แผนมื้อ`) |
 
-### 5.1 Custom Vector Thai Ingredient Icon System (22 Icons) & `nav-profile` Icon
+### 5.1 3D Glossy Ingredient Emojis (22 PNG Icons) & `nav-profile` Icon
 
-เพื่อให้การเลือกวัตถุดิบใน **ค้นเมนู (Quick Chips & iPad Split Pantry)**, **ตู้เย็นฉัน (My Fridge Picker)** และ **หน้ารายละเอียดสูตร (Recipe Detail)** คมชัดและไม่ขึ้นกับฟอนต์อีโมจิของแต่ละระบบปฏิบัติการ จึงใช้ชุด **Custom Vector SVG Icons (`48 × 48`, `viewBox="0 0 48 48"`)** จำนวน 22 ไอคอนจาก [`figma-lite/assets/icons/manifest.json`](./assets/icons/manifest.json) แทนที่ Unicode Emoji:
-- **รูปแบบปุ่ม (Icon-only Tactile Tile):** กล่องสี่เหลี่ยมมุมมน (`48 × 48 px` ใน `ตู้เย็นฉัน` และ `44 × 44 px` ในแถบ Quick Chips / iPad Split Pantry, `border-radius: 13–14px`) วาง SVG เวกเตอร์ขนาด `25px–28px` กึ่งกลางปุ่ม **ไม่มีข้อความกำกับในปุ่ม** พร้อม `title` และ `aria-label` สำหรับ Hover Tooltip เพื่อยืนยันชื่อวัตถุดิบ (ใน `prototype-preview.html` ฝังอยู่ในแผนที่ `INGREDIENT_ICONS` และใน Figma Artboards ฝังเป็น `<g transform="translate(...) scale(...)">`)
-- **หน้ารายละเอียดสูตร (Recipe Detail):** แถวเช็กลิสต์วัตถุดิบแสดงไอคอนเวกเตอร์ขนาด `22 × 22 px` นำหน้าชื่อวัตถุดิบและปริมาณชัดเจน พร้อม Badge สถานะ `มีแล้ว` / `ขาด`
-- **Navigation Profile Icon (`nav-profile`):** แท็บ `โปรไฟล์` (Mobile Bottom Nav) และ `โปรไฟล์ & สูตรของฉัน` (iPad Sidebar) ใช้ไอคอน **User Profile** (วงกลมศีรษะ + เส้นโค้งช่วงไหล่, `id="nav-profile"`) สี `#2E7D52` (พร้อม fill อ่อน) เมื่อ Active และ `#5C6660` เมื่อ Inactive แทนที่ไอคอนบุ๊กมาร์ก/อีโมจิเดิม
+เพื่อให้การเลือกวัตถุดิบใน **ค้นเมนู (Quick Chips & iPad Split Pantry)**, **ตู้เย็นฉัน (My Fridge Picker)** และ **หน้ารายละเอียดสูตร (Recipe Detail)** ดูมีมิติ น่าสัมผัส และสม่ำเสมอข้ามแพลตฟอร์ม จึงใช้ชุด **3D Glossy Ingredient Emojis (`128 × 128 px`, PNG)** จำนวน 22 ไอคอนจาก [`figma-lite/assets/icons-3d/manifest.json`](./assets/icons-3d/manifest.json) (`figma-lite/assets/icons-3d/*.png`):
+- **รูปแบบปุ่ม (Icon-only Tactile Tile):** กล่องสี่เหลี่ยมมุมมน (`48 × 48 px` ใน `ตู้เย็นฉัน` และ `44 × 44 px` ในแถบ Quick Chips / iPad Split Pantry, `border-radius: 13–14px`) วาง `<img src="./assets/icons-3d/<id>.png" class="ing-3d-icon">` ขนาด `34 × 34 px` (หรือ `30 × 30 px` ในแบบ compact) ด้วย `object-fit: contain` และเงาอ่อน (`drop-shadow`) กึ่งกลางปุ่ม **ไม่มีข้อความกำกับในปุ่ม** พร้อม `title` และ `aria-label` สำหรับ Hover Tooltip เพื่อยืนยันชื่อวัตถุดิบ
+- **หน้ารายละเอียดสูตร (Recipe Detail):** แถวเช็กลิสต์วัตถุดิบแสดง 3D Glossy PNG ขนาด `20 × 20 px` นำหน้าชื่อวัตถุดิบและปริมาณชัดเจน พร้อม Badge สถานะ `มีแล้ว` / `ขาด`
+- **Navigation Profile Icon (`nav-profile`):** แท็บ `โปรไฟล์` (Mobile Bottom Nav) และ `โปรไฟล์ & สูตรของฉัน` (iPad Sidebar) ยังคงใช้ไอคอน Inline SVG **User Profile** (วงกลมศีรษะ + เส้นโค้งช่วงไหล่, `id="nav-profile"`) สี `#2E7D52` (พร้อม fill อ่อน) เมื่อ Active และ `#5C6660` เมื่อ Inactive
 
-| หมวดหมู่ (`manifest.json`) | ไฟล์ไอคอน SVG (`figma-lite/assets/icons/*.svg`) |
+| หมวดหมู่ (`icons-3d/manifest.json`) | ไฟล์ไอคอน 3D PNG (`figma-lite/assets/icons-3d/*.png`) |
 | :--- | :--- |
-| **เนื้อสัตว์ & อาหารทะเล** | `minced_pork.svg` (หมูสับ) · `chicken.svg` (ไก่) · `shrimp.svg` (กุ้ง) · `fish.svg` (ปลา) · `squid.svg` (หมึก) |
-| **โปรตีน & เส้น** | `egg.svg` (ไข่ไก่) · `tofu.svg` (เต้าหู้ไข่) · `noodles.svg` (เส้น/วุ้นเส้น) |
-| **ผัก & สมุนไพรไทย** | `basil.svg` (ใบกะเพรา) · `garlic.svg` (กระเทียม) · `chili.svg` (พริกขี้หนู) · `kale.svg` (คะน้า) · `lime.svg` (มะนาว) · `shallot.svg` (หอมแดง) · `tomato.svg` (มะเขือเทศ) · `lemongrass.svg` (ข่า/ตะไคร้) |
-| **เครื่องปรุง & กะทิ** | `fish_sauce.svg` (น้ำปลา) · `curry_paste.svg` (พริกแกง) · `coconut_milk.svg` (กะทิ) · `oyster_sauce.svg` (ซอสหอย/ซีอิ๊ว) · `oil.svg` (น้ำมันพืช) · `palm_sugar.svg` (น้ำตาลปี๊บ) |
+| **เนื้อสัตว์ & อาหารทะเล** | `minced_pork.png` (หมูสับ) · `chicken.png` (ไก่) · `shrimp.png` (กุ้ง) · `fish.png` (ปลา) · `squid.png` (หมึก) |
+| **โปรตีน & เส้น** | `egg.png` (ไข่ไก่) · `tofu.png` (เต้าหู้ไข่) · `noodles.png` (เส้น/วุ้นเส้น) |
+| **ผัก & สมุนไพรไทย** | `basil.png` (ใบกะเพรา) · `garlic.png` (กระเทียม) · `chili.png` (พริกขี้หนู) · `kale.png` (คะน้า) · `lime.png` (มะนาว) · `shallot.png` (หอมแดง) · `tomato.png` (มะเขือเทศ) · `lemongrass.png` (ข่า/ตะไคร้) |
+| **เครื่องปรุง & กะทิ** | `fish_sauce.png` (น้ำปลา) · `curry_paste.png` (พริกแกง) · `coconut_milk.png` (กะทิ) · `oyster_sauce.png` (ซอสหอย/ซีอิ๊ว) · `oil.png` (น้ำมันพืช) · `palm_sugar.png` (น้ำตาลปี๊บ) |
 
 ---
 
