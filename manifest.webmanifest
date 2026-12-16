@@ -1,0 +1,9 @@
+{
+  "name": "Recipe-Thai-Finder-by-ingredient",
+  "short_name": "ThaiFridge",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#2E7D52",
+  "lang": "th"
+}
