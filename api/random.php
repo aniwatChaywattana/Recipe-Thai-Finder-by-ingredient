@@ -24,7 +24,11 @@ try {
         ]);
     }
 
-    $recipe['steps'] = json_decode((string) $recipe['steps_json'], true) ?: [];
+    $recipe['id'] = (int) $recipe['id'];
+    $recipe['prep_minutes'] = (int) ($recipe['prep_minutes'] ?? 0);
+    $recipe['calories'] = (int) ($recipe['calories'] ?? 0);
+    $recipe['servings'] = (int) ($recipe['servings'] ?? 2);
+    $recipe['steps'] = json_decode((string) ($recipe['steps_json'] ?? '[]'), true) ?: [];
     unset($recipe['steps_json']);
 
     json_response([
@@ -33,5 +37,5 @@ try {
         'recipe' => $recipe,
     ]);
 } catch (Throwable $e) {
-    json_response(['ok' => false, 'error' => 'ไม่สามารถสุ่มเมนูได้'], 500);
+    json_response(['ok' => false, 'db_connected' => true, 'error' => 'ไม่สามารถสุ่มเมนูได้'], 500);
 }

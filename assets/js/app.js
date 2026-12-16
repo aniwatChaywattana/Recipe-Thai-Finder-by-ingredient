@@ -1,29 +1,16 @@
 (() => {
-  const state = {
-    activeTab: 'discover',
-    profileSubTab: 'saved',
-    ingredients: [],
-    iconsReady: [],
-    selectedIds: new Set(),
-    spice: 'all',
-    appliance: 'all',
-    query: '',
-    exactMatches: [],
-    nearMatches: [],
-    profile: {
-      display_name: 'เชฟประจำบ้าน',
-      default_spice: 'all',
-      appliances: ['pan', 'airfryer', 'microwave'],
-    },
-    savedRecipes: [],
-    cookingHistory: [],
-    dbConnected: false,
+  'use strict';
+
+  const STORAGE_KEYS = {
+    PROFILE: 'rtf_mobile_lite_profile_v1',
   };
 
+  const CATEGORY_ORDER = ['meat', 'veg', 'egg_tofu', 'pantry'];
+
   const CATEGORY_LABELS = {
-    meat: 'เนื้อสัตว์และอาหารทะเล',
-    veg: 'ผักและสมุนไพรไทย',
-    egg_tofu: 'ไข่ เต้าหู้ และเส้น',
+    meat: 'เนื้อสัตว์',
+    veg: 'ผักและสมุนไพร',
+    egg_tofu: 'ไข่ / เต้าหู้',
     pantry: 'เครื่องปรุงติดครัวไทย',
   };
 
@@ -32,10 +19,125 @@
     mild: 'เผ็ดน้อย',
     medium: 'เผ็ดกลาง',
     hot: 'เผ็ดมาก',
+    all: 'ทุกระดับความเผ็ด',
   };
 
-  const $ = (sel) => document.querySelector(sel);
-  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const APPLIANCE_LABELS = {
+    pan: 'กระทะ',
+    airfryer: 'หม้อทอดไร้น้ำมัน',
+    microwave: 'ไมโครเวฟ',
+    all: 'ทุกอุปกรณ์',
+  };
+
+  const APPLIANCE_SHORT_LABELS = {
+    pan: 'กระทะ',
+    airfryer: 'หม้อทอด',
+    microwave: 'ไมโครเวฟ',
+  };
+
+  const TIME_LABELS = {
+    '15': '≤ 15 นาที',
+    '30': '≤ 30 นาที',
+    all: 'ไม่จำกัด',
+  };
+
+  // Fallback catalog of all 22 Figma Mobile Lite 3D icons in exact category order
+  const FALLBACK_ICONS_READY = [
+    { slug: 'minced_pork', thai_name: 'หมูสับ', category_slug: 'meat', icon_path: 'assets/icons-3d/minced_pork.png', is_pantry_staple: 0 },
+    { slug: 'chicken', thai_name: 'ไก่', category_slug: 'meat', icon_path: 'assets/icons-3d/chicken.png', is_pantry_staple: 0 },
+    { slug: 'shrimp', thai_name: 'กุ้ง', category_slug: 'meat', icon_path: 'assets/icons-3d/shrimp.png', is_pantry_staple: 0 },
+    { slug: 'fish', thai_name: 'ปลา', category_slug: 'meat', icon_path: 'assets/icons-3d/fish.png', is_pantry_staple: 0 },
+    { slug: 'squid', thai_name: 'หมึก', category_slug: 'meat', icon_path: 'assets/icons-3d/squid.png', is_pantry_staple: 0 },
+    { slug: 'basil', thai_name: 'ใบกะเพรา', category_slug: 'veg', icon_path: 'assets/icons-3d/basil.png', is_pantry_staple: 0 },
+    { slug: 'garlic', thai_name: 'กระเทียม', category_slug: 'veg', icon_path: 'assets/icons-3d/garlic.png', is_pantry_staple: 0 },
+    { slug: 'chili', thai_name: 'พริกขี้หนู', category_slug: 'veg', icon_path: 'assets/icons-3d/chili.png', is_pantry_staple: 0 },
+    { slug: 'kale', thai_name: 'คะน้า', category_slug: 'veg', icon_path: 'assets/icons-3d/kale.png', is_pantry_staple: 0 },
+    { slug: 'lime', thai_name: 'มะนาว', category_slug: 'veg', icon_path: 'assets/icons-3d/lime.png', is_pantry_staple: 0 },
+    { slug: 'shallot', thai_name: 'หอมแดง', category_slug: 'veg', icon_path: 'assets/icons-3d/shallot.png', is_pantry_staple: 0 },
+    { slug: 'tomato', thai_name: 'มะเขือเทศ', category_slug: 'veg', icon_path: 'assets/icons-3d/tomato.png', is_pantry_staple: 0 },
+    { slug: 'egg', thai_name: 'ไข่ไก่', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/egg.png', is_pantry_staple: 0 },
+    { slug: 'tofu', thai_name: 'เต้าหู้ไข่', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/tofu.png', is_pantry_staple: 0 },
+    { slug: 'noodles', thai_name: 'เส้น/วุ้นเส้น', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/noodles.png', is_pantry_staple: 0 },
+    { slug: 'fish_sauce', thai_name: 'น้ำปลา', category_slug: 'pantry', icon_path: 'assets/icons-3d/fish_sauce.png', is_pantry_staple: 1 },
+    { slug: 'curry_paste', thai_name: 'พริกแกง', category_slug: 'pantry', icon_path: 'assets/icons-3d/curry_paste.png', is_pantry_staple: 1 },
+    { slug: 'coconut_milk', thai_name: 'กะทิ', category_slug: 'pantry', icon_path: 'assets/icons-3d/coconut_milk.png', is_pantry_staple: 1 },
+    { slug: 'oyster_sauce', thai_name: 'ซอสหอย', category_slug: 'pantry', icon_path: 'assets/icons-3d/oyster_sauce.png', is_pantry_staple: 1 },
+    { slug: 'oil', thai_name: 'น้ำมันพืช', category_slug: 'pantry', icon_path: 'assets/icons-3d/oil.png', is_pantry_staple: 1 },
+    { slug: 'palm_sugar', thai_name: 'น้ำตาลปี๊บ', category_slug: 'pantry', icon_path: 'assets/icons-3d/palm_sugar.png', is_pantry_staple: 1 },
+    { slug: 'lemongrass', thai_name: 'ข่า/ตะไคร้', category_slug: 'pantry', icon_path: 'assets/icons-3d/lemongrass.png', is_pantry_staple: 0 },
+  ];
+
+  const DEFAULT_PREVIEW_SLUGS = ['minced_pork', 'basil', 'egg', 'chili'];
+
+  const DEFAULT_PROFILE = {
+    id: 1,
+    display_name: 'คุณอนิวัฒน์ · เชฟประจำบ้าน',
+    default_spice: 'medium',
+    allergies: ['ไม่ทานเนื้อวัว'],
+    appliances: ['pan', 'airfryer'],
+  };
+
+  const state = {
+    activeView: 'home',
+    previousView: 'home',
+    profileSubTab: 'saved',
+    dbConnected: false,
+    ingredientsSource: 'icons', // 'db' | 'icons'
+    catalog: [],
+    catalogByKey: new Map(),
+    selectedKeys: new Set(),
+    appliance: 'pan',
+    spice: 'medium',
+    maxTime: '15',
+    sort: 'match',
+    query: '',
+    exactMatches: [],
+    nearMatches: [],
+    currentDetail: null,
+    currentServings: 2,
+    detailCookedJustNow: false,
+    profile: { ...DEFAULT_PROFILE },
+    savedRecipes: [],
+    cookingHistory: [],
+    savedRecipeIds: new Set(),
+    recipesRequestSeq: 0,
+    searchDebounceTimer: null,
+  };
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  // ---------------------------------------------------------------------------
+  // Utilities
+  // ---------------------------------------------------------------------------
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normalizeIconPath(rawPath, slug) {
+    const cleanSlug = String(slug || 'minced_pork').trim();
+    if (!rawPath || typeof rawPath !== 'string') {
+      return `./assets/icons-3d/${cleanSlug}.png`;
+    }
+    const trimmed = rawPath.trim();
+    if (/^(https?:)?\/\//i.test(trimmed) || trimmed.startsWith('./') || trimmed.startsWith('/') || trimmed.startsWith('data:')) {
+      return trimmed;
+    }
+    return `./${trimmed.replace(/^\.?\//, '')}`;
+  }
+
+  function normalizeRecipeImage(url) {
+    if (!url || typeof url !== 'string' || !url.trim()) {
+      return './assets/icons-3d/minced_pork.png';
+    }
+    return url.trim();
+  }
 
   async function apiGet(url) {
     const res = await fetch(url, { headers: { Accept: 'application/json' } });
@@ -45,408 +147,1653 @@
   async function apiPost(url, body) {
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
       body: JSON.stringify(body),
     });
     return res.json();
   }
 
-  function updateCounts() {
-    const count = state.selectedIds.size;
-    $('#mobile-fridge-count').textContent = String(count);
-    $('#side-fridge-count').textContent = String(count);
-    $('#fridge-selected-count').textContent = String(count);
+  function readLocalProfile() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEYS.PROFILE);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      return {
+        id: 1,
+        display_name: typeof parsed.display_name === 'string' && parsed.display_name.trim()
+          ? parsed.display_name.trim()
+          : DEFAULT_PROFILE.display_name,
+        default_spice: typeof parsed.default_spice === 'string'
+          ? parsed.default_spice
+          : DEFAULT_PROFILE.default_spice,
+        allergies: Array.isArray(parsed.allergies) ? parsed.allergies.filter(Boolean) : [],
+        appliances: Array.isArray(parsed.appliances) ? parsed.appliances.filter(Boolean) : [],
+      };
+    } catch {
+      return null;
+    }
   }
 
-  function switchTab(tab) {
-    state.activeTab = tab;
-    $$('.tab-panel').forEach((el) => el.classList.toggle('active', el.id === `tab-${tab}`));
-    $$('.bottom-nav-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
-    $$('.side-nav-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
+  function writeLocalProfile(profile) {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profile));
+    } catch {
+      // Ignore quota / private mode storage errors
+    }
   }
 
-  function switchProfileSubtab(sub) {
-    state.profileSubTab = sub;
-    $$('.subtab-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.subtab === sub));
-    $$('.subtab-panel').forEach((el) => el.classList.toggle('active', el.id === `subtab-${sub}`));
+  function scaleAmountText(amountText, baseServings, targetServings) {
+    const text = String(amountText || '').trim();
+    if (!text) return '-';
+    const base = Math.max(1, Number(baseServings) || 2);
+    const target = Math.max(1, Number(targetServings) || base);
+    if (base === target) return text;
+    const factor = target / base;
+
+    // Scale fractions (e.g. 1/2) or decimals/integers (e.g. 200, 1.5)
+    return text.replace(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)/g, (match, num, den, plain) => {
+      let val = 0;
+      if (num !== undefined && den !== undefined && Number(den) !== 0) {
+        val = Number(num) / Number(den);
+      } else if (plain !== undefined) {
+        val = Number(plain);
+      } else {
+        return match;
+      }
+      const scaled = val * factor;
+      if (!Number.isFinite(scaled)) return match;
+      const rounded = Math.round(scaled * 10) / 10;
+      return Number.isInteger(rounded) ? String(rounded) : String(rounded).replace(/\.0$/, '');
+    });
   }
 
-  function createEmojiTile(ing) {
+  function formatSpiceBadgeClass(level) {
+    const allowed = ['none', 'mild', 'medium', 'hot'];
+    return allowed.includes(level) ? level : 'medium';
+  }
+
+  function formatCookedDate(dateStr) {
+    if (!dateStr) return 'เพิ่งทำเมื่อสักครู่';
+    try {
+      const normalized = String(dateStr).replace(' ', 'T');
+      const d = new Date(normalized);
+      if (Number.isNaN(d.getTime())) return String(dateStr);
+      return d.toLocaleDateString('th-TH', {
+        day: 'numeric',
+        month: 'short',
+        year: '2-digit',
+      });
+    } catch {
+      return String(dateStr);
+    }
+  }
+
+  function getBookmarkSvg(filled) {
+    if (filled) {
+      return `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z"/></svg>`;
+    }
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z"/></svg>`;
+  }
+
+  function getHeartSvg(filled) {
+    if (filled) {
+      return `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4s-7-4.5-9.2-8.7C1.1 8.4 3 4.8 6.5 4.8c2 0 3.6 1.1 4.5 2.5.9-1.4 2.5-2.5 4.5-2.5 3.5 0 5.4 3.6 3.7 6.9-2.2 4.2-9.2 8.7-9.2 8.7Z"/></svg>`;
+    }
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4s-7-4.5-9.2-8.7C1.1 8.4 3 4.8 6.5 4.8c2 0 3.6 1.1 4.5 2.5.9-1.4 2.5-2.5 4.5-2.5 3.5 0 5.4 3.6 3.7 6.9-2.2 4.2-9.2 8.7-9.2 8.7Z"/></svg>`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Catalog Normalization (MySQL ingredients OR 22 Ready 3D Emojis)
+  // ---------------------------------------------------------------------------
+
+  function buildCatalog(ingredientsFromDb, iconsReady) {
+    const useDb = Array.isArray(ingredientsFromDb) && ingredientsFromDb.length > 0;
+    state.ingredientsSource = useDb ? 'db' : 'icons';
+
+    const rawList = useDb
+      ? ingredientsFromDb
+      : (Array.isArray(iconsReady) && iconsReady.length > 0 ? iconsReady : FALLBACK_ICONS_READY);
+
+    state.catalog = rawList.map((item) => {
+      const slug = String(item.slug || '').trim();
+      const id = useDb && item.id !== undefined && item.id !== null ? Number(item.id) : null;
+      const key = useDb && id !== null ? String(id) : slug;
+      const nameTh = String(item.name_th || item.thai_name || slug);
+      const categorySlug = String(item.category_slug || 'pantry');
+      const iconPath = normalizeIconPath(item.icon_path, slug);
+      const isPantryStaple = Number(item.is_pantry_staple || 0);
+
+      return {
+        key,
+        id,
+        slug,
+        name_th: nameTh,
+        category_slug: categorySlug,
+        icon_path: iconPath,
+        is_pantry_staple: isPantryStaple,
+      };
+    });
+
+    state.catalogByKey = new Map();
+    state.catalog.forEach((item) => {
+      state.catalogByKey.set(item.key, item);
+    });
+  }
+
+  function getSelectedItems() {
+    const items = [];
+    state.selectedKeys.forEach((key) => {
+      const item = state.catalogByKey.get(key);
+      if (item) items.push(item);
+    });
+    return items;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Navigation & Modal
+  // ---------------------------------------------------------------------------
+
+  function switchView(viewName) {
+    const validViews = ['home', 'fridge', 'results', 'detail', 'profile'];
+    if (!validViews.includes(viewName)) return;
+
+    if (viewName === 'detail' && state.activeView !== 'detail') {
+      state.previousView = state.activeView;
+    }
+
+    state.activeView = viewName;
+
+    $$('.view').forEach((section) => {
+      section.classList.toggle('active', section.id === `view-${viewName}`);
+    });
+
+    const shell = $('#app-shell');
+    if (shell) {
+      shell.classList.toggle('detail-open', viewName === 'detail');
+    }
+
+    const activeNav = viewName === 'results' ? 'home' : viewName;
+    $$('.bottom-nav .nav-item').forEach((btn) => {
+      const isMatch = btn.dataset.nav === activeNav;
+      btn.classList.toggle('active', isMatch);
+      if (isMatch) {
+        btn.setAttribute('aria-current', 'page');
+      } else {
+        btn.removeAttribute('aria-current');
+      }
+    });
+
+    if (viewName === 'results') {
+      renderResultsView();
+    } else if (viewName === 'profile') {
+      renderProfileView();
+    } else if (viewName === 'fridge') {
+      renderFridgeSelectedTray();
+      renderFridgePreview();
+    }
+
+    try {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function switchProfileSubtab(subtab) {
+    const valid = ['saved', 'history', 'settings'];
+    if (!valid.includes(subtab)) return;
+    state.profileSubTab = subtab;
+
+    $$('#profile-subtabs .seg-tab').forEach((btn) => {
+      const active = btn.dataset.subtab === subtab;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    valid.forEach((name) => {
+      const panel = $(`#profile-panel-${name}`);
+      if (panel) panel.classList.toggle('active', name === subtab);
+    });
+  }
+
+  function openModal(html) {
+    const modal = $('#app-modal');
+    const body = $('#app-modal-body');
+    if (!modal || !body) return;
+    body.innerHTML = html;
+    modal.hidden = false;
+  }
+
+  function closeModal() {
+    const modal = $('#app-modal');
+    if (!modal) return;
+    modal.hidden = true;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3D Emoji Tiles & Fridge Picker Rendering (Views 1 & 2)
+  // ---------------------------------------------------------------------------
+
+  function createEmojiTile(item) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'emoji-tile' + (state.selectedIds.has(Number(ing.id)) ? ' selected' : '');
-    btn.title = ing.name_th;
-    btn.setAttribute('aria-label', ing.name_th);
+    const isSelected = state.selectedKeys.has(item.key);
+    btn.className = 'emoji-tile' + (isSelected ? ' selected' : '');
+    btn.title = item.name_th;
+    btn.setAttribute('aria-label', item.name_th);
+    btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    btn.dataset.key = item.key;
 
     const img = document.createElement('img');
-    img.src = ing.icon_path || `./assets/icons-3d/${ing.slug}.png`;
-    img.alt = ing.name_th;
+    img.src = item.icon_path;
+    img.alt = item.name_th;
+    img.loading = 'eager';
+    img.decoding = 'async';
     btn.appendChild(img);
 
     btn.addEventListener('click', () => {
-      const id = Number(ing.id);
-      if (state.selectedIds.has(id)) {
-        state.selectedIds.delete(id);
-      } else {
-        state.selectedIds.add(id);
-      }
-      updateCounts();
-      renderIngredientPickers();
-      loadRecipes();
+      toggleIngredientSelection(item.key);
     });
 
     return btn;
   }
 
-  function renderIngredientPickers() {
-    const mobileQuick = $('#mobile-quick-ingredients');
-    const ipadQuick = $('#ipad-quick-ingredients');
-    const categoriesBox = $('#fridge-categories-container');
-
-    mobileQuick.innerHTML = '';
-    ipadQuick.innerHTML = '';
-    categoriesBox.innerHTML = '';
-
-    if (state.ingredients.length === 0) {
-      const emptyHtml = `
-        <div class="empty-card">
-          <div class="empty-ico">🧊</div>
-          <h4>ยังไม่มีข้อมูลวัตถุดิบในฐานข้อมูล</h4>
-          <p>พร้อมรับข้อมูลจาก MySQL แล้ว (ดูคลังอีโมจิ 3D ด้านล่างที่เตรียมไว้ 22 ชิ้นได้เลย)</p>
-        </div>
-      `;
-      mobileQuick.innerHTML = '<div class="muted small">ยังไม่มีวัตถุดิบใน MySQL — รอนำเข้าข้อมูล</div>';
-      ipadQuick.innerHTML = '<div class="muted small">ยังไม่มีวัตถุดิบใน MySQL</div>';
-      categoriesBox.innerHTML = emptyHtml;
-      return;
+  function toggleIngredientSelection(key) {
+    if (state.selectedKeys.has(key)) {
+      state.selectedKeys.delete(key);
+    } else {
+      state.selectedKeys.add(key);
     }
+    syncEmojiTileStates();
+    renderFridgeSelectedTray();
+    renderFridgePreview();
+    renderResultsActiveFilters();
+    loadRecipes();
+  }
 
-    state.ingredients.slice(0, 10).forEach((ing) => mobileQuick.appendChild(createEmojiTile(ing)));
-    state.ingredients.forEach((ing) => ipadQuick.appendChild(createEmojiTile(ing)));
+  function syncEmojiTileStates() {
+    $$('.emoji-tile[data-key]').forEach((tile) => {
+      const isSelected = state.selectedKeys.has(tile.dataset.key);
+      tile.classList.toggle('selected', isSelected);
+      tile.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+  }
 
-    const grouped = {};
-    state.ingredients.forEach((ing) => {
-      const cat = ing.category_slug || 'other';
-      if (!grouped[cat]) grouped[cat] = [];
-      grouped[cat].push(ing);
+  function renderHomeQuickEmojis() {
+    const container = $('#home-quick-emojis');
+    if (!container) return;
+    container.innerHTML = '';
+    state.catalog.forEach((item) => {
+      container.appendChild(createEmojiTile(item));
+    });
+  }
+
+  function renderFridgeCategories() {
+    const container = $('#fridge-categories');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const grouped = new Map();
+    CATEGORY_ORDER.forEach((slug) => grouped.set(slug, []));
+
+    state.catalog.forEach((item) => {
+      const cat = item.category_slug || 'pantry';
+      if (!grouped.has(cat)) grouped.set(cat, []);
+      grouped.get(cat).push(item);
     });
 
-    Object.entries(grouped).forEach(([catSlug, list]) => {
-      const card = document.createElement('div');
-      card.className = 'cat-card';
-      const title = document.createElement('h3');
-      title.style.margin = '0 0 10px';
-      title.style.fontSize = '14.5px';
-      title.textContent = CATEGORY_LABELS[catSlug] || catSlug;
-      card.appendChild(title);
+    grouped.forEach((items, catSlug) => {
+      if (!items.length) return;
+
+      const block = document.createElement('div');
+      block.className = 'category-block';
+
+      const heading = document.createElement('h3');
+      heading.className = 'category-title';
+      heading.textContent = CATEGORY_LABELS[catSlug] || catSlug;
+      block.appendChild(heading);
 
       const grid = document.createElement('div');
       grid.className = 'emoji-grid';
-      list.forEach((ing) => grid.appendChild(createEmojiTile(ing)));
-      card.appendChild(grid);
-      categoriesBox.appendChild(card);
+      items.forEach((item) => {
+        grid.appendChild(createEmojiTile(item));
+      });
+
+      block.appendChild(grid);
+      container.appendChild(block);
     });
   }
 
-  const ICON_THAI_LABELS = {
-    minced_pork: 'หมูสับ',
-    chicken: 'ไก่',
-    shrimp: 'กุ้ง',
-    fish: 'ปลา',
-    squid: 'หมึก',
-    egg: 'ไข่ไก่',
-    basil: 'ใบกะเพรา',
-    garlic: 'กระเทียม',
-    chili: 'พริกขี้หนู',
-    kale: 'คะน้า',
-    lime: 'มะนาว',
-    shallot: 'หอมแดง',
-    tomato: 'มะเขือเทศ',
-    tofu: 'เต้าหู้ไข่',
-    noodles: 'เส้น/วุ้นเส้น',
-    fish_sauce: 'น้ำปลา',
-    curry_paste: 'พริกแกง',
-    coconut_milk: 'กะทิ',
-    oyster_sauce: 'ซอสหอย',
-    oil: 'น้ำมันพืช',
-    palm_sugar: 'น้ำตาลปี๊บ',
-    lemongrass: 'ข่า/ตะไคร้',
-  };
+  function renderFridgeSelectedTray() {
+    const iconsBox = $('#fridge-selected-icons');
+    const pill = $('#fridge-selected-pill');
+    const selected = getSelectedItems();
 
-  function renderReadyIconsShowcase() {
-    const box = $('#ready-icons-showcase');
-    box.innerHTML = '';
-    const entries = Array.isArray(state.iconsReady)
-      ? state.iconsReady.map((item) => [item.id, `./assets/icons-3d/${item.file}`])
-      : Object.entries(state.iconsReady || {});
+    if (pill) {
+      pill.textContent = `${selected.length} อย่าง`;
+    }
 
-    entries.forEach(([id, relPath]) => {
-      const label = ICON_THAI_LABELS[id] || id;
-      const src = relPath.startsWith('./') || relPath.startsWith('/') ? relPath : `./${relPath}`;
-      const tile = document.createElement('div');
-      tile.className = 'emoji-tile showcase-item';
-      tile.title = label;
-      tile.innerHTML = `
-        <img src="${src}" alt="${label}" />
-        <span class="tile-label">${label}</span>
+    if (!iconsBox) return;
+    iconsBox.innerHTML = '';
+
+    if (selected.length === 0) {
+      const empty = document.createElement('span');
+      empty.className = 'selected-tray-empty';
+      empty.textContent = 'แตะเลือกวัตถุดิบด้านล่างเพื่อใส่ตู้เย็น';
+      iconsBox.appendChild(empty);
+      return;
+    }
+
+    selected.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'selected-mini-item';
+      btn.title = `นำ ${item.name_th} ออก`;
+      btn.setAttribute('aria-label', `นำ ${item.name_th} ออก`);
+
+      const img = document.createElement('img');
+      img.src = item.icon_path;
+      img.alt = item.name_th;
+      img.loading = 'eager';
+      img.decoding = 'async';
+      btn.appendChild(img);
+
+      btn.addEventListener('click', () => {
+        toggleIngredientSelection(item.key);
+      });
+
+      iconsBox.appendChild(btn);
+    });
+  }
+
+  function renderFridgePreview() {
+    const avatarsBox = $('#fridge-preview-avatars');
+    const textBox = $('#fridge-preview-text');
+    const submitBtn = $('#btn-fridge-submit');
+
+    const selected = getSelectedItems();
+    const exactCount = state.exactMatches.length;
+    const nearCount = state.nearMatches.length;
+
+    if (avatarsBox) {
+      const iconsToShow = selected.length > 0
+        ? selected.slice(0, 4).map((item) => ({ src: item.icon_path, alt: item.name_th }))
+        : DEFAULT_PREVIEW_SLUGS.map((slug) => ({
+            src: `./assets/icons-3d/${slug}.png`,
+            alt: '',
+          }));
+
+      avatarsBox.innerHTML = iconsToShow
+        .map(
+          (icon) =>
+            `<span class="preview-avatar"><img src="${escapeHtml(icon.src)}" alt="${escapeHtml(icon.alt)}" loading="eager" decoding="async" /></span>`
+        )
+        .join('');
+    }
+
+    if (textBox) {
+      let subline = 'เลือกวัตถุดิบเพื่อจับคู่สูตรอาหารไทย';
+      if (exactCount > 0 && nearCount > 0) {
+        subline = `และอีก ${nearCount} เมนูที่ขาดเพียง 1–2 อย่าง`;
+      } else if (exactCount > 0) {
+        subline = `จับคู่จากวัตถุดิบที่คุณเลือก ${selected.length} อย่าง`;
+      } else if (nearCount > 0) {
+        subline = `พบ ${nearCount} เมนูใกล้เคียง (ขาด 1–2 อย่าง)`;
+      } else if (selected.length > 0) {
+        subline = `เลือกแล้ว ${selected.length} อย่าง · พร้อมจับคู่เมื่อเพิ่มสูตรในฐานข้อมูล`;
+      }
+
+      textBox.innerHTML = `
+        <strong>พร้อมทำได้ทันที ${exactCount} เมนู</strong>
+        <span>${escapeHtml(subline)}</span>
       `;
-      box.appendChild(tile);
+    }
+
+    if (submitBtn) {
+      if (exactCount === 0 && nearCount > 0) {
+        submitBtn.textContent = `ดู ${nearCount} สูตรใกล้เคียง →`;
+      } else {
+        submitBtn.textContent = `ดู ${exactCount} สูตรที่ทำได้ →`;
+      }
+    }
+  }
+
+  function syncCookingFilterPills() {
+    $$('#filter-appliance .filter-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.appliance === state.appliance);
+    });
+    $$('#filter-spice .filter-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.spice === state.spice);
+    });
+    $$('#filter-time .filter-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.time === state.maxTime);
     });
   }
 
-  function renderRecipeCards(container, list, isNear) {
-    container.innerHTML = '';
-    if (!list || list.length === 0) {
-      container.innerHTML = `
-        <div class="empty-card">
-          <div class="empty-ico">${isNear ? '✨' : '🍲'}</div>
-          <h4>${isNear ? 'ยังไม่มีเมนูแนะนำเพิ่มเติม' : 'ยังไม่มีเมนูอาหารในฐานข้อมูล'}</h4>
-          <p>${
-            state.dbConnected
-              ? 'เมื่อเพิ่มข้อมูลสูตรอาหารลงตาราง recipes ใน MySQL แล้ว เมนูจะแสดงที่นี่ทันที'
-              : 'พร้อมเชื่อมต่อ MySQL (นำเข้า database/schema.sql และเพิ่มข้อมูลเมนูอาหารได้เลย)'
-          }</p>
+  // ---------------------------------------------------------------------------
+  // Home Recipes Rendering (View 1)
+  // ---------------------------------------------------------------------------
+
+  function renderHomeRecipes() {
+    renderHomeHero();
+    renderHomeInstantCarousel();
+  }
+
+  function renderHomeHero() {
+    const slot = $('#home-hero-slot');
+    if (!slot) return;
+
+    const featured = state.exactMatches[0] || state.nearMatches[0] || null;
+    if (!featured) {
+      const selectedCount = state.selectedKeys.size;
+      const hasQuery = state.query.trim().length > 0;
+      const title = hasQuery
+        ? `ไม่พบเมนูที่ค้นหา "${state.query.trim()}"`
+        : 'ยังไม่มีสูตรอาหารในฐานข้อมูล (0 เมนู)';
+      const desc = selectedCount > 0
+        ? `คุณเลือกวัตถุดิบไว้แล้ว ${selectedCount} อย่าง · เมื่อเพิ่มสูตรอาหารลง MySQL ระบบจะจับคู่เมนูแนะนำวันนี้ให้ทันที`
+        : 'คลังวัตถุดิบ 3D ทั้ง 22 ชิ้นพร้อมเลือกใช้งานแล้ว · เมื่อนำเข้าสูตรอาหารลง MySQL เมนูแนะนำจะแสดงที่นี่ทันที';
+
+      slot.innerHTML = `
+        <div class="hero-empty-card">
+          <div class="hero-empty-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 11h14l-1.2 7.2A2 2 0 0 1 15.8 20H8.2a2 2 0 0 1-2-1.8L5 11Z" />
+              <path d="M3 11h18" />
+              <path d="M9 7.5c0-1.1.8-1.8 1.5-2.5M14 7.5c0-1.1.8-1.8 1.5-2.5" />
+            </svg>
+          </div>
+          <h3 class="hero-empty-title">${escapeHtml(title)}</h3>
+          <p class="hero-empty-desc">${escapeHtml(desc)}</p>
+          <div class="hero-empty-actions">
+            <button type="button" class="btn-cook-pill" data-action="go-fridge">เปิดตู้เย็นฉัน →</button>
+          </div>
+        </div>
+      `;
+
+      const goBtn = $('[data-action="go-fridge"]', slot);
+      if (goBtn) {
+        goBtn.addEventListener('click', () => switchView('fridge'));
+      }
+      return;
+    }
+
+    const isNear = Number(featured.missing_count || 0) > 0;
+    const isSaved = state.savedRecipeIds.has(Number(featured.id));
+    const matchText = isNear
+      ? `ขาด ${featured.missing_count} อย่าง · ${featured.match_percent ?? 0}%`
+      : `${featured.match_percent ?? 100}% ตรงตู้เย็น`;
+    const matchNote = isNear
+      ? `ขาดอีก ${featured.missing_count} อย่าง`
+      : 'มีวัตถุดิบครบ ทำได้ทันที';
+    const spiceClass = formatSpiceBadgeClass(featured.spice_level);
+    const spiceText = SPICE_LABELS[featured.spice_level] || featured.spice_level || 'เผ็ดกลาง';
+
+    slot.innerHTML = `
+      <article class="hero-recipe-card" data-recipe-id="${featured.id}">
+        <div class="hero-media">
+          <img src="${escapeHtml(normalizeRecipeImage(featured.image_url))}" alt="${escapeHtml(featured.title_th)}" loading="eager" decoding="async" />
+          <div class="hero-top-bar">
+            <span class="glass-match-pill">
+              <span class="dot-live" aria-hidden="true"></span>
+              <span>${escapeHtml(matchText)}</span>
+            </span>
+            <button
+              type="button"
+              class="card-icon-circle ${isSaved ? 'saved' : ''}"
+              data-action="toggle-save"
+              aria-label="${isSaved ? 'นำออกจากรายการบันทึก' : 'บันทึกสูตรนี้'}"
+            >
+              ${getHeartSvg(isSaved)}
+            </button>
+          </div>
+          <div class="hero-scrim-title">
+            <h3>${escapeHtml(featured.title_th)}</h3>
+            <p>${escapeHtml(featured.title_en || featured.description_th || 'สูตรอาหารไทยทำง่ายที่บ้าน')}</p>
+          </div>
+        </div>
+        <div class="hero-body">
+          <div class="meta-row">
+            <span>⏱ ${Number(featured.prep_minutes) || 0} นาที</span>
+            <span class="meta-sep">•</span>
+            <span>🔥 ${Number(featured.calories) || 0} kcal</span>
+            <span class="spice-badge ${spiceClass}">${escapeHtml(spiceText)}</span>
+          </div>
+          <div class="hero-footer">
+            <span class="hero-match-note">${escapeHtml(matchNote)}</span>
+            <button type="button" class="btn-cook-pill" data-action="open-detail">ทำเมนูนี้ →</button>
+          </div>
+        </div>
+      </article>
+    `;
+
+    const card = $('.hero-recipe-card', slot);
+    const saveBtn = $('[data-action="toggle-save"]', slot);
+    if (saveBtn) {
+      saveBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSaveRecipe(featured);
+      });
+    }
+    if (card) {
+      card.addEventListener('click', () => openRecipeDetail(featured.id, featured));
+    }
+  }
+
+  function renderHomeInstantCarousel() {
+    const carousel = $('#home-instant-carousel');
+    if (!carousel) return;
+
+    const list = state.exactMatches.length > 0 ? state.exactMatches.slice(0, 8) : state.nearMatches.slice(0, 8);
+    carousel.innerHTML = '';
+
+    if (list.length === 0) {
+      const selected = getSelectedItems();
+      const previewIcons = selected.length > 0
+        ? selected.slice(0, 3).map((item) => item.icon_path)
+        : DEFAULT_PREVIEW_SLUGS.slice(0, 3).map((slug) => `./assets/icons-3d/${slug}.png`);
+
+      carousel.innerHTML = `
+        <div class="carousel-empty">
+          <div class="carousel-empty-icons" aria-hidden="true">
+            ${previewIcons
+              .map((src) => `<img src="${escapeHtml(src)}" alt="" loading="eager" decoding="async" />`)
+              .join('')}
+          </div>
+          <div class="carousel-empty-text">
+            <strong>พร้อมทำทันที 0 เมนู</strong>
+            <span>แตะอีโมจิ 3D ด้านบนเพื่อเลือกของในตู้เย็นไว้รอสูตรจาก MySQL ได้เลย</span>
+          </div>
         </div>
       `;
       return;
     }
 
-    list.forEach((r) => {
+    list.forEach((recipe) => {
       const card = document.createElement('article');
-      card.className = 'recipe-card';
-      const badgeText = isNear
-        ? `ขาด ${r.missing_count} อย่าง (${r.match_percent}%)`
-        : `${r.match_percent ?? 100}% ตรงวัตถุดิบ`;
-
-      const subTip = isNear && r.substitutions && r.substitutions.length > 0
-        ? `<div class="sub-tip">💡 ใช้แทนได้: ${r.substitutions[0]}</div>`
-        : '';
+      card.className = 'mini-recipe-card';
+      const isNear = Number(recipe.missing_count || 0) > 0;
+      const badgeLabel = isNear
+        ? `ขาด ${recipe.missing_count} อย่าง`
+        : `${recipe.match_percent ?? 100}% ตรง`;
 
       card.innerHTML = `
-        <div class="recipe-thumb">
-          <img src="${r.image_url || './assets/icons-3d/minced_pork.png'}" alt="${r.title_th}" />
-          <span class="match-badge ${isNear ? 'near' : ''}">${badgeText}</span>
+        <div class="mini-media">
+          <img src="${escapeHtml(normalizeRecipeImage(recipe.image_url))}" alt="${escapeHtml(recipe.title_th)}" loading="lazy" decoding="async" />
+          <span class="glass-match-pill sm ${isNear ? '' : 'green'}">${escapeHtml(badgeLabel)}</span>
         </div>
-        <div class="recipe-body">
-          <h4>${r.title_th}</h4>
-          <div class="recipe-meta">
-            <span>⏱ ${r.prep_minutes} นาที</span>
-            <span>🔥 ${r.calories} kcal</span>
-            <span>🌶️ ${SPICE_LABELS[r.spice_level] || r.spice_level}</span>
-          </div>
-          ${subTip}
+        <div class="mini-body">
+          <h3 class="mini-title">${escapeHtml(recipe.title_th)}</h3>
+          <p class="mini-meta">⏱ ${Number(recipe.prep_minutes) || 0} นาที · 🔥 ${Number(recipe.calories) || 0} kcal</p>
         </div>
       `;
-      card.addEventListener('click', () => openRecipeModal(r.id));
+
+      card.addEventListener('click', () => openRecipeDetail(recipe.id, recipe));
+      carousel.appendChild(card);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Results View Rendering (View 3)
+  // ---------------------------------------------------------------------------
+
+  function renderResultsView() {
+    const totalCount = state.exactMatches.length + state.nearMatches.length;
+    const titleEl = $('#results-title');
+    if (titleEl) {
+      titleEl.textContent = `สูตรอาหารที่จับคู่ได้ (${totalCount})`;
+    }
+
+    renderResultsActiveFilters();
+    syncSortBar();
+    renderResultsList($('#results-exact-list'), state.exactMatches, false);
+    renderResultsList($('#results-near-list'), state.nearMatches, true);
+  }
+
+  function renderResultsActiveFilters() {
+    const row = $('#results-active-filters');
+    if (!row) return;
+    row.innerHTML = '';
+
+    const chips = [];
+
+    getSelectedItems().forEach((item) => {
+      chips.push({
+        label: item.name_th,
+        neutral: false,
+        onRemove: () => {
+          state.selectedKeys.delete(item.key);
+          syncEmojiTileStates();
+          renderFridgeSelectedTray();
+          renderFridgePreview();
+          renderResultsActiveFilters();
+          loadRecipes();
+        },
+      });
+    });
+
+    if (state.query.trim()) {
+      chips.push({
+        label: `ค้นหา: ${state.query.trim()}`,
+        neutral: false,
+        onRemove: () => {
+          state.query = '';
+          const input = $('#home-search-input');
+          if (input) input.value = '';
+          renderResultsActiveFilters();
+          loadRecipes();
+        },
+      });
+    }
+
+    if (state.appliance !== 'all') {
+      chips.push({
+        label: APPLIANCE_LABELS[state.appliance] || state.appliance,
+        neutral: true,
+        onRemove: () => {
+          state.appliance = 'all';
+          syncCookingFilterPills();
+          renderResultsActiveFilters();
+          loadRecipes();
+        },
+      });
+    }
+
+    if (state.spice !== 'all') {
+      chips.push({
+        label: SPICE_LABELS[state.spice] || state.spice,
+        neutral: true,
+        onRemove: () => {
+          state.spice = 'all';
+          syncCookingFilterPills();
+          renderResultsActiveFilters();
+          loadRecipes();
+        },
+      });
+    }
+
+    if (state.maxTime !== 'all') {
+      chips.push({
+        label: TIME_LABELS[state.maxTime] || `≤ ${state.maxTime} นาที`,
+        neutral: true,
+        onRemove: () => {
+          state.maxTime = 'all';
+          syncCookingFilterPills();
+          renderResultsActiveFilters();
+          loadRecipes();
+        },
+      });
+    }
+
+    chips.forEach((chip) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'active-chip' + (chip.neutral ? ' neutral' : '');
+      btn.setAttribute('aria-label', `ลบตัวกรอง ${chip.label}`);
+      btn.textContent = `${chip.label} ×`;
+      btn.addEventListener('click', chip.onRemove);
+      row.appendChild(btn);
+    });
+  }
+
+  function syncSortBar() {
+    $$('#results-sort-bar .sort-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.sort === state.sort);
+    });
+  }
+
+  function buildMissingHintText(recipe) {
+    const missingList = Array.isArray(recipe.missing_ingredients) ? recipe.missing_ingredients : [];
+    const missingNames = missingList.map((m) => m.name_th).filter(Boolean);
+
+    let subHint = '';
+    const withSub = missingList.find((m) => m.substitute_note && String(m.substitute_note).trim());
+    if (withSub) {
+      const note = String(withSub.substitute_note).trim();
+      subHint = note.includes('แทน') ? note : `ใช้ ${note} แทนได้`;
+    } else if (Array.isArray(recipe.substitutions) && recipe.substitutions.length > 0) {
+      const first = String(recipe.substitutions[0]).trim();
+      const parts = first.split(':');
+      const note = (parts.length > 1 ? parts.slice(1).join(':') : first).trim();
+      subHint = note.includes('แทน') ? note : `ใช้ ${note} แทนได้`;
+    }
+
+    if (missingNames.length === 0 && !subHint) return '';
+    const base = missingNames.length > 0 ? `ขาด: ${missingNames.join(', ')}` : `ขาด ${recipe.missing_count || 1} อย่าง`;
+    return subHint ? `${base} · ${subHint}` : base;
+  }
+
+  function renderResultsList(container, list, isNear) {
+    if (!container) return;
+    container.innerHTML = '';
+
+    if (!Array.isArray(list) || list.length === 0) {
+      const heading = isNear
+        ? 'ยังไม่มีเมนูแนะนำเพิ่มเติม (0 เมนู)'
+        : 'ยังไม่มีสูตรที่ทำได้ทันที (0 เมนู)';
+      const desc = state.dbConnected
+        ? 'ลองปรับตัวกรอง หรือเพิ่มข้อมูลสูตรอาหารลงตาราง recipes ใน MySQL'
+        : 'ฐานข้อมูลยังว่างอยู่ (0 สูตร) · เมื่อนำเข้าข้อมูลเมนูอาหารลง MySQL ผลลัพธ์จะแสดงที่นี่ทันที';
+
+      container.innerHTML = `
+        <div class="empty-state-card">
+          <strong>${escapeHtml(heading)}</strong>
+          <p>${escapeHtml(desc)}</p>
+        </div>
+      `;
+      return;
+    }
+
+    list.forEach((recipe) => {
+      const card = document.createElement('article');
+      card.className = 'result-card';
+      const isSaved = state.savedRecipeIds.has(Number(recipe.id));
+      const badgeClass = isNear ? 'missing' : 'exact';
+      const badgeText = isNear
+        ? `ขาด ${recipe.missing_count} อย่าง (${recipe.match_percent ?? 0}%)`
+        : `${recipe.match_percent ?? 100}% ตรงตู้เย็น`;
+      const missingHint = isNear ? buildMissingHintText(recipe) : '';
+      const spiceText = SPICE_LABELS[recipe.spice_level] || recipe.spice_level || 'เผ็ดกลาง';
+
+      card.innerHTML = `
+        <div class="result-media">
+          <img src="${escapeHtml(normalizeRecipeImage(recipe.image_url))}" alt="${escapeHtml(recipe.title_th)}" loading="lazy" decoding="async" />
+          <div class="result-badges">
+            <div class="result-badges-left">
+              <span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+            </div>
+            <button
+              type="button"
+              class="card-icon-circle ${isSaved ? 'bookmarked' : ''}"
+              data-action="toggle-save"
+              aria-label="${isSaved ? 'นำออกจากรายการบันทึก' : 'บันทึกสูตรนี้'}"
+            >
+              ${getBookmarkSvg(isSaved)}
+            </button>
+          </div>
+        </div>
+        <div class="result-body">
+          <h3 class="result-card-title">${escapeHtml(recipe.title_th)}</h3>
+          ${missingHint ? `<div class="missing-callout">💡 ${escapeHtml(missingHint)}</div>` : ''}
+          <div class="result-footer">
+            <div class="result-meta">
+              <span>⏱ ${Number(recipe.prep_minutes) || 0} นาที</span>
+              <span>🔥 ${Number(recipe.calories) || 0} kcal</span>
+              <span>🌶 ${escapeHtml(spiceText)}</span>
+            </div>
+            <span class="result-cta-link">ดูสูตร →</span>
+          </div>
+        </div>
+      `;
+
+      const saveBtn = $('[data-action="toggle-save"]', card);
+      if (saveBtn) {
+        saveBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleSaveRecipe(recipe);
+        });
+      }
+
+      card.addEventListener('click', () => openRecipeDetail(recipe.id, recipe));
       container.appendChild(card);
     });
   }
 
-  async function loadRecipes() {
-    const params = new URLSearchParams();
-    if (state.selectedIds.size > 0) {
-      params.set('ingredients', Array.from(state.selectedIds).join(','));
+  // ---------------------------------------------------------------------------
+  // Recipe Detail View (View 4 — NO Cook Mode, NO Timer)
+  // ---------------------------------------------------------------------------
+
+  async function openRecipeDetail(recipeId, fallbackRecipe = null) {
+    let recipe = fallbackRecipe;
+    try {
+      const data = await apiGet(`./api/recipes.php?id=${encodeURIComponent(recipeId)}`);
+      if (data && data.recipe) {
+        recipe = data.recipe;
+      }
+    } catch {
+      // Fall back to preloaded recipe if available
     }
-    if (state.spice !== 'all') params.set('spice', state.spice);
-    if (state.appliance !== 'all') params.set('appliance', state.appliance);
-    if (state.query.trim()) params.set('q', state.query.trim());
 
-    const data = await apiGet(`./api/recipes.php?${params.toString()}`);
-    state.dbConnected = Boolean(data.db_connected);
-    state.exactMatches = data.exact_matches || [];
-    state.nearMatches = data.near_matches || [];
+    if (!recipe) {
+      openModal(`
+        <div class="modal-icon-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v5M12 16h.01" />
+          </svg>
+        </div>
+        <h3 class="modal-title">ไม่พบรายละเอียดสูตรอาหาร</h3>
+        <p class="modal-desc">ไม่สามารถโหลดข้อมูลสูตรนี้จากฐานข้อมูลได้ในขณะนี้</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-cta-green" data-action="close-modal">ปิด</button>
+        </div>
+      `);
+      return;
+    }
 
-    $('#exact-count').textContent = `${state.exactMatches.length} เมนู`;
-    $('#near-count').textContent = `${state.nearMatches.length} เมนู`;
-
-    renderRecipeCards($('#exact-recipes-grid'), state.exactMatches, false);
-    renderRecipeCards($('#near-recipes-grid'), state.nearMatches, true);
+    state.currentDetail = recipe;
+    state.currentServings = Math.max(1, Number(recipe.servings) || 2);
+    state.detailCookedJustNow = false;
+    renderRecipeDetail();
+    switchView('detail');
   }
 
-  async function openRecipeModal(recipeId) {
-    const data = await apiGet(`./api/recipes.php?id=${recipeId}`);
-    if (!data.recipe) return;
-    const r = data.recipe;
-    const modal = $('#recipe-modal');
-    const body = $('#modal-body');
+  function isIngredientOwned(ing) {
+    if (Number(ing.is_pantry_staple || 0) === 1) return true;
+    if (state.selectedKeys.size === 0) return true;
+    if (ing.id !== undefined && ing.id !== null && state.selectedKeys.has(String(ing.id))) return true;
+    if (ing.slug && state.selectedKeys.has(String(ing.slug))) return true;
+    return false;
+  }
 
-    const ingsHtml = (r.ingredients || [])
-      .map((ing) => {
-        const have = state.selectedIds.has(Number(ing.id));
-        const sub = ing.substitute_note ? ` · ใช้แทนได้: ${ing.substitute_note}` : '';
-        return `
-          <li style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-            <img src="${ing.icon_path || `./assets/icons-3d/${ing.slug}.png`}" alt="" style="width:22px;height:22px;object-fit:contain;" />
-            <span>${ing.name_th} (${ing.amount_text || '-'})</span>
-            <span style="margin-left:auto;font-size:12px;color:${have ? 'var(--primary)' : 'var(--accent)'};">
-              ${have ? '✓ มีแล้ว' : 'ขาด'}${sub}
-            </span>
-          </li>
-        `;
-      })
-      .join('');
+  function renderRecipeDetail() {
+    const container = $('#detail-content');
+    const recipe = state.currentDetail;
+    if (!container || !recipe) return;
 
-    const stepsHtml = (r.steps || [])
-      .map((step, idx) => `<li style="margin-bottom:8px;"><strong>ขั้นตอนที่ ${idx + 1}:</strong> ${step}</li>`)
-      .join('');
+    const baseServings = Math.max(1, Number(recipe.servings) || 2);
+    const targetServings = state.currentServings;
+    const isSaved = state.savedRecipeIds.has(Number(recipe.id));
+    const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+    const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
 
-    body.innerHTML = `
-      <h2 id="modal-title" style="margin:0 0 8px;">${r.title_th}</h2>
-      <p class="muted" style="margin-bottom:12px;">⏱ ${r.prep_minutes} นาที · 🔥 ${r.calories} kcal · ${SPICE_LABELS[r.spice_level] || r.spice_level}</p>
-      <h3 style="font-size:15px;">วัตถุดิบ</h3>
-      <ul style="list-style:none;padding:0;margin:0 0 14px;">${ingsHtml}</ul>
-      <h3 style="font-size:15px;">วิธีทำ</h3>
-      <ol style="padding-left:18px;margin:0 0 16px;">${stepsHtml}</ol>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn-outline" id="modal-save-btn" type="button">บันทึกสูตรนี้</button>
-        <button class="btn-primary" id="modal-cooked-btn" type="button">บันทึกว่าทำเมนูนี้แล้ว ✓</button>
+    let haveCount = 0;
+    const ingsHtml = ingredients.map((ing) => {
+      const have = isIngredientOwned(ing);
+      if (have) haveCount += 1;
+      const iconPath = normalizeIconPath(ing.icon_path, ing.slug);
+      const amount = scaleAmountText(ing.amount_text || '-', baseServings, targetServings);
+      const subNote = !have && ing.substitute_note && String(ing.substitute_note).trim()
+        ? String(ing.substitute_note).trim()
+        : '';
+      const subDisplay = subNote
+        ? (subNote.includes('แทน') ? subNote : `ใช้ ${subNote} แทนได้`)
+        : '';
+
+      return `
+        <div class="ingredient-row">
+          <div class="ingredient-main">
+            <span class="ing-check ${have ? 'have' : 'missing'}" aria-label="${have ? 'มีแล้ว' : 'ขาด'}">${have ? '✓' : '!'}</span>
+            <img class="ing-emoji" src="${escapeHtml(iconPath)}" alt="${escapeHtml(ing.name_th)}" loading="eager" decoding="async" />
+            <span class="ing-name">${escapeHtml(ing.name_th)}</span>
+            ${have ? '' : '<span class="ing-missing-tag">ขาด</span>'}
+            <span class="ing-qty">${escapeHtml(amount)}</span>
+          </div>
+          ${subDisplay ? `<p class="ing-sub-tip">💡 ${escapeHtml(subDisplay)}</p>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    const stepsHtml = steps.length > 0
+      ? steps
+          .map(
+            (step, idx) => `
+              <li class="step-item">
+                <span class="step-num">${idx + 1}</span>
+                <span class="step-text">${escapeHtml(step)}</span>
+              </li>
+            `
+          )
+          .join('')
+      : `<li class="step-item"><span class="step-num">1</span><span class="step-text">ยังไม่ได้ระบุขั้นตอนการทำสำหรับเมนูนี้</span></li>`;
+
+    const matchPercent = ingredients.length > 0
+      ? Math.round((haveCount / ingredients.length) * 100)
+      : (recipe.match_percent ?? 100);
+    const spiceLevel = recipe.spice_level || 'medium';
+    const spicePillClass = spiceLevel === 'hot' || spiceLevel === 'medium' ? 'spicy' : 'mild';
+    const spiceLabel = SPICE_LABELS[spiceLevel] || spiceLevel;
+    const applianceLabel = APPLIANCE_LABELS[recipe.appliance] || recipe.appliance || 'กระทะ';
+
+    container.innerHTML = `
+      <div class="detail-hero">
+        <img src="${escapeHtml(normalizeRecipeImage(recipe.image_url))}" alt="${escapeHtml(recipe.title_th)}" loading="eager" decoding="async" />
+        <div class="detail-topbar">
+          <button type="button" id="btn-detail-back" class="detail-float-btn" aria-label="กลับ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <span class="detail-brand-pill">Recipe-Thai-Finder-by-ingredient</span>
+          <div class="detail-actions-right">
+            <button
+              type="button"
+              class="detail-float-btn ${isSaved ? 'saved' : ''}"
+              data-detail-action="toggle-save"
+              aria-label="${isSaved ? 'นำออกจากที่บันทึก' : 'บันทึกสูตรนี้'}"
+            >
+              ${getBookmarkSvg(isSaved)}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-sheet">
+        <div class="detail-handle" aria-hidden="true"></div>
+
+        <div class="detail-title-row">
+          <div>
+            <h1 class="detail-title">${escapeHtml(recipe.title_th)}</h1>
+            ${recipe.title_en || recipe.description_th ? `<p class="detail-subtitle">${escapeHtml(recipe.title_en || recipe.description_th)}</p>` : ''}
+          </div>
+          <span class="detail-match-pill">${matchPercent}% ตรงตู้เย็น</span>
+        </div>
+
+        <div class="detail-stats">
+          <span class="stat-pill">⏱ ${Number(recipe.prep_minutes) || 0} นาที</span>
+          <span class="stat-pill">🔥 ${Number(recipe.calories) || 0} kcal</span>
+          <span class="stat-pill ${spicePillClass}">🌶 ${escapeHtml(spiceLabel)}</span>
+          <span class="stat-pill">🍳 ${escapeHtml(applianceLabel)}</span>
+        </div>
+
+        <div class="serving-row">
+          <span class="serving-label">จำนวนที่เสิร์ฟ</span>
+          <div class="serving-stepper">
+            <button type="button" class="stepper-btn" data-detail-action="serving-minus" aria-label="ลดจำนวนเสิร์ฟ">−</button>
+            <span class="stepper-val">${targetServings} ที่</span>
+            <button type="button" class="stepper-btn plus" data-detail-action="serving-plus" aria-label="เพิ่มจำนวนเสิร์ฟ">+</button>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-head">
+            <h3>วัตถุดิบ (${ingredients.length} อย่าง)</h3>
+            <span class="detail-section-summary">มีแล้ว ${haveCount}/${ingredients.length}</span>
+          </div>
+          <div class="ingredient-list">
+            ${ingsHtml || '<div class="ingredient-row"><span class="ing-name">ไม่มีรายการวัตถุดิบ</span></div>'}
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-head">
+            <h3>วิธีทำ (${steps.length} ขั้นตอน)</h3>
+          </div>
+          <ol class="steps-list">
+            ${stepsHtml}
+          </ol>
+        </div>
+      </div>
+
+      <div class="detail-sticky-cta">
+        <button
+          type="button"
+          class="btn-save-cooked ${state.detailCookedJustNow ? 'cooked-done' : ''}"
+          data-detail-action="log-cooked"
+        >
+          ${state.detailCookedJustNow ? 'บันทึกประวัติการทำแล้ว ✓' : 'บันทึกว่าทำเมนูนี้แล้ว ✓'}
+        </button>
+      </div>
+    `;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Profile View (View 5)
+  // ---------------------------------------------------------------------------
+
+  function buildSettingsSummaryText(profile) {
+    const spice = SPICE_LABELS[profile.default_spice] || SPICE_LABELS.medium;
+    const allergies = Array.isArray(profile.allergies) && profile.allergies.length > 0
+      ? profile.allergies.slice(0, 2).join(', ')
+      : 'ไม่จำกัดอาหาร';
+    const appliances = Array.isArray(profile.appliances) && profile.appliances.length > 0
+      ? profile.appliances.map((a) => APPLIANCE_SHORT_LABELS[a] || APPLIANCE_LABELS[a] || a).join('/')
+      : 'ทุกอุปกรณ์';
+    return `ตั้งค่า: ${spice} · ${allergies} · ${appliances}`;
+  }
+
+  function syncSettingsFormFromProfile() {
+    const p = state.profile;
+    const nameInput = $('#setting-name');
+    const spiceSelect = $('#setting-spice');
+    if (nameInput) nameInput.value = p.display_name || DEFAULT_PROFILE.display_name;
+    if (spiceSelect) spiceSelect.value = p.default_spice || 'medium';
+
+    const allergySet = new Set(Array.isArray(p.allergies) ? p.allergies : []);
+    $$('input[name="allergy"]').forEach((cb) => {
+      cb.checked = allergySet.has(cb.value);
+    });
+
+    const applianceSet = new Set(Array.isArray(p.appliances) ? p.appliances : []);
+    $$('input[name="appliance"]').forEach((cb) => {
+      cb.checked = applianceSet.has(cb.value);
+    });
+  }
+
+  function applyProfileDefaultsToFilters(profile) {
+    const validFilterSpices = ['none', 'medium', 'hot', 'all', 'mild'];
+    if (profile.default_spice && validFilterSpices.includes(profile.default_spice)) {
+      state.spice = profile.default_spice;
+    }
+
+    if (Array.isArray(profile.appliances) && profile.appliances.length > 0) {
+      if (state.appliance === 'all' || !profile.appliances.includes(state.appliance)) {
+        state.appliance = profile.appliances[0];
+      }
+    } else {
+      state.appliance = 'all';
+    }
+
+    syncCookingFilterPills();
+  }
+
+  function createProfileRecipeCard(recipe, mode) {
+    const card = document.createElement('article');
+    card.className = 'profile-recipe-card';
+    const metaExtra = mode === 'history'
+      ? `ทำเมื่อ ${formatCookedDate(recipe.cooked_at)}`
+      : `🔥 ${Number(recipe.calories) || 0} kcal`;
+
+    card.innerHTML = `
+      <div class="profile-recipe-thumb">
+        <img src="${escapeHtml(normalizeRecipeImage(recipe.image_url))}" alt="${escapeHtml(recipe.title_th)}" loading="lazy" decoding="async" />
+        <span class="glass-match-pill green">⏱ ${Number(recipe.prep_minutes) || 0} นาที</span>
+      </div>
+      <div class="profile-recipe-body">
+        <div class="profile-recipe-head">
+          <h4 class="profile-recipe-title">${escapeHtml(recipe.title_th)}</h4>
+        </div>
+        <p class="profile-recipe-meta">${escapeHtml(metaExtra)} · ${escapeHtml(SPICE_LABELS[recipe.spice_level] || recipe.spice_level || 'เผ็ดกลาง')}</p>
+        <button type="button" class="${mode === 'history' ? 'btn-card-soft' : 'btn-card-green'}">
+          ${mode === 'history' ? 'ทำอีกครั้ง' : 'ดูสูตร'}
+        </button>
       </div>
     `;
 
-    $('#modal-save-btn').onclick = async () => {
-      await apiPost('./api/profile.php', { action: 'toggle_save', recipe_id: r.id });
-      loadProfile();
-    };
-    $('#modal-cooked-btn').onclick = async () => {
-      await apiPost('./api/profile.php', { action: 'log_cooked', recipe_id: r.id });
-      loadProfile();
-      modal.hidden = true;
-    };
+    card.addEventListener('click', () => openRecipeDetail(recipe.id, recipe));
+    return card;
+  }
 
-    modal.hidden = false;
+  function renderProfileView() {
+    const nameEl = $('#profile-display-name');
+    const savedPill = $('#profile-saved-pill');
+    const historyPill = $('#profile-history-pill');
+    const summaryEl = $('#settings-summary-text');
+
+    if (nameEl) nameEl.textContent = state.profile.display_name || DEFAULT_PROFILE.display_name;
+    if (savedPill) savedPill.textContent = `บันทึก ${state.savedRecipes.length} สูตร`;
+    if (historyPill) historyPill.textContent = `เคยทำแล้ว ${state.cookingHistory.length} เมนู`;
+    if (summaryEl) summaryEl.textContent = buildSettingsSummaryText(state.profile);
+
+    // Saved list
+    const savedBox = $('#profile-saved-list');
+    if (savedBox) {
+      savedBox.innerHTML = '';
+      if (state.savedRecipes.length === 0) {
+        savedBox.innerHTML = `
+          <div class="empty-state-card">
+            <strong>ยังไม่มีสูตรที่บันทึกไว้</strong>
+            <p>กดไอคอนบันทึกบนการ์ดสูตรอาหารเพื่อเก็บเมนูโปรดไว้ทำภายหลัง</p>
+          </div>
+        `;
+      } else {
+        state.savedRecipes.forEach((r) => savedBox.appendChild(createProfileRecipeCard(r, 'saved')));
+      }
+    }
+
+    // History preview (top 3 inside Saved panel)
+    const previewBox = $('#profile-history-preview');
+    if (previewBox) {
+      previewBox.innerHTML = '';
+      if (state.cookingHistory.length === 0) {
+        previewBox.innerHTML = `
+          <div class="empty-state-card">
+            <strong>ยังไม่มีประวัติการทำอาหาร</strong>
+            <p>เมื่อกด “บันทึกว่าทำเมนูนี้แล้ว ✓” ในหน้าสูตรอาหาร ประวัติจะแสดงที่นี่</p>
+          </div>
+        `;
+      } else {
+        state.cookingHistory.slice(0, 3).forEach((r) => previewBox.appendChild(createProfileRecipeCard(r, 'history')));
+      }
+    }
+
+    // Full history list
+    const historyBox = $('#profile-history-list');
+    if (historyBox) {
+      historyBox.innerHTML = '';
+      if (state.cookingHistory.length === 0) {
+        historyBox.innerHTML = `
+          <div class="empty-state-card">
+            <strong>ยังไม่มีประวัติที่เคยทำทั้งหมด</strong>
+            <p>เมนูที่คุณบันทึกว่าทำแล้วจะถูกเก็บรวบรวมไว้ในหน้านี้</p>
+          </div>
+        `;
+      } else {
+        state.cookingHistory.forEach((r) => historyBox.appendChild(createProfileRecipeCard(r, 'history')));
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // API Actions
+  // ---------------------------------------------------------------------------
+
+  async function loadIngredients() {
+    try {
+      const data = await apiGet('./api/ingredients.php');
+      state.dbConnected = Boolean(data.db_connected);
+      buildCatalog(data.ingredients || [], data.icons_ready || []);
+    } catch {
+      state.dbConnected = false;
+      buildCatalog([], FALLBACK_ICONS_READY);
+    }
+
+    renderHomeQuickEmojis();
+    renderFridgeCategories();
+    renderFridgeSelectedTray();
+    renderFridgePreview();
+  }
+
+  async function loadRecipes() {
+    const reqSeq = ++state.recipesRequestSeq;
+    const params = new URLSearchParams();
+
+    if (state.selectedKeys.size > 0) {
+      params.set('ingredients', Array.from(state.selectedKeys).join(','));
+    }
+    if (state.spice && state.spice !== 'all') {
+      params.set('spice', state.spice);
+    }
+    if (state.appliance && state.appliance !== 'all') {
+      params.set('appliance', state.appliance);
+    }
+    if (state.maxTime && state.maxTime !== 'all') {
+      params.set('max_time', state.maxTime);
+    }
+    if (state.sort) {
+      params.set('sort', state.sort);
+    }
+    if (state.query.trim()) {
+      params.set('q', state.query.trim());
+    }
+
+    try {
+      const data = await apiGet(`./api/recipes.php?${params.toString()}`);
+      if (reqSeq !== state.recipesRequestSeq) return;
+
+      state.dbConnected = Boolean(data.db_connected);
+      state.exactMatches = Array.isArray(data.exact_matches) ? data.exact_matches : [];
+      state.nearMatches = Array.isArray(data.near_matches) ? data.near_matches : [];
+    } catch {
+      if (reqSeq !== state.recipesRequestSeq) return;
+      state.exactMatches = [];
+      state.nearMatches = [];
+    }
+
+    renderHomeRecipes();
+    renderFridgePreview();
+    if (state.activeView === 'results') {
+      renderResultsView();
+    }
+  }
+
+  async function loadProfile(syncFilters = false) {
+    const localProfile = readLocalProfile();
+
+    try {
+      const data = await apiGet('./api/profile.php');
+      state.dbConnected = Boolean(data.db_connected);
+
+      if (data.db_connected && data.profile) {
+        state.profile = {
+          ...DEFAULT_PROFILE,
+          ...data.profile,
+          allergies: Array.isArray(data.profile.allergies) ? data.profile.allergies : [],
+          appliances: Array.isArray(data.profile.appliances) ? data.profile.appliances : [],
+        };
+        writeLocalProfile(state.profile);
+      } else if (localProfile) {
+        state.profile = localProfile;
+      } else if (data.profile) {
+        state.profile = {
+          ...DEFAULT_PROFILE,
+          ...data.profile,
+          allergies: Array.isArray(data.profile.allergies) ? data.profile.allergies : [],
+          appliances: Array.isArray(data.profile.appliances) ? data.profile.appliances : [],
+        };
+      }
+
+      state.savedRecipes = Array.isArray(data.saved_recipes) ? data.saved_recipes : [];
+      state.cookingHistory = Array.isArray(data.cooking_history) ? data.cooking_history : [];
+    } catch {
+      if (localProfile) {
+        state.profile = localProfile;
+      }
+      state.savedRecipes = [];
+      state.cookingHistory = [];
+    }
+
+    state.savedRecipeIds = new Set(state.savedRecipes.map((r) => Number(r.id)));
+    syncSettingsFormFromProfile();
+    if (syncFilters) {
+      applyProfileDefaultsToFilters(state.profile);
+    }
+    renderProfileView();
+  }
+
+  async function toggleSaveRecipe(recipe) {
+    const recipeId = Number(recipe.id);
+    if (!recipeId) return;
+
+    const currentlySaved = state.savedRecipeIds.has(recipeId);
+    const nextSaved = !currentlySaved;
+
+    if (nextSaved) {
+      state.savedRecipeIds.add(recipeId);
+      if (!state.savedRecipes.some((r) => Number(r.id) === recipeId)) {
+        state.savedRecipes.unshift(recipe);
+      }
+    } else {
+      state.savedRecipeIds.delete(recipeId);
+      state.savedRecipes = state.savedRecipes.filter((r) => Number(r.id) !== recipeId);
+    }
+
+    renderHomeRecipes();
+    if (state.activeView === 'results') renderResultsView();
+    if (state.activeView === 'detail') renderRecipeDetail();
+    renderProfileView();
+
+    try {
+      const res = await apiPost('./api/profile.php', {
+        action: 'toggle_save',
+        recipe_id: recipeId,
+        saved: nextSaved,
+      });
+      if (res && res.persisted) {
+        await loadProfile(false);
+        renderHomeRecipes();
+        if (state.activeView === 'results') renderResultsView();
+        if (state.activeView === 'detail') renderRecipeDetail();
+      }
+    } catch {
+      // Keep optimistic state if offline
+    }
+  }
+
+  async function logCookedRecipe(recipe) {
+    const recipeId = Number(recipe.id);
+    if (!recipeId) return;
+
+    state.detailCookedJustNow = true;
+    state.cookingHistory.unshift({
+      ...recipe,
+      cooked_at: new Date().toISOString(),
+    });
+    renderRecipeDetail();
+    renderProfileView();
+
+    try {
+      const res = await apiPost('./api/profile.php', {
+        action: 'log_cooked',
+        recipe_id: recipeId,
+      });
+      if (res && res.persisted) {
+        await loadProfile(false);
+      }
+    } catch {
+      // Keep local update if offline
+    }
   }
 
   async function handleRandomPick() {
-    const data = await apiGet('./api/random.php');
-    if (data.recipe) {
-      openRecipeModal(data.recipe.id);
+    let data = null;
+    try {
+      data = await apiGet('./api/random.php');
+    } catch {
+      data = null;
+    }
+
+    if (data && data.recipe) {
+      const r = data.recipe;
+      const spiceText = SPICE_LABELS[r.spice_level] || r.spice_level || 'เผ็ดกลาง';
+      openModal(`
+        <div class="modal-icon-circle" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3.5" />
+            <circle cx="9" cy="9" r="1.2" fill="currentColor" />
+            <circle cx="15" cy="9" r="1.2" fill="currentColor" />
+            <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+            <circle cx="9" cy="15" r="1.2" fill="currentColor" />
+            <circle cx="15" cy="15" r="1.2" fill="currentColor" />
+          </svg>
+        </div>
+        <h3 class="modal-title">${escapeHtml(r.title_th)}</h3>
+        <p class="modal-desc">⏱ ${Number(r.prep_minutes) || 0} นาที · 🔥 ${Number(r.calories) || 0} kcal · 🌶 ${escapeHtml(spiceText)}</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary-pill" data-action="reroll-random">สุ่มใหม่</button>
+          <button type="button" class="btn-cta-green" data-action="open-random-detail">ดูสูตรนี้เลย →</button>
+        </div>
+      `);
+
+      const rerollBtn = $('[data-action="reroll-random"]', $('#app-modal-body'));
+      const openBtn = $('[data-action="open-random-detail"]', $('#app-modal-body'));
+      if (rerollBtn) rerollBtn.addEventListener('click', handleRandomPick);
+      if (openBtn) {
+        openBtn.addEventListener('click', () => {
+          closeModal();
+          openRecipeDetail(r.id, r);
+        });
+      }
       return;
     }
-    const modal = $('#recipe-modal');
-    $('#modal-body').innerHTML = `
-      <div class="empty-card" style="border:none;">
-        <div class="empty-ico">🎲</div>
-        <h4>ยังไม่มีเมนูในฐานข้อมูลให้สุ่ม</h4>
-        <p>${data.message || 'เมื่อนำเข้าสูตรอาหารลง MySQL แล้ว ปุ่มสุ่มเมนูจะเลือกเมนูเด็ดให้ทันทีครับ'}</p>
+
+    const message = (data && data.message)
+      ? data.message
+      : 'ยังไม่มีสูตรอาหารในฐานข้อมูล MySQL สำหรับสุ่ม เมื่อเพิ่มข้อมูลสูตรอาหารแล้ว ระบบจะสุ่มเมนูเด็ดให้ทันที';
+
+    openModal(`
+      <div class="modal-icon-circle" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="3.5" />
+          <circle cx="9" cy="9" r="1.2" fill="currentColor" />
+          <circle cx="15" cy="9" r="1.2" fill="currentColor" />
+          <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+          <circle cx="9" cy="15" r="1.2" fill="currentColor" />
+          <circle cx="15" cy="15" r="1.2" fill="currentColor" />
+        </svg>
       </div>
-    `;
-    modal.hidden = false;
+      <h3 class="modal-title">ยังไม่มีเมนูให้สุ่มในตอนนี้</h3>
+      <p class="modal-desc">${escapeHtml(message)}</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary-pill" data-action="close-modal">ปิด</button>
+        <button type="button" class="btn-cta-green" data-action="modal-go-fridge">เปิดตู้เย็นฉัน</button>
+      </div>
+    `);
   }
 
-  async function loadProfile() {
-    const data = await apiGet('./api/profile.php');
-    if (data.profile) {
-      state.profile = data.profile;
-      $('#profile-name').textContent = data.profile.display_name || 'เชฟประจำบ้าน';
-      $('#setting-name').value = data.profile.display_name || 'เชฟประจำบ้าน';
-      $('#setting-spice').value = data.profile.default_spice || 'all';
-    }
-    state.savedRecipes = data.saved_recipes || [];
-    state.cookingHistory = data.cooking_history || [];
-    $('#profile-stats').textContent = `บันทึก ${state.savedRecipes.length} สูตร · เคยทำแล้ว ${state.cookingHistory.length} เมนู`;
-
-    const savedBox = $('#saved-recipes-grid');
-    if (state.savedRecipes.length === 0) {
-      savedBox.innerHTML = `<div class="empty-card"><div class="empty-ico">🔖</div><h4>ยังไม่มีสูตรที่บันทึกไว้</h4><p>เมื่อมีเมนูอาหารในระบบ คุณสามารถกดบันทึกสูตรโปรดไว้ที่นี่ได้</p></div>`;
-    } else {
-      renderRecipeCards(savedBox, state.savedRecipes, false);
-    }
-
-    const histBox = $('#history-recipes-grid');
-    if (state.cookingHistory.length === 0) {
-      histBox.innerHTML = `<div class="empty-card"><div class="empty-ico">🍳</div><h4>ยังไม่มีประวัติสูตรที่เคยทำ</h4><p>เมนูที่คุณกด “บันทึกว่าทำเมนูนี้แล้ว ✓” จะถูกเก็บไว้ที่นี่</p></div>`;
-    } else {
-      renderRecipeCards(histBox, state.cookingHistory, false);
-    }
+  function openScanFridgeModal() {
+    openModal(`
+      <div class="modal-icon-circle green" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="6" width="18" height="13" rx="3" />
+          <circle cx="12" cy="12.5" r="3" />
+          <path d="M8.5 6l1.3-2h4.4l1.3 2" />
+        </svg>
+      </div>
+      <h3 class="modal-title">สแกนตู้เย็นด้วยกล้อง</h3>
+      <p class="modal-desc">ฟีเจอร์สแกนวัตถุดิบจากภาพถ่ายเตรียมโครงสร้างไว้พร้อมเชื่อมต่อโมดูล AI ในเวอร์ชันถัดไป ระหว่างนี้สามารถแตะเลือกอีโมจิวัตถุดิบ 3D ทั้ง 22 ชิ้นได้ทันที</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary-pill" data-action="close-modal">ปิด</button>
+        <button type="button" class="btn-cta-green" data-action="modal-go-fridge">เลือกวัตถุดิบ 3D</button>
+      </div>
+    `);
   }
+
+  // ---------------------------------------------------------------------------
+  // Event Binding
+  // ---------------------------------------------------------------------------
 
   function bindEvents() {
-    $$('[data-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    $$('[data-subtab]').forEach((btn) => {
-      btn.addEventListener('click', () => switchProfileSubtab(btn.dataset.subtab));
-    });
-
-    $('#goto-fridge-btn').addEventListener('click', () => switchTab('fridge'));
-    $('#apply-fridge-btn').addEventListener('click', () => switchTab('discover'));
-    $('#mobile-settings-shortcut').addEventListener('click', () => {
-      switchTab('profile');
-      switchProfileSubtab('settings');
-    });
-
-    const clearSelection = () => {
-      state.selectedIds.clear();
-      updateCounts();
-      renderIngredientPickers();
-      loadRecipes();
-    };
-    $('#clear-fridge-btn').addEventListener('click', clearSelection);
-    $('#ipad-clear-btn').addEventListener('click', clearSelection);
-
-    $('#search-input').addEventListener('input', (e) => {
-      state.query = e.target.value;
-      loadRecipes();
-    });
-
-    $$('#spice-filters .chip').forEach((btn) => {
+    // Bottom Navigation
+    $$('.bottom-nav .nav-item').forEach((btn) => {
       btn.addEventListener('click', () => {
-        $$('#spice-filters .chip').forEach((c) => c.classList.remove('active'));
-        btn.classList.add('active');
-        state.spice = btn.dataset.spice;
+        if (btn.dataset.nav) switchView(btn.dataset.nav);
+      });
+    });
+
+    // Home actions
+    const addFridgeBtn = $('#btn-home-add-fridge');
+    if (addFridgeBtn) {
+      addFridgeBtn.addEventListener('click', () => switchView('fridge'));
+    }
+
+    const searchInput = $('#home-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        clearTimeout(state.searchDebounceTimer);
+        state.searchDebounceTimer = setTimeout(() => {
+          loadRecipes();
+        }, 240);
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          clearTimeout(state.searchDebounceTimer);
+          loadRecipes().then(() => switchView('results'));
+        }
+      });
+    }
+
+    const scanBtn = $('#btn-scan-fridge');
+    if (scanBtn) {
+      scanBtn.addEventListener('click', openScanFridgeModal);
+    }
+
+    const randomBtn = $('#btn-home-random');
+    if (randomBtn) {
+      randomBtn.addEventListener('click', handleRandomPick);
+    }
+
+    const seeAllBtn = $('#btn-home-see-all');
+    if (seeAllBtn) {
+      seeAllBtn.addEventListener('click', () => switchView('results'));
+    }
+
+    // Fridge actions
+    const clearBtn = $('#btn-fridge-clear');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        state.selectedKeys.clear();
+        syncEmojiTileStates();
+        renderFridgeSelectedTray();
+        renderFridgePreview();
+        renderResultsActiveFilters();
+        loadRecipes();
+      });
+    }
+
+    $$('#filter-appliance .filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.appliance || 'all';
+        state.appliance = state.appliance === val ? 'all' : val;
+        syncCookingFilterPills();
+        renderResultsActiveFilters();
         loadRecipes();
       });
     });
 
-    $$('#appliance-filters .chip').forEach((btn) => {
+    $$('#filter-spice .filter-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        $$('#appliance-filters .chip').forEach((c) => c.classList.remove('active'));
-        btn.classList.add('active');
-        state.appliance = btn.dataset.appliance;
+        const val = btn.dataset.spice || 'all';
+        state.spice = state.spice === val ? 'all' : val;
+        syncCookingFilterPills();
+        renderResultsActiveFilters();
         loadRecipes();
       });
     });
 
-    $('#mobile-random-btn').addEventListener('click', handleRandomPick);
-    $('#side-random-btn').addEventListener('click', handleRandomPick);
-    $('#modal-close-btn').addEventListener('click', () => { $('#recipe-modal').hidden = true; });
-    $('#recipe-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'recipe-modal') $('#recipe-modal').hidden = true;
+    $$('#filter-time .filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.time || 'all';
+        state.maxTime = (state.maxTime === val && val !== 'all') ? 'all' : val;
+        syncCookingFilterPills();
+        renderResultsActiveFilters();
+        loadRecipes();
+      });
     });
 
-    $('#settings-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const appliances = $$('input[name="appliance"]:checked').map((el) => el.value);
-      const res = await apiPost('./api/profile.php', {
-        action: 'update_settings',
-        display_name: $('#setting-name').value,
-        default_spice: $('#setting-spice').value,
-        appliances,
-        allergies: [],
+    const fridgeSubmitBtn = $('#btn-fridge-submit');
+    if (fridgeSubmitBtn) {
+      fridgeSubmitBtn.addEventListener('click', () => switchView('results'));
+    }
+
+    // Results actions
+    const resultsBackBtn = $('#btn-results-back');
+    if (resultsBackBtn) {
+      resultsBackBtn.addEventListener('click', () => switchView('home'));
+    }
+
+    const resultsEditFridgeBtn = $('#btn-results-edit-fridge');
+    if (resultsEditFridgeBtn) {
+      resultsEditFridgeBtn.addEventListener('click', () => switchView('fridge'));
+    }
+
+    $$('#results-sort-bar .sort-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextSort = btn.dataset.sort || 'match';
+        if (state.sort === nextSort) return;
+        state.sort = nextSort;
+        syncSortBar();
+        loadRecipes();
       });
-      $('#settings-feedback').textContent = res.ok ? 'บันทึกการตั้งค่าเรียบร้อย' : (res.error || 'บันทึกไม่สำเร็จ');
-      loadProfile();
+    });
+
+    // Recipe Detail delegated events (works for both fallback #btn-detail-back and dynamic render)
+    const detailContainer = $('#detail-content');
+    if (detailContainer) {
+      detailContainer.addEventListener('click', (e) => {
+        const backBtn = e.target.closest('#btn-detail-back');
+        if (backBtn) {
+          switchView(state.previousView || 'home');
+          return;
+        }
+
+        const actionEl = e.target.closest('[data-detail-action]');
+        if (!actionEl || !state.currentDetail) return;
+
+        const action = actionEl.dataset.detailAction;
+        if (action === 'toggle-save') {
+          toggleSaveRecipe(state.currentDetail);
+        } else if (action === 'serving-minus') {
+          if (state.currentServings > 1) {
+            state.currentServings -= 1;
+            renderRecipeDetail();
+          }
+        } else if (action === 'serving-plus') {
+          if (state.currentServings < 12) {
+            state.currentServings += 1;
+            renderRecipeDetail();
+          }
+        } else if (action === 'log-cooked') {
+          logCookedRecipe(state.currentDetail);
+        }
+      });
+    }
+
+    // Profile actions
+    const profileSettingsTopBtn = $('#btn-profile-settings-top');
+    if (profileSettingsTopBtn) {
+      profileSettingsTopBtn.addEventListener('click', () => switchProfileSubtab('settings'));
+    }
+
+    $$('#profile-subtabs .seg-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.subtab) switchProfileSubtab(btn.dataset.subtab);
+      });
+    });
+
+    const openSettingsCardBtn = $('#btn-open-settings-card');
+    if (openSettingsCardBtn) {
+      openSettingsCardBtn.addEventListener('click', () => switchProfileSubtab('settings'));
+    }
+
+    // Settings Form Submit
+    const settingsForm = $('#settings-form');
+    if (settingsForm) {
+      settingsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const feedback = $('#settings-feedback');
+        const displayName = ($('#setting-name')?.value || '').trim() || DEFAULT_PROFILE.display_name;
+        const defaultSpice = $('#setting-spice')?.value || 'medium';
+        const allergies = $$('input[name="allergy"]:checked').map((el) => el.value);
+        const appliances = $$('input[name="appliance"]:checked').map((el) => el.value);
+
+        const payload = {
+          action: 'update_settings',
+          display_name: displayName,
+          default_spice: defaultSpice,
+          allergies,
+          appliances,
+        };
+
+        let nextProfile = {
+          id: 1,
+          display_name: displayName,
+          default_spice: defaultSpice,
+          allergies,
+          appliances,
+        };
+        let message = 'บันทึกการตั้งค่าเรียบร้อย';
+
+        try {
+          const res = await apiPost('./api/profile.php', payload);
+          if (res && res.profile) {
+            nextProfile = {
+              ...nextProfile,
+              ...res.profile,
+              allergies: Array.isArray(res.profile.allergies) ? res.profile.allergies : allergies,
+              appliances: Array.isArray(res.profile.appliances) ? res.profile.appliances : appliances,
+            };
+          }
+          if (res && res.message) {
+            message = res.message;
+          }
+        } catch {
+          message = 'บันทึกการตั้งค่าไว้ในเครื่องเรียบร้อย (โหมดออฟไลน์)';
+        }
+
+        state.profile = nextProfile;
+        writeLocalProfile(nextProfile);
+        applyProfileDefaultsToFilters(nextProfile);
+        renderProfileView();
+        renderResultsActiveFilters();
+        loadRecipes();
+
+        if (feedback) {
+          feedback.textContent = message;
+        }
+      });
+    }
+
+    // Modal close & delegated actions
+    const modalCloseBtn = $('#btn-modal-close');
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', closeModal);
+    }
+
+    const modalBackdrop = $('#app-modal');
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) {
+          closeModal();
+          return;
+        }
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+        const action = actionEl.dataset.action;
+        if (action === 'close-modal') {
+          closeModal();
+        } else if (action === 'modal-go-fridge') {
+          closeModal();
+          switchView('fridge');
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = $('#app-modal');
+        if (modal && !modal.hidden) closeModal();
+      }
     });
   }
+
+  // ---------------------------------------------------------------------------
+  // Bootstrap
+  // ---------------------------------------------------------------------------
 
   async function init() {
     bindEvents();
-    try {
-      const ingData = await apiGet('./api/ingredients.php');
-      state.dbConnected = Boolean(ingData.db_connected);
-      state.ingredients = ingData.ingredients || [];
-      state.iconsReady = ingData.icons_ready || [];
-      $('#db-status-text').textContent = state.dbConnected
-        ? 'เชื่อมต่อ MySQL แล้ว · พร้อมใช้งาน'
-        : 'โหมดรอเชื่อมต่อ MySQL (คลังอีโมจิ 3D พร้อมแล้ว)';
-    } catch {
-      $('#db-status-text').textContent = 'ไม่สามารถเรียก API ได้';
-    }
-    updateCounts();
-    renderIngredientPickers();
-    renderReadyIconsShowcase();
-    await Promise.all([loadRecipes(), loadProfile()]);
+    syncCookingFilterPills();
+    syncSortBar();
+    await Promise.all([loadIngredients(), loadProfile(true)]);
+    await loadRecipes();
   }
 
   init();

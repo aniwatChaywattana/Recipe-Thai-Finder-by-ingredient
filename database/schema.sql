@@ -69,8 +69,8 @@ CREATE TABLE IF NOT EXISTS `recipe_ingredients` (
 -- 5. โปรไฟล์และการตั้งค่าผู้ใช้
 CREATE TABLE IF NOT EXISTS `user_profiles` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  `display_name` VARCHAR(120) NOT NULL DEFAULT 'เชฟประจำบ้าน',
-  `default_spice` ENUM('all', 'none', 'mild', 'medium', 'hot') NOT NULL DEFAULT 'all',
+  `display_name` VARCHAR(120) NOT NULL DEFAULT 'คุณอนิวัฒน์ · เชฟประจำบ้าน',
+  `default_spice` ENUM('all', 'none', 'mild', 'medium', 'hot') NOT NULL DEFAULT 'medium',
   `allergies_json` JSON DEFAULT NULL,
   `appliances_json` JSON DEFAULT NULL,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -102,6 +102,6 @@ CREATE TABLE IF NOT EXISTS `cooking_history` (
   CONSTRAINT `fk_history_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- โปรไฟล์เริ่มต้น (ไม่เพิ่มเมนูอาหารและวัตถุดิบ)
+-- โปรไฟล์เริ่มต้น (ไม่เพิ่มเมนูอาหารและวัตถุดิบ — ตาราง ingredients และ recipes ว่าง 100%)
 INSERT IGNORE INTO `user_profiles` (`id`, `display_name`, `default_spice`, `allergies_json`, `appliances_json`)
-VALUES (1, 'เชฟประจำบ้าน', 'all', '[]', '["pan", "airfryer", "microwave"]');
+VALUES (1, 'คุณอนิวัฒน์ · เชฟประจำบ้าน', 'medium', '["ไม่ทานเนื้อวัว"]', '["pan", "airfryer"]');

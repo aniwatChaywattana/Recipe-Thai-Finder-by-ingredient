@@ -2,6 +2,18 @@
 require_once __DIR__ . '/db.php';
 
 $pdo = get_db();
+
+$maxTimeRaw = trim((string) ($_GET['max_time'] ?? 'all'));
+$maxTimeMinutes = ($maxTimeRaw !== '' && $maxTimeRaw !== 'all' && ctype_digit($maxTimeRaw) && (int) $maxTimeRaw > 0)
+    ? (int) $maxTimeRaw
+    : null;
+
+$allowedSorts = ['match', 'time', 'calories'];
+$sort = strtolower(trim((string) ($_GET['sort'] ?? 'match')));
+if (!in_array($sort, $allowedSorts, true)) {
+    $sort = 'match';
+}
+
 if (!$pdo) {
     json_response([
         'ok' => true,
@@ -9,6 +21,10 @@ if (!$pdo) {
         'exact_matches' => [],
         'near_matches' => [],
         'recipe' => null,
+        'filters' => [
+            'max_time' => $maxTimeMinutes ?? 'all',
+            'sort' => $sort,
+        ],
         'message' => 'ยังไม่เชื่อมต่อ MySQL (กำลังแสดงโหมดรอข้อมูล)',
     ]);
 }
@@ -24,7 +40,46 @@ function fetch_recipe_ingredients(PDO $pdo, int $recipeId): array
          ORDER BY ri.is_optional ASC, i.is_pantry_staple ASC, i.id ASC'
     );
     $stmt->execute([$recipeId]);
-    return $stmt->fetchAll();
+    return array_map(static function (array $row): array {
+        $row['id'] = (int) $row['id'];
+        $row['is_pantry_staple'] = (int) $row['is_pantry_staple'];
+        $row['is_optional'] = (int) $row['is_optional'];
+        return $row;
+    }, $stmt->fetchAll());
+}
+
+function normalize_recipe_row(array $recipe): array
+{
+    $recipe['id'] = (int) $recipe['id'];
+    $recipe['prep_minutes'] = (int) ($recipe['prep_minutes'] ?? 0);
+    $recipe['calories'] = (int) ($recipe['calories'] ?? 0);
+    $recipe['servings'] = (int) ($recipe['servings'] ?? 2);
+    $recipe['steps'] = json_decode((string) ($recipe['steps_json'] ?? '[]'), true) ?: [];
+    unset($recipe['steps_json']);
+    return $recipe;
+}
+
+function sort_recipe_matches(array &$list, string $sort): void
+{
+    usort($list, static function (array $a, array $b) use ($sort): int {
+        if ($sort === 'time') {
+            return ($a['prep_minutes'] <=> $b['prep_minutes'])
+                ?: ($b['match_percent'] <=> $a['match_percent'])
+                ?: ($a['missing_count'] <=> $b['missing_count'])
+                ?: ($a['id'] <=> $b['id']);
+        }
+        if ($sort === 'calories') {
+            return ($a['calories'] <=> $b['calories'])
+                ?: ($b['match_percent'] <=> $a['match_percent'])
+                ?: ($a['missing_count'] <=> $b['missing_count'])
+                ?: ($a['id'] <=> $b['id']);
+        }
+        // Default: 'match'
+        return ($b['match_percent'] <=> $a['match_percent'])
+            ?: ($a['missing_count'] <=> $b['missing_count'])
+            ?: ($a['prep_minutes'] <=> $b['prep_minutes'])
+            ?: ($a['id'] <=> $b['id']);
+    });
 }
 
 // 1. ดึงรายละเอียดสูตรเดี่ยว
@@ -36,11 +91,10 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         $recipe = $stmt->fetch();
 
         if (!$recipe) {
-            json_response(['ok' => false, 'error' => 'ไม่พบสูตรอาหาร'], 404);
+            json_response(['ok' => false, 'db_connected' => true, 'recipe' => null, 'error' => 'ไม่พบสูตรอาหาร'], 404);
         }
 
-        $recipe['steps'] = json_decode((string) $recipe['steps_json'], true) ?: [];
-        unset($recipe['steps_json']);
+        $recipe = normalize_recipe_row($recipe);
         $recipe['ingredients'] = fetch_recipe_ingredients($pdo, $recipeId);
 
         json_response([
@@ -49,20 +103,29 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             'recipe' => $recipe,
         ]);
     } catch (Throwable $e) {
-        json_response(['ok' => false, 'error' => 'ไม่สามารถอ่านข้อมูลสูตรอาหารได้'], 500);
+        json_response(['ok' => false, 'db_connected' => true, 'error' => 'ไม่สามารถอ่านข้อมูลสูตรอาหารได้'], 500);
     }
 }
 
-// 2. ค้นหาและจับคู่วัตถุดิบ (Exact 100% + Near-Match ขาด 1-2 อย่าง)
+// 2. ค้นหาและจับคู่วัตถุดิบ (รองรับทั้ง numeric IDs และ slugs, Exact 100% + Near-Match ขาด 1-2 อย่าง)
 $selectedIds = [];
+$selectedSlugs = [];
 if (!empty($_GET['ingredients'])) {
     foreach (explode(',', (string) $_GET['ingredients']) as $raw) {
-        if (is_numeric(trim($raw))) {
-            $selectedIds[] = (int) trim($raw);
+        $token = trim($raw);
+        if ($token === '') {
+            continue;
+        }
+        if (ctype_digit($token)) {
+            $selectedIds[] = (int) $token;
+        } else {
+            $selectedSlugs[] = strtolower($token);
         }
     }
     $selectedIds = array_values(array_unique($selectedIds));
+    $selectedSlugs = array_values(array_unique($selectedSlugs));
 }
+$hasSelectedIngredients = (count($selectedIds) > 0 || count($selectedSlugs) > 0);
 
 $spice = trim((string) ($_GET['spice'] ?? 'all'));
 $appliance = trim((string) ($_GET['appliance'] ?? 'all'));
@@ -80,6 +143,10 @@ try {
         $sql .= ' AND appliance = ?';
         $params[] = $appliance;
     }
+    if ($maxTimeMinutes !== null) {
+        $sql .= ' AND prep_minutes <= ?';
+        $params[] = $maxTimeMinutes;
+    }
     if ($query !== '') {
         $sql .= ' AND (title_th LIKE ? OR title_en LIKE ? OR description_th LIKE ?)';
         $like = '%' . $query . '%';
@@ -96,16 +163,16 @@ try {
     $exactMatches = [];
     $nearMatches = [];
 
-    foreach ($recipes as $r) {
-        $rid = (int) $r['id'];
+    foreach ($recipes as $row) {
+        $r = normalize_recipe_row($row);
+        $rid = $r['id'];
         $ings = fetch_recipe_ingredients($pdo, $rid);
-        $r['steps'] = json_decode((string) $r['steps_json'], true) ?: [];
-        unset($r['steps_json']);
         $r['ingredients'] = $ings;
 
+        // Pantry staples (is_pantry_staple = 1) and optional ingredients do not count as missing
         $required = array_values(array_filter(
             $ings,
-            fn ($item) => ((int) $item['is_optional'] === 0) && ((int) $item['is_pantry_staple'] === 0)
+            static fn (array $item): bool => ((int) $item['is_optional'] === 0) && ((int) $item['is_pantry_staple'] === 0)
         ));
 
         if (count($required) === 0) {
@@ -118,11 +185,17 @@ try {
         $substitutions = [];
 
         foreach ($required as $item) {
-            if (in_array((int) $item['id'], $selectedIds, true)) {
+            $itemId = (int) $item['id'];
+            $itemSlug = strtolower((string) ($item['slug'] ?? ''));
+            $isMatched = in_array($itemId, $selectedIds, true)
+                || ($itemSlug !== '' && in_array($itemSlug, $selectedSlugs, true));
+
+            if ($isMatched) {
                 $matchedReq++;
             } else {
                 $missing[] = [
-                    'id' => (int) $item['id'],
+                    'id' => $itemId,
+                    'slug' => $item['slug'] ?? '',
                     'name_th' => $item['name_th'],
                     'icon_path' => $item['icon_path'],
                     'substitute_note' => $item['substitute_note'],
@@ -133,6 +206,17 @@ try {
             }
         }
 
+        if (!$hasSelectedIngredients) {
+            $r['match_percent'] = 100;
+            $r['matched_count'] = $totalReq;
+            $r['required_count'] = $totalReq;
+            $r['missing_count'] = 0;
+            $r['missing_ingredients'] = [];
+            $r['substitutions'] = [];
+            $exactMatches[] = $r;
+            continue;
+        }
+
         $matchPercent = $totalReq > 0 ? (int) round(($matchedReq / $totalReq) * 100) : 100;
         $r['match_percent'] = $matchPercent;
         $r['matched_count'] = $matchedReq;
@@ -141,23 +225,26 @@ try {
         $r['missing_ingredients'] = $missing;
         $r['substitutions'] = $substitutions;
 
-        if (count($selectedIds) === 0) {
+        if ($r['missing_count'] === 0) {
             $exactMatches[] = $r;
-        } elseif (count($missing) === 0) {
-            $exactMatches[] = $r;
-        } elseif (count($missing) <= 2 && $matchedReq > 0) {
+        } elseif ($r['missing_count'] <= 2 && $matchedReq > 0) {
             $nearMatches[] = $r;
         }
     }
 
-    usort($nearMatches, fn ($a, $b) => $b['match_percent'] <=> $a['match_percent']);
+    sort_recipe_matches($exactMatches, $sort);
+    sort_recipe_matches($nearMatches, $sort);
 
     json_response([
         'ok' => true,
         'db_connected' => true,
         'exact_matches' => $exactMatches,
         'near_matches' => $nearMatches,
+        'filters' => [
+            'max_time' => $maxTimeMinutes ?? 'all',
+            'sort' => $sort,
+        ],
     ]);
 } catch (Throwable $e) {
-    json_response(['ok' => false, 'error' => 'ไม่สามารถค้นหาสูตรอาหารได้'], 500);
+    json_response(['ok' => false, 'db_connected' => true, 'error' => 'ไม่สามารถค้นหาสูตรอาหารได้'], 500);
 }

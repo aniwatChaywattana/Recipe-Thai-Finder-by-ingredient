@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF8F4" />
-  <title>Recipe-Thai-Finder-by-ingredient</title>
+  <title>Recipe-Thai-Finder-by-ingredient · วันนี้กินอะไรดี?</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='12' fill='%232E7D52'/%3E%3Cpath d='M12 24C12 15 19 10 27 10C27 18 21 25 12 24Z' fill='%23FFFFFF'/%3E%3Cpath d='M12 24L21 16' stroke='%232E7D52' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,242 +13,408 @@
   <link rel="stylesheet" href="./assets/css/app.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- iPad / Desktop Left Sidebar -->
-    <aside class="sidebar" aria-label="เมนูหลัก">
-      <div class="sidebar-brand">
-        <div class="brand-badge">🍳</div>
-        <div class="brand-text">
-          <div class="brand-name">Recipe-Thai-Finder</div>
-          <div class="brand-sub">by-ingredient</div>
-        </div>
-      </div>
+  <div class="mobile-shell" id="app-shell">
+    <main class="shell-main">
 
-      <nav class="sidebar-nav">
-        <button class="side-nav-btn active" data-tab="discover" type="button">
-          <span class="nav-svg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </span>
-          <span>ค้นเมนูจากของที่มี</span>
-        </button>
-        <button class="side-nav-btn" data-tab="fridge" type="button">
-          <span class="nav-svg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 10h14M9 6v2M9 14v3"/></svg>
-          </span>
-          <span>ตู้เย็นของฉัน</span>
-          <span class="nav-pill" id="side-fridge-count">0</span>
-        </button>
-        <button class="side-nav-btn" data-tab="profile" type="button">
-          <span class="nav-svg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
-          </span>
-          <span>โปรไฟล์ &amp; สูตรของฉัน</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <button class="random-cta-btn" id="side-random-btn" type="button">
-          <span class="random-cta-title">คิดไม่ออก? สุ่มเมนูเลย!</span>
-          <span class="random-cta-sub">สุ่มจากของในตู้เย็นทันที</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="main-area">
-      <!-- Mobile Header -->
-      <header class="mobile-header">
-        <div class="mobile-brand">
-          <span class="brand-badge sm">🍳</span>
-          <div>
-            <h1 class="mobile-title">Recipe-Thai-Finder-by-ingredient</h1>
-            <p class="mobile-sub" id="db-status-text">กำลังเชื่อมต่อฐานข้อมูล...</p>
-          </div>
-        </div>
-        <button class="icon-btn" id="mobile-settings-shortcut" type="button" aria-label="ตั้งค่าโปรไฟล์">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-        </button>
-      </header>
-
-      <!-- TAB 1: ค้นเมนู (Discover / Fridge Finder) -->
-      <section class="tab-panel active" id="tab-discover">
-        <div class="discover-layout">
-          <!-- iPad Split Left Pane (Quick Fridge Picker) -->
-          <div class="ipad-fridge-pane">
-            <div class="pane-head">
-              <h2>วัตถุดิบในตู้เย็น</h2>
-              <button class="text-btn" id="ipad-clear-btn" type="button">ล้างทั้งหมด</button>
+      <!-- =========================================================
+           VIEW 1: HOME FRIDGE FINDER (01-home-fridge-finder.svg)
+      ========================================================== -->
+      <section class="view active" id="view-home" aria-label="หน้าแรกค้นหาเมนู">
+        <header class="home-header">
+          <div class="home-brand-group">
+            <div class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="38" height="38" rx="12" fill="#2E7D52" />
+                <path d="M12 24.5C12 15.5 19 10.5 27 10.5C27 18.5 21 25.5 12 24.5Z" fill="#FFFFFF" />
+                <path d="M12 24.5L21 16.5" stroke="#2E7D52" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
             </div>
-            <div id="ipad-quick-ingredients" class="emoji-grid compact"></div>
-          </div>
-
-          <!-- Results / Main Discover Column -->
-          <div class="discover-main">
-            <div class="search-row">
-              <div class="search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input type="search" id="search-input" placeholder="ค้นหาชื่อเมนูอาหารไทย..." />
-              </div>
-              <button class="random-pill-btn mobile-only" id="mobile-random-btn" type="button">
-                🎲 สุ่มเมนู
-              </button>
-            </div>
-
-            <!-- Mobile Quick 3D Emoji Strip -->
-            <div class="mobile-quick-section mobile-only">
-              <div class="section-head">
-                <h3>วัตถุดิบด่วนในตู้เย็น</h3>
-                <button class="text-btn" id="goto-fridge-btn" type="button">เลือกทั้งหมด →</button>
-              </div>
-              <div id="mobile-quick-ingredients" class="emoji-strip"></div>
-            </div>
-
-            <!-- Filters -->
-            <div class="filters-bar">
-              <div class="filter-group" id="spice-filters">
-                <button class="chip active" data-spice="all" type="button">ทุกระดับเผ็ด</button>
-                <button class="chip" data-spice="none" type="button">ไม่เผ็ด</button>
-                <button class="chip" data-spice="mild" type="button">เผ็ดน้อย</button>
-                <button class="chip" data-spice="medium" type="button">เผ็ดกลาง</button>
-                <button class="chip" data-spice="hot" type="button">เผ็ดมาก 🌶️</button>
-              </div>
-              <div class="filter-group" id="appliance-filters">
-                <button class="chip active" data-appliance="all" type="button">ทุกอุปกรณ์</button>
-                <button class="chip" data-appliance="pan" type="button">กระทะ</button>
-                <button class="chip" data-appliance="airfryer" type="button">หม้อทอด</button>
-                <button class="chip" data-appliance="microwave" type="button">ไมโครเวฟ</button>
-              </div>
-            </div>
-
-            <!-- Exact Matches -->
-            <div class="results-section">
-              <div class="section-head">
-                <h3>ทำได้ทันทีจากของที่มี</h3>
-                <span class="count-pill" id="exact-count">0 เมนู</span>
-              </div>
-              <div id="exact-recipes-grid" class="recipes-grid"></div>
-            </div>
-
-            <!-- Near Matches -->
-            <div class="results-section">
-              <div class="section-head">
-                <h3>แนะนำเพิ่มเติม · ขาดอีก 1–2 อย่าง</h3>
-                <span class="count-pill amber" id="near-count">0 เมนู</span>
-              </div>
-              <div id="near-recipes-grid" class="recipes-grid"></div>
+            <div class="home-titles">
+              <p class="brand-kicker">Recipe-Thai-Finder-by-ingredient</p>
+              <h1 class="home-headline">วันนี้กินอะไรดี?</h1>
             </div>
           </div>
-        </div>
-      </section>
+          <button
+            type="button"
+            id="btn-home-add-fridge"
+            class="circle-add-btn"
+            aria-label="เพิ่มวัตถุดิบในตู้เย็น"
+            title="เลือกวัตถุดิบในตู้เย็น"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </header>
 
-      <!-- TAB 2: ตู้เย็นฉัน (My Fridge 3D Emoji Picker) -->
-      <section class="tab-panel" id="tab-fridge">
-        <div class="fridge-header">
-          <div>
-            <h2>ตู้เย็นของฉัน</h2>
-            <p class="muted">แตะเลือกวัตถุดิบที่มีอยู่เพื่อจับคู่สูตรอาหารไทยอัตโนมัติ</p>
-          </div>
-          <div class="fridge-actions">
-            <button class="btn-outline" id="clear-fridge-btn" type="button">ล้างที่เลือก</button>
-            <button class="btn-primary" id="apply-fridge-btn" type="button">ดูสูตรที่ทำได้ (<span id="fridge-selected-count">0</span>)</button>
-          </div>
+        <!-- Search Pill Bar -->
+        <div class="search-pill">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l4 4" />
+          </svg>
+          <input
+            type="search"
+            id="home-search-input"
+            class="search-input"
+            placeholder="ค้นหาเมนู หรือ วัตถุดิบที่มีในตู้เย็น..."
+            autocomplete="off"
+          />
+          <button type="button" id="btn-scan-fridge" class="scan-pill-btn">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5.5" width="14" height="10.5" rx="2.5" />
+              <circle cx="10" cy="10.75" r="2.5" />
+              <path d="M7.5 5.5L8.6 3.8h2.8l1.1 1.7" />
+            </svg>
+            <span>สแกนตู้เย็น</span>
+          </button>
         </div>
 
-        <div id="fridge-categories-container" class="fridge-categories"></div>
+        <!-- Quick Fridge 3D Emoji Strip -->
+        <div id="home-quick-emojis" class="emoji-row" aria-label="วัตถุดิบในตู้เย็นด่วน"></div>
 
-        <!-- Ready 3D Emoji Library Showcase (shown clearly so 22 3D icons are ready for DB mapping) -->
-        <div class="emoji-ready-card">
+        <!-- Orange Randomizer Banner -->
+        <div class="random-banner">
+          <div class="random-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="16" height="16" rx="3.5" fill="#FFFFFF" />
+              <circle cx="8.5" cy="8.5" r="1.4" fill="#E87A24" />
+              <circle cx="15.5" cy="8.5" r="1.4" fill="#E87A24" />
+              <circle cx="12" cy="12" r="1.4" fill="#E87A24" />
+              <circle cx="8.5" cy="15.5" r="1.4" fill="#E87A24" />
+              <circle cx="15.5" cy="15.5" r="1.4" fill="#E87A24" />
+            </svg>
+          </div>
+          <div class="random-copy">
+            <div class="random-title">คิดไม่ออก? สุ่มเมนูเลย!</div>
+            <div class="random-sub">สุ่มจากวัตถุดิบที่มีในตู้เย็นใน 1 คลิก</div>
+          </div>
+          <button type="button" id="btn-home-random" class="btn-random-cta">สุ่มเลย!</button>
+        </div>
+
+        <!-- Section: เมนูแนะนำวันนี้ -->
+        <div class="section-block">
           <div class="section-head">
-            <h3>คลังอีโมจิ 3D พร้อมใช้งาน (22 วัตถุดิบ)</h3>
-            <span class="count-pill">พร้อมเชื่อม MySQL</span>
+            <h2 class="section-title">เมนูแนะนำวันนี้</h2>
+            <span class="section-pill">ตรงตู้เย็นที่สุด</span>
           </div>
-          <p class="muted small">อีโมจิ 3D เหล่านี้ถูกเตรียมไว้ใน <code>assets/icons-3d/</code> เรียบร้อยแล้ว และจะจับคู่กับรายการวัตถุดิบจากฐานข้อมูลทันทีเมื่อนำเข้าข้อมูล</p>
-          <div id="ready-icons-showcase" class="emoji-grid showcase"></div>
+          <div id="home-hero-slot"></div>
+        </div>
+
+        <!-- Section: เมนูทำได้ทันที -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">เมนูทำได้ทันที</h2>
+            <button type="button" id="btn-home-see-all" class="section-link">ดูทั้งหมด ›</button>
+          </div>
+          <div id="home-instant-carousel" class="h-carousel"></div>
         </div>
       </section>
 
-      <!-- TAB 3: โปรไฟล์ (Saved Recipes + Cooking History + Settings) -->
-      <section class="tab-panel" id="tab-profile">
-        <div class="profile-hero-card">
-          <div class="profile-identity">
-            <div class="avatar-circle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
-            </div>
-            <div>
-              <h2 id="profile-name">เชฟประจำบ้าน</h2>
-              <p class="muted" id="profile-stats">บันทึก 0 สูตร · เคยทำแล้ว 0 เมนู</p>
+      <!-- =========================================================
+           VIEW 2: MY FRIDGE PICKER (02-ingredient-picker.svg)
+      ========================================================== -->
+      <section class="view" id="view-fridge" aria-label="ตู้เย็นฉัน">
+        <header class="page-header">
+          <div class="page-header-left">
+            <p class="brand-kicker">Recipe-Thai-Finder-by-ingredient</p>
+            <h1 class="page-title">ตู้เย็นฉัน</h1>
+            <p class="page-subtitle">เลือกวัตถุดิบที่มี เพื่อจับคู่สูตรอาหารไทยทันที</p>
+          </div>
+          <button type="button" id="btn-fridge-clear" class="btn-pill-outline">ล้างทั้งหมด</button>
+        </header>
+
+        <!-- Selected Tray Bar -->
+        <div class="selected-tray" aria-label="วัตถุดิบที่เลือกไว้">
+          <div id="fridge-selected-icons" class="selected-mini-icons"></div>
+          <span id="fridge-selected-pill" class="pill-green">0 อย่าง</span>
+        </div>
+
+        <!-- 4 Categorized 3D Emoji Sections -->
+        <div id="fridge-categories" class="fridge-categories"></div>
+
+        <!-- Cooking Filters Card -->
+        <div class="filters-card">
+          <div class="filter-section">
+            <div class="filter-label">อุปกรณ์ครัว</div>
+            <div id="filter-appliance" class="filter-pills">
+              <button type="button" class="filter-pill active" data-appliance="pan">กระทะ</button>
+              <button type="button" class="filter-pill" data-appliance="airfryer">หม้อทอดไร้น้ำมัน</button>
+              <button type="button" class="filter-pill" data-appliance="microwave">ไมโครเวฟ</button>
             </div>
           </div>
-          <div class="profile-subtabs">
-            <button class="subtab-btn active" data-subtab="saved" type="button">สูตรที่บันทึกไว้</button>
-            <button class="subtab-btn" data-subtab="history" type="button">ประวัติที่เคยทำ</button>
-            <button class="subtab-btn" data-subtab="settings" type="button">⚙️ ตั้งค่า</button>
+
+          <div class="filter-section">
+            <div class="filter-label">ระดับความเผ็ด</div>
+            <div id="filter-spice" class="filter-pills">
+              <button type="button" class="filter-pill spice-pill" data-spice="none">ไม่เผ็ด</button>
+              <button type="button" class="filter-pill spice-pill active" data-spice="medium">เผ็ดกลาง</button>
+              <button type="button" class="filter-pill spice-pill" data-spice="hot">เผ็ดมาก</button>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-label">เวลาทำอาหาร</div>
+            <div id="filter-time" class="filter-pills">
+              <button type="button" class="filter-pill active" data-time="15">≤ 15 นาที</button>
+              <button type="button" class="filter-pill" data-time="30">≤ 30 นาที</button>
+              <button type="button" class="filter-pill" data-time="all">ไม่จำกัด</button>
+            </div>
           </div>
         </div>
 
-        <div class="subtab-panel active" id="subtab-saved">
-          <div id="saved-recipes-grid" class="recipes-grid"></div>
+        <!-- Bottom Match Preview Strip -->
+        <div class="match-preview-strip">
+          <div class="preview-avatars" id="fridge-preview-avatars" aria-hidden="true">
+            <span class="preview-avatar"><img src="./assets/icons-3d/minced_pork.png" alt="" /></span>
+            <span class="preview-avatar"><img src="./assets/icons-3d/basil.png" alt="" /></span>
+            <span class="preview-avatar"><img src="./assets/icons-3d/egg.png" alt="" /></span>
+            <span class="preview-avatar"><img src="./assets/icons-3d/chili.png" alt="" /></span>
+          </div>
+          <div id="fridge-preview-text" class="preview-text">
+            <strong>พร้อมทำได้ทันที 0 เมนู</strong>
+            <span>เลือกวัตถุดิบเพื่อจับคู่สูตรอาหารไทย</span>
+          </div>
         </div>
 
-        <div class="subtab-panel" id="subtab-history">
-          <div id="history-recipes-grid" class="recipes-grid"></div>
+        <!-- Submit CTA -->
+        <button type="button" id="btn-fridge-submit" class="btn-cta-green">ดู 0 สูตรที่ทำได้ →</button>
+      </section>
+
+      <!-- =========================================================
+           VIEW 3: RECIPE RESULTS (03-recipe-results.svg)
+      ========================================================== -->
+      <section class="view" id="view-results" aria-label="ผลลัพธ์สูตรอาหาร">
+        <header class="results-header">
+          <p class="brand-kicker">Recipe-Thai-Finder-by-ingredient</p>
+          <div class="results-header-row">
+            <button type="button" id="btn-results-back" class="icon-back-btn" aria-label="กลับหน้าแรก">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>
+            </button>
+            <h1 class="results-title"><span id="results-title">สูตรอาหารที่จับคู่ได้ (0)</span></h1>
+            <button type="button" id="btn-results-edit-fridge" class="btn-pill-green-soft">แก้ตู้เย็น</button>
+          </div>
+        </header>
+
+        <!-- Active Filter Chips -->
+        <div id="results-active-filters" class="active-chips-row"></div>
+
+        <!-- Sort Bar -->
+        <div id="results-sort-bar" class="sort-bar" role="tablist" aria-label="เรียงลำดับผลลัพธ์">
+          <button type="button" class="sort-pill active" data-sort="match">ตรงวัตถุดิบสุด</button>
+          <button type="button" class="sort-pill" data-sort="time">ทำเร็วสุด</button>
+          <button type="button" class="sort-pill" data-sort="calories">แคลอรีน้อยสุด</button>
         </div>
 
-        <div class="subtab-panel" id="subtab-settings">
-          <form id="settings-form" class="settings-card">
-            <h3>ตั้งค่าความชอบส่วนตัว</h3>
-            <label class="field">
-              <span>ชื่อแสดงผล</span>
-              <input type="text" id="setting-name" value="เชฟประจำบ้าน" />
+        <!-- Exact Match Cards -->
+        <div id="results-exact-list" class="results-list"></div>
+
+        <!-- Near-Match Section -->
+        <div class="near-divider">
+          <div class="near-divider-left">
+            <span class="near-dot" aria-hidden="true"></span>
+            <h2 class="near-title">แนะนำเพิ่มเติม · ขาดอีก 1–2 อย่าง</h2>
+          </div>
+          <span class="near-sort-badge">เรียงตามใกล้เคียง</span>
+        </div>
+        <div id="results-near-list" class="results-list"></div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 4: RECIPE DETAIL (04-recipe-detail.svg)
+      ========================================================== -->
+      <section class="view view-detail" id="view-detail" aria-label="รายละเอียดสูตรอาหาร">
+        <div id="detail-content" class="detail-container">
+          <div class="detail-topbar static-fallback">
+            <button type="button" id="btn-detail-back" class="detail-float-btn" aria-label="กลับ">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <span class="detail-brand-pill">Recipe-Thai-Finder-by-ingredient</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 5: PROFILE, SAVED & HISTORY (05-profile-saved-history.svg)
+      ========================================================== -->
+      <section class="view" id="view-profile" aria-label="โปรไฟล์และสูตรของฉัน">
+        <header class="profile-topbar">
+          <p class="brand-kicker">Recipe-Thai-Finder-by-ingredient</p>
+          <button type="button" id="btn-profile-settings-top" class="btn-settings-top">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="2.8" />
+              <path d="M10 3.2v1.6M10 15.2v1.6M3.2 10h1.6M15.2 10h1.6M5.2 5.2l1.1 1.1M13.7 13.7l1.1 1.1M14.8 5.2l-1.1 1.1M6.3 13.7l-1.1 1.1" />
+            </svg>
+            <span>ตั้งค่า</span>
+          </button>
+        </header>
+
+        <!-- Profile Identity Card -->
+        <div class="profile-identity">
+          <div class="profile-avatar" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="13.5" r="5.5" fill="#2E7D52" fill-opacity="0.2" stroke="#2E7D52" stroke-width="1.8" />
+              <path d="M8.5 28C10 22.8 13.6 21 18 21C22.4 21 26 22.8 27.5 28" stroke="#2E7D52" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="profile-meta">
+            <h2 id="profile-display-name" class="profile-name">คุณอนิวัฒน์ · เชฟประจำบ้าน</h2>
+            <div class="profile-stat-pills">
+              <span id="profile-saved-pill" class="pill-green-soft">บันทึก 0 สูตร</span>
+              <span id="profile-history-pill" class="pill-amber-soft">เคยทำแล้ว 0 เมนู</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Pill Sub-tabs -->
+        <div id="profile-subtabs" class="segmented-tabs" role="tablist">
+          <button type="button" class="seg-tab active" data-subtab="saved" role="tab" aria-selected="true">บันทึกไว้</button>
+          <button type="button" class="seg-tab" data-subtab="history" role="tab" aria-selected="false">ประวัติที่เคยทำ</button>
+          <button type="button" class="seg-tab" data-subtab="settings" role="tab" aria-selected="false">ตั้งค่า</button>
+        </div>
+
+        <!-- Subtab Panel 1: บันทึกไว้ -->
+        <div id="profile-panel-saved" class="profile-panel active">
+          <div class="section-head">
+            <h3 class="section-title sm">สูตรที่บันทึกไว้</h3>
+          </div>
+          <div id="profile-saved-list" class="profile-card-list"></div>
+
+          <div class="section-head mt-16">
+            <h3 class="section-title sm">ประวัติที่เคยทำล่าสุด</h3>
+          </div>
+          <div id="profile-history-preview" class="profile-card-list"></div>
+
+          <!-- Bottom Quick Settings Card -->
+          <button type="button" id="btn-open-settings-card" class="settings-shortcut-card">
+            <span class="settings-shortcut-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="2.7" />
+                <path d="M10 3.5v1.5M10 15v1.5M3.5 10H5M15 10h1.5M5.4 5.4l1.1 1.1M13.5 13.5l1.1 1.1M14.6 5.4l-1.1 1.1M6.5 13.5l-1.1 1.1" />
+              </svg>
+            </span>
+            <span class="settings-shortcut-body">
+              <span class="settings-shortcut-title">ความชอบและอุปกรณ์ครัว</span>
+              <span id="settings-summary-text" class="settings-shortcut-sub">ตั้งค่า: เผ็ดกลาง · ไม่ทานเนื้อวัว · กระทะ/หม้อทอด</span>
+            </span>
+            <svg class="settings-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 5l5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Subtab Panel 2: ประวัติที่เคยทำ -->
+        <div id="profile-panel-history" class="profile-panel">
+          <div class="section-head">
+            <h3 class="section-title sm">ประวัติที่เคยทำทั้งหมด</h3>
+          </div>
+          <div id="profile-history-list" class="profile-card-list"></div>
+        </div>
+
+        <!-- Subtab Panel 3: ตั้งค่า -->
+        <div id="profile-panel-settings" class="profile-panel">
+          <form id="settings-form" class="settings-form-card">
+            <h3 class="settings-form-title">ตั้งค่าความชอบและอุปกรณ์ครัว</h3>
+
+            <label class="form-field">
+              <span class="field-label">ชื่อแสดงผล</span>
+              <input type="text" id="setting-name" class="field-input" value="คุณอนิวัฒน์ · เชฟประจำบ้าน" placeholder="ระบุชื่อแสดงผล" />
             </label>
-            <label class="field">
-              <span>ระดับความเผ็ดเริ่มต้น</span>
-              <select id="setting-spice">
-                <option value="all">ทุกระดับเผ็ด</option>
+
+            <label class="form-field">
+              <span class="field-label">ระดับความเผ็ดเริ่มต้น</span>
+              <select id="setting-spice" class="field-select">
                 <option value="none">ไม่เผ็ด</option>
                 <option value="mild">เผ็ดน้อย</option>
-                <option value="medium">เผ็ดกลาง</option>
+                <option value="medium" selected>เผ็ดกลาง</option>
                 <option value="hot">เผ็ดมาก</option>
+                <option value="all">ทุกระดับความเผ็ด</option>
               </select>
             </label>
-            <div class="field">
-              <span>อุปกรณ์ครัวที่มี</span>
-              <div class="checkbox-row">
-                <label><input type="checkbox" name="appliance" value="pan" checked /> กระทะ</label>
-                <label><input type="checkbox" name="appliance" value="airfryer" checked /> หม้อทอดไร้น้ำมัน</label>
-                <label><input type="checkbox" name="appliance" value="microwave" checked /> ไมโครเวฟ</label>
+
+            <div class="form-field">
+              <span class="field-label">อาหารที่แพ้ / ไม่รับประทาน</span>
+              <div class="check-grid">
+                <label class="check-pill"><input type="checkbox" name="allergy" value="ไม่ทานเนื้อวัว" checked /><span>ไม่ทานเนื้อวัว</span></label>
+                <label class="check-pill"><input type="checkbox" name="allergy" value="แพ้กุ้ง / อาหารทะเล" /><span>แพ้กุ้ง / อาหารทะเล</span></label>
+                <label class="check-pill"><input type="checkbox" name="allergy" value="แพ้ถั่วลิสง" /><span>แพ้ถั่วลิสง</span></label>
+                <label class="check-pill"><input type="checkbox" name="allergy" value="ไม่ทานนม / เนย" /><span>ไม่ทานนม / เนย</span></label>
               </div>
             </div>
-            <button class="btn-primary" type="submit">บันทึกการตั้งค่า</button>
-            <p class="muted small" id="settings-feedback"></p>
+
+            <div class="form-field">
+              <span class="field-label">อุปกรณ์ครัวที่มี</span>
+              <div class="check-grid">
+                <label class="check-pill"><input type="checkbox" name="appliance" value="pan" checked /><span>กระทะ</span></label>
+                <label class="check-pill"><input type="checkbox" name="appliance" value="airfryer" checked /><span>หม้อทอดไร้น้ำมัน</span></label>
+                <label class="check-pill"><input type="checkbox" name="appliance" value="microwave" /><span>ไมโครเวฟ</span></label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-cta-green">บันทึกการตั้งค่า</button>
+            <p id="settings-feedback" class="settings-feedback" aria-live="polite"></p>
           </form>
         </div>
       </section>
+
     </main>
 
-    <!-- Mobile Bottom Navigation (3 Tabs) -->
-    <nav class="mobile-bottom-nav" aria-label="แถบนำทางมือถือ">
-      <button class="bottom-nav-btn active" data-tab="discover" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span>ค้นเมนู</span>
-      </button>
-      <button class="bottom-nav-btn" data-tab="fridge" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 10h14M9 6v2M9 14v3"/></svg>
-        <span>ตู้เย็นฉัน</span>
-        <span class="bottom-badge" id="mobile-fridge-count">0</span>
-      </button>
-      <button class="bottom-nav-btn" data-tab="profile" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
-        <span>โปรไฟล์</span>
-      </button>
+    <!-- =========================================================
+         BOTTOM NAVIGATION BAR (3 Tabs — Exact Figma Mobile Lite)
+    ========================================================== -->
+    <nav class="bottom-nav" aria-label="แถบนำทางหลัก">
+      <div class="bottom-nav-row">
+        <button type="button" class="nav-item active" data-nav="home" aria-current="page">
+          <span class="nav-pill-bg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4 4" />
+            </svg>
+          </span>
+          <span class="nav-label">ค้นเมนู</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="fridge">
+          <span class="nav-pill-bg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5.5" y="2.5" width="13" height="19" rx="3" />
+              <line x1="5.5" y1="9.5" x2="18.5" y2="9.5" />
+              <line x1="9" y1="5.8" x2="9" y2="7.2" />
+              <line x1="9" y1="12.5" x2="9" y2="16" />
+            </svg>
+          </span>
+          <span class="nav-label">ตู้เย็นฉัน</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="profile">
+          <span class="nav-pill-bg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.5" r="3.8" />
+              <path d="M5 19.5C6.2 15.6 8.8 14 12 14C15.2 14 17.8 15.6 19 19.5" />
+            </svg>
+          </span>
+          <span class="nav-label">โปรไฟล์</span>
+        </button>
+      </div>
+      <div class="home-indicator" aria-hidden="true"></div>
     </nav>
   </div>
 
-  <!-- Recipe Detail Modal (Standard Recipe Detail — no Cook Mode / no timer) -->
-  <div class="modal-backdrop" id="recipe-modal" hidden>
-    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close-btn" type="button" aria-label="ปิด">✕</button>
-      <div id="modal-body"></div>
+  <!-- =========================================================
+       SIMPLE MODAL (Randomizer & Scan Fridge)
+  ========================================================== -->
+  <div id="app-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="หน้าต่างแจ้งเตือน">
+    <div class="modal-card">
+      <button type="button" id="btn-modal-close" class="modal-close-btn" aria-label="ปิดหน้าต่าง">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="app-modal-body" class="modal-body"></div>
     </div>
   </div>
 
