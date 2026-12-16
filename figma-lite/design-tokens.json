@@ -1,0 +1,532 @@
+{
+  "$metadata": {
+    "name": "Recipe-Thai-Finder-by-ingredient Lite Design Tokens",
+    "version": "1.0.0-lite",
+    "description": "W3C Design Tokens / Tokens Studio for Figma token set for Recipe Thai Finder Lite — Fridge & Cook Only (Mobile iPhone 16 & iPad Pro 11\" Landscape)",
+    "tokenSetOrder": [
+      "global"
+    ]
+  },
+  "global": {
+    "color": {
+      "brand": {
+        "primary": {
+          "$value": "#2E7D52",
+          "$type": "color",
+          "$description": "Thai Basil Green — Primary CTA, active tab, matched ingredient status"
+        },
+        "primaryHover": {
+          "$value": "#1F5C3B",
+          "$type": "color",
+          "$description": "Deep Thai Basil Green — Pressed/hover state for primary actions"
+        },
+        "primaryTint": {
+          "$value": "#E7F4EC",
+          "$type": "color",
+          "$description": "Soft Basil Tint — Selected ingredient chip, matched badge background, active sidebar item"
+        },
+        "accent": {
+          "$value": "#E87A24",
+          "$type": "color",
+          "$description": "Curry / Saffron Amber — Surprise Me CTA, missing ingredient highlight"
+        },
+        "accentHover": {
+          "$value": "#C96314",
+          "$type": "color",
+          "$description": "Deep Saffron Amber — Pressed/hover state for accent buttons"
+        },
+        "accentTint": {
+          "$value": "#FFF1E6",
+          "$type": "color",
+          "$description": "Warm Saffron Tint — Missing ingredient badge background, highlight banner fill"
+        },
+        "chili": {
+          "$value": "#D64545",
+          "$type": "color",
+          "$description": "Chili Red — High spice level, destructive action"
+        },
+        "chiliTint": {
+          "$value": "#FDECEC",
+          "$type": "color",
+          "$description": "Soft Chili Tint — Hot spice pill fill, destructive action tint"
+        }
+      },
+      "neutral": {
+        "canvas": {
+          "$value": "#FAF8F4",
+          "$type": "color",
+          "$description": "Warm Jasmine Cream — Main app canvas background"
+        },
+        "surface": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "Pure White — Elevated cards, modals, bottom sheets, sidebar"
+        },
+        "surfaceSubtle": {
+          "$value": "#F2EFE9",
+          "$type": "color",
+          "$description": "Steamed Rice Beige — Search inputs, unselected chips, secondary containers"
+        },
+        "border": {
+          "$value": "#E5E0D8",
+          "$type": "color",
+          "$description": "Warm Sand Border — Card strokes, list dividers, input outlines"
+        },
+        "borderStrong": {
+          "$value": "#D4CEC3",
+          "$type": "color",
+          "$description": "Stronger divider for iPad split-pane separators and focused inputs"
+        },
+        "textPrimary": {
+          "$value": "#1E2421",
+          "$type": "color",
+          "$description": "Deep Herb Charcoal — Primary headings, recipe titles, body copy"
+        },
+        "textSecondary": {
+          "$value": "#5C6660",
+          "$type": "color",
+          "$description": "Muted Sage Gray — Subtitles, metadata (kcal, time, spice level), inactive tabs"
+        },
+        "textMuted": {
+          "$value": "#8A938E",
+          "$type": "color",
+          "$description": "Placeholder text and disabled states"
+        },
+        "textInverse": {
+          "$value": "#FFFFFF",
+          "$type": "color",
+          "$description": "Text on dark/primary/accent filled surfaces"
+        }
+      },
+      "semantic": {
+        "matchFull": {
+          "$value": "{color.brand.primary}",
+          "$type": "color",
+          "$description": "100% ingredient match text/icon"
+        },
+        "matchFullBg": {
+          "$value": "{color.brand.primaryTint}",
+          "$type": "color",
+          "$description": "100% ingredient match badge background"
+        },
+        "missingIngredient": {
+          "$value": "{color.brand.accent}",
+          "$type": "color",
+          "$description": "Missing 1-2 ingredients warning text/icon"
+        },
+        "missingIngredientBg": {
+          "$value": "{color.brand.accentTint}",
+          "$type": "color",
+          "$description": "Missing ingredient badge background"
+        },
+        "spiceMild": {
+          "$value": "#2E7D52",
+          "$type": "color",
+          "$description": "ไม่เผ็ด / เผ็ดน้อย"
+        },
+        "spiceMedium": {
+          "$value": "#E87A24",
+          "$type": "color",
+          "$description": "เผ็ดกลาง"
+        },
+        "spiceHot": {
+          "$value": "#D64545",
+          "$type": "color",
+          "$description": "เผ็ดมาก / แซ่บจัดจ้าน"
+        }
+      }
+    },
+    "typography": {
+      "fontFamily": {
+        "thai": {
+          "$value": "IBM Plex Sans Thai",
+          "$type": "fontFamily",
+          "$description": "Primary UI typeface for Thai copy with crisp legibility on small and large screens"
+        },
+        "numeric": {
+          "$value": "Plus Jakarta Sans",
+          "$type": "fontFamily",
+          "$description": "Secondary typeface for numbers (% match, kcal, prep time, timers) and English labels"
+        },
+        "stack": {
+          "$value": "'IBM Plex Sans Thai', 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif",
+          "$type": "fontFamily",
+          "$description": "Complete CSS/SVG fallback stack"
+        }
+      },
+      "fontWeight": {
+        "regular": {
+          "$value": "400",
+          "$type": "fontWeight"
+        },
+        "medium": {
+          "$value": "500",
+          "$type": "fontWeight"
+        },
+        "semibold": {
+          "$value": "600",
+          "$type": "fontWeight"
+        },
+        "bold": {
+          "$value": "700",
+          "$type": "fontWeight"
+        }
+      },
+      "fontSize": {
+        "xs": {
+          "$value": "11px",
+          "$type": "dimension",
+          "$description": "Tab labels, micro badges"
+        },
+        "sm": {
+          "$value": "13px",
+          "$type": "dimension",
+          "$description": "Metadata, chips, secondary captions"
+        },
+        "base": {
+          "$value": "15px",
+          "$type": "dimension",
+          "$description": "Standard Thai body text"
+        },
+        "md": {
+          "$value": "16px",
+          "$type": "dimension",
+          "$description": "Card titles, button labels, list rows"
+        },
+        "lg": {
+          "$value": "18px",
+          "$type": "dimension",
+          "$description": "Section headers"
+        },
+        "xl": {
+          "$value": "22px",
+          "$type": "dimension",
+          "$description": "Mobile screen titles"
+        },
+        "2xl": {
+          "$value": "26px",
+          "$type": "dimension",
+          "$description": "iPad screen titles, hero recipe titles"
+        },
+        "3xl": {
+          "$value": "32px",
+          "$type": "dimension",
+          "$description": "Cook Mode timer display, match percentage KPI"
+        },
+        "cookStep": {
+          "$value": "24px",
+          "$type": "dimension",
+          "$description": "iPad Kitchen Counter Cook Mode large instruction text"
+        }
+      },
+      "lineHeight": {
+        "tight": {
+          "$value": "1.25",
+          "$type": "number",
+          "$description": "Numeric displays and single-line badges"
+        },
+        "snug": {
+          "$value": "1.4",
+          "$type": "number",
+          "$description": "Headings and card titles"
+        },
+        "normal": {
+          "$value": "1.55",
+          "$type": "number",
+          "$description": "Thai body copy (extra vertical breathing room for upper/lower vowels and tone marks)"
+        },
+        "relaxed": {
+          "$value": "1.65",
+          "$type": "number",
+          "$description": "Cooking step instructions for effortless reading from arm's length"
+        }
+      },
+      "textStyles": {
+        "screenTitleMobile": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{typography.fontFamily.thai}",
+            "fontWeight": "{typography.fontWeight.bold}",
+            "fontSize": "{typography.fontSize.xl}",
+            "lineHeight": "{typography.lineHeight.snug}"
+          }
+        },
+        "screenTitleIpad": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{typography.fontFamily.thai}",
+            "fontWeight": "{typography.fontWeight.bold}",
+            "fontSize": "{typography.fontSize.2xl}",
+            "lineHeight": "{typography.lineHeight.snug}"
+          }
+        },
+        "sectionHeading": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{typography.fontFamily.thai}",
+            "fontWeight": "{typography.fontWeight.semibold}",
+            "fontSize": "{typography.fontSize.lg}",
+            "lineHeight": "{typography.lineHeight.snug}"
+          }
+        },
+        "cardTitle": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{typography.fontFamily.thai}",
+            "fontWeight": "{typography.fontWeight.semibold}",
+            "fontSize": "{typography.fontSize.md}",
+            "lineHeight": "{typography.lineHeight.snug}"
+          }
+        },
+        "body": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{typography.fontFamily.thai}",
+            "fontWeight": "{typography.fontWeight.regular}",
+            "fontSize": "{typography.fontSize.base}",
+            "lineHeight": "{typography.lineHeight.normal}"
+          }
+        },
+        "caption": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{typography.fontFamily.thai}",
+            "fontWeight": "{typography.fontWeight.medium}",
+            "fontSize": "{typography.fontSize.sm}",
+            "lineHeight": "{typography.lineHeight.normal}"
+          }
+        },
+        "badge": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{typography.fontFamily.thai}",
+            "fontWeight": "{typography.fontWeight.semibold}",
+            "fontSize": "{typography.fontSize.xs}",
+            "lineHeight": "{typography.lineHeight.tight}"
+          }
+        },
+        "numericKpi": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{typography.fontFamily.numeric}",
+            "fontWeight": "{typography.fontWeight.bold}",
+            "fontSize": "{typography.fontSize.3xl}",
+            "lineHeight": "{typography.lineHeight.tight}"
+          }
+        },
+        "cookModeInstruction": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{typography.fontFamily.thai}",
+            "fontWeight": "{typography.fontWeight.medium}",
+            "fontSize": "{typography.fontSize.cookStep}",
+            "lineHeight": "{typography.lineHeight.relaxed}"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "0": {
+        "$value": "0px",
+        "$type": "dimension"
+      },
+      "1": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "5": {
+        "$value": "20px",
+        "$type": "dimension"
+      },
+      "6": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "8": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "10": {
+        "$value": "40px",
+        "$type": "dimension"
+      },
+      "12": {
+        "$value": "48px",
+        "$type": "dimension"
+      },
+      "16": {
+        "$value": "64px",
+        "$type": "dimension"
+      }
+    },
+    "borderRadius": {
+      "sm": {
+        "$value": "8px",
+        "$type": "dimension",
+        "$description": "Small badges, checkboxes, compact buttons"
+      },
+      "md": {
+        "$value": "12px",
+        "$type": "dimension",
+        "$description": "Inputs, inner thumbnails, secondary cards"
+      },
+      "lg": {
+        "$value": "16px",
+        "$type": "dimension",
+        "$description": "Primary recipe cards, banners, cook step cards"
+      },
+      "xl": {
+        "$value": "24px",
+        "$type": "dimension",
+        "$description": "Bottom sheets, modals, hero containers"
+      },
+      "pill": {
+        "$value": "999px",
+        "$type": "dimension",
+        "$description": "Ingredient chips, filter pills, Surprise Me CTA"
+      }
+    },
+    "shadow": {
+      "card": {
+        "$type": "shadow",
+        "$value": {
+          "color": "rgba(30, 36, 33, 0.06)",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "10px",
+          "spread": "0px"
+        },
+        "$description": "Default soft elevation for white cards on Warm Jasmine Cream canvas"
+      },
+      "cardHover": {
+        "$type": "shadow",
+        "$value": {
+          "color": "rgba(30, 36, 33, 0.10)",
+          "offsetX": "0px",
+          "offsetY": "6px",
+          "blur": "18px",
+          "spread": "0px"
+        },
+        "$description": "Elevated state on hover or active selection"
+      },
+      "floatingBar": {
+        "$type": "shadow",
+        "$value": {
+          "color": "rgba(30, 36, 33, 0.08)",
+          "offsetX": "0px",
+          "offsetY": "-4px",
+          "blur": "16px",
+          "spread": "0px"
+        },
+        "$description": "Sticky bottom CTA bars and mobile bottom tab bar"
+      },
+      "accentGlow": {
+        "$type": "shadow",
+        "$value": {
+          "color": "rgba(232, 122, 36, 0.24)",
+          "offsetX": "0px",
+          "offsetY": "6px",
+          "blur": "16px",
+          "spread": "0px"
+        },
+        "$description": "Highlight glow for 'คิดไม่ออก? สุ่มเมนูเลย!' banner and CTA"
+      }
+    },
+    "breakpoints": {
+      "mobile": {
+        "width": {
+          "$value": "393px",
+          "$type": "dimension",
+          "$description": "iPhone 16 viewport width"
+        },
+        "height": {
+          "$value": "852px",
+          "$type": "dimension",
+          "$description": "iPhone 16 viewport height"
+        },
+        "columns": {
+          "$value": "4",
+          "$type": "number"
+        },
+        "margin": {
+          "$value": "16px",
+          "$type": "dimension"
+        },
+        "gutter": {
+          "$value": "12px",
+          "$type": "dimension"
+        },
+        "statusBarHeight": {
+          "$value": "54px",
+          "$type": "dimension"
+        },
+        "bottomTabBarHeight": {
+          "$value": "84px",
+          "$type": "dimension"
+        }
+      },
+      "ipadLandscape": {
+        "width": {
+          "$value": "1194px",
+          "$type": "dimension",
+          "$description": "iPad Pro 11\" Landscape viewport width"
+        },
+        "height": {
+          "$value": "834px",
+          "$type": "dimension",
+          "$description": "iPad Pro 11\" Landscape viewport height"
+        },
+        "columns": {
+          "$value": "12",
+          "$type": "number"
+        },
+        "margin": {
+          "$value": "24px",
+          "$type": "dimension"
+        },
+        "gutter": {
+          "$value": "16px",
+          "$type": "dimension"
+        },
+        "statusBarHeight": {
+          "$value": "24px",
+          "$type": "dimension"
+        },
+        "sidebarWidth": {
+          "$value": "220px",
+          "$type": "dimension",
+          "$description": "Expanded left navigation rail"
+        },
+        "sidebarCollapsedWidth": {
+          "$value": "76px",
+          "$type": "dimension",
+          "$description": "Collapsed icon-only rail used in Kitchen Counter Cook Mode"
+        }
+      },
+      "touchTarget": {
+        "minimum": {
+          "$value": "44px",
+          "$type": "dimension",
+          "$description": "iOS/iPadOS Human Interface Guidelines minimum tap target"
+        },
+        "cookMode": {
+          "$value": "56px",
+          "$type": "dimension",
+          "$description": "Oversized touch targets for hands-busy cooking on iPad"
+        }
+      }
+    }
+  }
+}

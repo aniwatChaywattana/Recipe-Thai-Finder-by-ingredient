@@ -82,6 +82,7 @@
     previousView: 'home',
     profileSubTab: 'saved',
     dbConnected: false,
+    staticMode: false,
     ingredientsSource: 'icons', // 'db' | 'icons'
     catalog: [],
     catalogByKey: new Map(),
@@ -139,21 +140,100 @@
     return url.trim();
   }
 
+  async function parseSafeJsonResponse(res) {
+    if (!res) {
+      return { ok: false, static_mode: true };
+    }
+    const contentType = String(res.headers.get('content-type') || '').toLowerCase();
+    const isJsonContent = contentType.includes('application/json') || contentType.includes('+json');
+    if (!isJsonContent) {
+      return { ok: false, static_mode: true };
+    }
+    try {
+      const text = await res.text();
+      if (!text || !text.trim()) {
+        return { ok: false, static_mode: true };
+      }
+      const parsed = JSON.parse(text);
+      if (!parsed || typeof parsed !== 'object') {
+        return { ok: false, static_mode: true };
+      }
+      return parsed;
+    } catch {
+      return { ok: false, static_mode: true };
+    }
+  }
+
   async function apiGet(url) {
-    const res = await fetch(url, { headers: { Accept: 'application/json' } });
-    return res.json();
+    if (state.staticMode) {
+      return { ok: false, static_mode: true };
+    }
+    try {
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      const data = await parseSafeJsonResponse(res);
+      if (data && data.static_mode) {
+        state.staticMode = true;
+      }
+      return data;
+    } catch {
+      state.staticMode = true;
+      return { ok: false, static_mode: true };
+    }
   }
 
   async function apiPost(url, body) {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(body),
+    if (state.staticMode) {
+      return { ok: false, static_mode: true };
+    }
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(body),
+      });
+      const data = await parseSafeJsonResponse(res);
+      if (data && data.static_mode) {
+        state.staticMode = true;
+      }
+      return data;
+    } catch {
+      state.staticMode = true;
+      return { ok: false, static_mode: true };
+    }
+  }
+
+  async function loadStaticIconsFromManifest() {
+    let manifestMap = null;
+    try {
+      const res = await fetch('./assets/icons-3d/manifest.json', {
+        headers: { Accept: 'application/json' },
+      });
+      if (res && res.ok) {
+        const text = await res.text();
+        const decoded = JSON.parse(text);
+        if (decoded && typeof decoded === 'object') {
+          manifestMap = (decoded.icons && typeof decoded.icons === 'object') ? decoded.icons : decoded;
+        }
+      }
+    } catch {
+      manifestMap = null;
+    }
+
+    return FALLBACK_ICONS_READY.map((item) => {
+      const rawPath = manifestMap && typeof manifestMap[item.slug] === 'string'
+        ? manifestMap[item.slug]
+        : item.icon_path;
+      return {
+        slug: item.slug,
+        thai_name: item.thai_name,
+        category_slug: item.category_slug,
+        icon_path: String(rawPath || `assets/icons-3d/${item.slug}.png`).replace(/^\.?\//, ''),
+        is_pantry_staple: Number(item.is_pantry_staple || 0),
+      };
     });
-    return res.json();
   }
 
   function readLocalProfile() {
@@ -593,10 +673,16 @@
       const hasQuery = state.query.trim().length > 0;
       const title = hasQuery
         ? `ไม่พบเมนูที่ค้นหา "${state.query.trim()}"`
-        : 'ยังไม่มีสูตรอาหารในฐานข้อมูล (0 เมนู)';
+        : state.staticMode
+          ? 'โหมดพรีวิวพร้อมใช้งาน (0 เมนู)'
+          : 'ยังไม่มีสูตรอาหารในฐานข้อมูล (0 เมนู)';
       const desc = selectedCount > 0
-        ? `คุณเลือกวัตถุดิบไว้แล้ว ${selectedCount} อย่าง · เมื่อเพิ่มสูตรอาหารลง MySQL ระบบจะจับคู่เมนูแนะนำวันนี้ให้ทันที`
-        : 'คลังวัตถุดิบ 3D ทั้ง 22 ชิ้นพร้อมเลือกใช้งานแล้ว · เมื่อนำเข้าสูตรอาหารลง MySQL เมนูแนะนำจะแสดงที่นี่ทันที';
+        ? state.staticMode
+          ? `คุณเลือกวัตถุดิบไว้แล้ว ${selectedCount} อย่าง · โหมดพรีวิวแบบ Static พร้อมทดลองเลือกวัตถุดิบและตัวกรองได้ครบทุกหน้า`
+          : `คุณเลือกวัตถุดิบไว้แล้ว ${selectedCount} อย่าง · เมื่อเพิ่มสูตรอาหารลง MySQL ระบบจะจับคู่เมนูแนะนำวันนี้ให้ทันที`
+        : state.staticMode
+          ? 'คลังวัตถุดิบ 3D ทั้ง 22 ชิ้นพร้อมแตะทดลองใช้งานแล้ว · เมื่อรันบนเซิร์ฟเวอร์ PHP + MySQL เมนูแนะนำจะแสดงที่นี่ทันที'
+          : 'คลังวัตถุดิบ 3D ทั้ง 22 ชิ้นพร้อมเลือกใช้งานแล้ว · เมื่อนำเข้าสูตรอาหารลง MySQL เมนูแนะนำจะแสดงที่นี่ทันที';
 
       slot.innerHTML = `
         <div class="hero-empty-card">
@@ -706,7 +792,11 @@
           </div>
           <div class="carousel-empty-text">
             <strong>พร้อมทำทันที 0 เมนู</strong>
-            <span>แตะอีโมจิ 3D ด้านบนเพื่อเลือกของในตู้เย็นไว้รอสูตรจาก MySQL ได้เลย</span>
+            <span>${escapeHtml(
+              state.staticMode
+                ? 'แตะอีโมจิ 3D ด้านบนเพื่อทดลองเลือกวัตถุดิบในโหมดพรีวิวได้เลย'
+                : 'แตะอีโมจิ 3D ด้านบนเพื่อเลือกของในตู้เย็นไว้รอสูตรจาก MySQL ได้เลย'
+            )}</span>
           </div>
         </div>
       `;
@@ -877,7 +967,9 @@
         : 'ยังไม่มีสูตรที่ทำได้ทันที (0 เมนู)';
       const desc = state.dbConnected
         ? 'ลองปรับตัวกรอง หรือเพิ่มข้อมูลสูตรอาหารลงตาราง recipes ใน MySQL'
-        : 'ฐานข้อมูลยังว่างอยู่ (0 สูตร) · เมื่อนำเข้าข้อมูลเมนูอาหารลง MySQL ผลลัพธ์จะแสดงที่นี่ทันที';
+        : state.staticMode
+          ? 'โหมดพรีวิวแบบ Static (ยังไม่ได้เชื่อม PHP + MySQL) · สามารถทดลองเลือกวัตถุดิบ 3D และตัวกรองได้ครบทุกหน้า'
+          : 'ฐานข้อมูลยังว่างอยู่ (0 สูตร) · เมื่อนำเข้าข้อมูลเมนูอาหารลง MySQL ผลลัพธ์จะแสดงที่นี่ทันที';
 
       container.innerHTML = `
         <div class="empty-state-card">
@@ -949,13 +1041,9 @@
 
   async function openRecipeDetail(recipeId, fallbackRecipe = null) {
     let recipe = fallbackRecipe;
-    try {
-      const data = await apiGet(`./api/recipes.php?id=${encodeURIComponent(recipeId)}`);
-      if (data && data.recipe) {
-        recipe = data.recipe;
-      }
-    } catch {
-      // Fall back to preloaded recipe if available
+    const data = await apiGet(`./api/recipes.php?id=${encodeURIComponent(recipeId)}`);
+    if (data && !data.static_mode && data.recipe) {
+      recipe = data.recipe;
     }
 
     if (!recipe) {
@@ -1273,13 +1361,19 @@
   // ---------------------------------------------------------------------------
 
   async function loadIngredients() {
-    try {
-      const data = await apiGet('./api/ingredients.php');
+    const data = await apiGet('./api/ingredients.php');
+
+    if (data && !data.static_mode) {
       state.dbConnected = Boolean(data.db_connected);
-      buildCatalog(data.ingredients || [], data.icons_ready || []);
-    } catch {
+      const iconsReady = Array.isArray(data.icons_ready) && data.icons_ready.length > 0
+        ? data.icons_ready
+        : await loadStaticIconsFromManifest();
+      buildCatalog(Array.isArray(data.ingredients) ? data.ingredients : [], iconsReady);
+    } else {
+      state.staticMode = true;
       state.dbConnected = false;
-      buildCatalog([], FALLBACK_ICONS_READY);
+      const iconsReady = await loadStaticIconsFromManifest();
+      buildCatalog([], iconsReady);
     }
 
     renderHomeQuickEmojis();
@@ -1311,15 +1405,15 @@
       params.set('q', state.query.trim());
     }
 
-    try {
-      const data = await apiGet(`./api/recipes.php?${params.toString()}`);
-      if (reqSeq !== state.recipesRequestSeq) return;
+    const data = await apiGet(`./api/recipes.php?${params.toString()}`);
+    if (reqSeq !== state.recipesRequestSeq) return;
 
+    if (data && !data.static_mode) {
       state.dbConnected = Boolean(data.db_connected);
       state.exactMatches = Array.isArray(data.exact_matches) ? data.exact_matches : [];
       state.nearMatches = Array.isArray(data.near_matches) ? data.near_matches : [];
-    } catch {
-      if (reqSeq !== state.recipesRequestSeq) return;
+    } else {
+      state.dbConnected = false;
       state.exactMatches = [];
       state.nearMatches = [];
     }
@@ -1333,9 +1427,9 @@
 
   async function loadProfile(syncFilters = false) {
     const localProfile = readLocalProfile();
+    const data = await apiGet('./api/profile.php');
 
-    try {
-      const data = await apiGet('./api/profile.php');
+    if (data && !data.static_mode) {
       state.dbConnected = Boolean(data.db_connected);
 
       if (data.db_connected && data.profile) {
@@ -1359,7 +1453,8 @@
 
       state.savedRecipes = Array.isArray(data.saved_recipes) ? data.saved_recipes : [];
       state.cookingHistory = Array.isArray(data.cooking_history) ? data.cooking_history : [];
-    } catch {
+    } else {
+      state.dbConnected = false;
       if (localProfile) {
         state.profile = localProfile;
       }
@@ -1397,20 +1492,16 @@
     if (state.activeView === 'detail') renderRecipeDetail();
     renderProfileView();
 
-    try {
-      const res = await apiPost('./api/profile.php', {
-        action: 'toggle_save',
-        recipe_id: recipeId,
-        saved: nextSaved,
-      });
-      if (res && res.persisted) {
-        await loadProfile(false);
-        renderHomeRecipes();
-        if (state.activeView === 'results') renderResultsView();
-        if (state.activeView === 'detail') renderRecipeDetail();
-      }
-    } catch {
-      // Keep optimistic state if offline
+    const res = await apiPost('./api/profile.php', {
+      action: 'toggle_save',
+      recipe_id: recipeId,
+      saved: nextSaved,
+    });
+    if (res && !res.static_mode && res.persisted) {
+      await loadProfile(false);
+      renderHomeRecipes();
+      if (state.activeView === 'results') renderResultsView();
+      if (state.activeView === 'detail') renderRecipeDetail();
     }
   }
 
@@ -1426,28 +1517,19 @@
     renderRecipeDetail();
     renderProfileView();
 
-    try {
-      const res = await apiPost('./api/profile.php', {
-        action: 'log_cooked',
-        recipe_id: recipeId,
-      });
-      if (res && res.persisted) {
-        await loadProfile(false);
-      }
-    } catch {
-      // Keep local update if offline
+    const res = await apiPost('./api/profile.php', {
+      action: 'log_cooked',
+      recipe_id: recipeId,
+    });
+    if (res && !res.static_mode && res.persisted) {
+      await loadProfile(false);
     }
   }
 
   async function handleRandomPick() {
-    let data = null;
-    try {
-      data = await apiGet('./api/random.php');
-    } catch {
-      data = null;
-    }
+    const data = await apiGet('./api/random.php');
 
-    if (data && data.recipe) {
+    if (data && !data.static_mode && data.recipe) {
       const r = data.recipe;
       const spiceText = SPICE_LABELS[r.spice_level] || r.spice_level || 'เผ็ดกลาง';
       openModal(`
@@ -1481,9 +1563,11 @@
       return;
     }
 
-    const message = (data && data.message)
-      ? data.message
-      : 'ยังไม่มีสูตรอาหารในฐานข้อมูล MySQL สำหรับสุ่ม เมื่อเพิ่มข้อมูลสูตรอาหารแล้ว ระบบจะสุ่มเมนูเด็ดให้ทันที';
+    const message = (data && data.static_mode)
+      ? 'กำลังแสดงโหมดพรีวิวแบบ Static (ยังไม่ได้เชื่อมต่อ PHP + MySQL) · สามารถทดลองเลือกวัตถุดิบ 3D ทั้ง 22 ชิ้นในหน้าตู้เย็นฉันได้ทันที'
+      : (data && data.message)
+        ? data.message
+        : 'ยังไม่มีสูตรอาหารในฐานข้อมูล MySQL สำหรับสุ่ม เมื่อเพิ่มข้อมูลสูตรอาหารแล้ว ระบบจะสุ่มเมนูเด็ดให้ทันที';
 
     openModal(`
       <div class="modal-icon-circle" aria-hidden="true">
@@ -1721,8 +1805,10 @@
         };
         let message = 'บันทึกการตั้งค่าเรียบร้อย';
 
-        try {
-          const res = await apiPost('./api/profile.php', payload);
+        const res = await apiPost('./api/profile.php', payload);
+        if (res && res.static_mode) {
+          message = 'บันทึกการตั้งค่าไว้ในเครื่องเรียบร้อย (โหมดพรีวิวบนเบราว์เซอร์)';
+        } else {
           if (res && res.profile) {
             nextProfile = {
               ...nextProfile,
@@ -1734,8 +1820,6 @@
           if (res && res.message) {
             message = res.message;
           }
-        } catch {
-          message = 'บันทึกการตั้งค่าไว้ในเครื่องเรียบร้อย (โหมดออฟไลน์)';
         }
 
         state.profile = nextProfile;
@@ -1792,9 +1876,12 @@
     bindEvents();
     syncCookingFilterPills();
     syncSortBar();
-    await Promise.all([loadIngredients(), loadProfile(true)]);
+    await loadIngredients();
+    await loadProfile(true);
     await loadRecipes();
   }
 
-  init();
+  init().catch(() => {
+    // Prevent any unexpected unhandled rejection during bootstrap
+  });
 })();

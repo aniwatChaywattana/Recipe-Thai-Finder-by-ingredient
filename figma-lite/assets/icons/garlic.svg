@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Root tuft -->
+  <path d="M21 40 L20 43 M24 40 L24 44 M27 40 L28 43" fill="none" stroke="#A6896B" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Garlic bulb -->
+  <path d="M24 6 C23 9, 21 12, 18 15 C11 19, 8 26, 9 33 C10 38, 16 41, 24 41 C32 41, 38 38, 39 33 C40 26, 37 19, 30 15 C27 12, 25 9, 24 6 Z" fill="#FAF2E1" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Clove segment lines -->
+  <path d="M24 12 C21 18, 20 30, 22 40" fill="none" stroke="#D4BFA0" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M24 12 C27 18, 28 30, 26 40" fill="none" stroke="#D4BFA0" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M18 16 C14 21, 13 30, 15 38" fill="none" stroke="#D4BFA0" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M30 16 C34 21, 35 30, 33 38" fill="none" stroke="#D4BFA0" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Soft highlight -->
+  <path d="M14 23 C13 27, 13 31, 14 34" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

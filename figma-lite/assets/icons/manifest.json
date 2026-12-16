@@ -1,0 +1,134 @@
+[
+  {
+    "id": "minced_pork",
+    "thai_name": "หมูสับ",
+    "file": "minced_pork.svg",
+    "category": "meat"
+  },
+  {
+    "id": "chicken",
+    "thai_name": "ไก่",
+    "file": "chicken.svg",
+    "category": "meat"
+  },
+  {
+    "id": "shrimp",
+    "thai_name": "กุ้ง",
+    "file": "shrimp.svg",
+    "category": "seafood"
+  },
+  {
+    "id": "fish",
+    "thai_name": "ปลา",
+    "file": "fish.svg",
+    "category": "seafood"
+  },
+  {
+    "id": "squid",
+    "thai_name": "หมึก",
+    "file": "squid.svg",
+    "category": "seafood"
+  },
+  {
+    "id": "egg",
+    "thai_name": "ไข่ไก่",
+    "file": "egg.svg",
+    "category": "protein"
+  },
+  {
+    "id": "basil",
+    "thai_name": "ใบกะเพรา",
+    "file": "basil.svg",
+    "category": "herb"
+  },
+  {
+    "id": "garlic",
+    "thai_name": "กระเทียม",
+    "file": "garlic.svg",
+    "category": "aromatic"
+  },
+  {
+    "id": "chili",
+    "thai_name": "พริกขี้หนู",
+    "file": "chili.svg",
+    "category": "aromatic"
+  },
+  {
+    "id": "kale",
+    "thai_name": "คะน้า",
+    "file": "kale.svg",
+    "category": "vegetable"
+  },
+  {
+    "id": "lime",
+    "thai_name": "มะนาว",
+    "file": "lime.svg",
+    "category": "citrus"
+  },
+  {
+    "id": "shallot",
+    "thai_name": "หอมแดง",
+    "file": "shallot.svg",
+    "category": "aromatic"
+  },
+  {
+    "id": "tomato",
+    "thai_name": "มะเขือเทศ",
+    "file": "tomato.svg",
+    "category": "vegetable"
+  },
+  {
+    "id": "tofu",
+    "thai_name": "เต้าหู้ไข่",
+    "file": "tofu.svg",
+    "category": "protein"
+  },
+  {
+    "id": "noodles",
+    "thai_name": "เส้น/วุ้นเส้น",
+    "file": "noodles.svg",
+    "category": "carb"
+  },
+  {
+    "id": "fish_sauce",
+    "thai_name": "น้ำปลา",
+    "file": "fish_sauce.svg",
+    "category": "condiment"
+  },
+  {
+    "id": "curry_paste",
+    "thai_name": "พริกแกง",
+    "file": "curry_paste.svg",
+    "category": "condiment"
+  },
+  {
+    "id": "coconut_milk",
+    "thai_name": "กะทิ",
+    "file": "coconut_milk.svg",
+    "category": "dairy_alt"
+  },
+  {
+    "id": "oyster_sauce",
+    "thai_name": "ซอสหอย/ซีอิ๊ว",
+    "file": "oyster_sauce.svg",
+    "category": "condiment"
+  },
+  {
+    "id": "oil",
+    "thai_name": "น้ำมันพืช",
+    "file": "oil.svg",
+    "category": "condiment"
+  },
+  {
+    "id": "palm_sugar",
+    "thai_name": "น้ำตาลปี๊บ",
+    "file": "palm_sugar.svg",
+    "category": "sweetener"
+  },
+  {
+    "id": "lemongrass",
+    "thai_name": "ข่า/ตะไคร้",
+    "file": "lemongrass.svg",
+    "category": "aromatic"
+  }
+]

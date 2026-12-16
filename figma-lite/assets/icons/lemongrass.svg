@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Lemongrass stalks -->
+  <path d="M10 35 L27 9 L30 12 L15 37 C13 39, 10 38, 10 35 Z" fill="#73BF52" stroke="#3A281E" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M16 38 L34 12 L37 15 L21 40 C19 42, 16 41, 16 38 Z" fill="#8CD168" stroke="#3A281E" stroke-width="1.7" stroke-linejoin="round"/>
+  <!-- Pale bulbous base on stalks -->
+  <path d="M10 35 L14 29 L17 33 L15 37 C13 39, 10 38, 10 35 Z" fill="#EAF2C4"/>
+  <path d="M16 38 L21 31 L24 35 L21 40 C19 42, 16 41, 16 38 Z" fill="#F2F7D5"/>
+  <!-- Galangal slices -->
+  <ellipse cx="34" cy="30" rx="7.5" ry="5.5" fill="#C98C6B" stroke="#3A281E" stroke-width="1.6"/>
+  <ellipse cx="34" cy="29" rx="6.5" ry="4.5" fill="#F5E19C"/>
+  <ellipse cx="30" cy="37" rx="7.5" ry="5.5" fill="#C98C6B" stroke="#3A281E" stroke-width="1.6"/>
+  <ellipse cx="30" cy="36" rx="6.5" ry="4.5" fill="#F7E8AD"/>
+</svg>

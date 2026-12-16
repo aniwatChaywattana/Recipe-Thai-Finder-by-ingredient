@@ -1,0 +1,196 @@
+-- ============================================================================
+-- Recipe-Thai-Finder-by-ingredient (Lite Official Production Version)
+-- MySQL Data Seed Template / เทมเพลตสำหรับนำเข้าข้อมูลจริง (utf8mb4)
+-- ============================================================================
+--
+-- [สำคัญ / IMPORTANT]
+-- ไฟล์นี้เป็น "เทมเพลตตัวอย่างโครงสร้าง" เท่านั้น
+-- คำสั่ง SQL และ INSERT ทั้งหมดถูกคอมเมนต์ไว้ด้วย `--` เพื่อความปลอดภัย
+-- หากนำไฟล์นี้ไป Import โดยบังเอิญ จะไม่มีการเพิ่มข้อมูลจำลองลงฐานข้อมูลเด็ดขาด
+--
+-- วิธีใช้งานเมื่อพร้อมเพิ่มข้อมูลจริง:
+-- 1. Import ไฟล์ `database/schema.sql` ผ่าน phpMyAdmin เพื่อสร้างตารางเปล่าก่อน
+-- 2. คัดลอกไฟล์นี้ไปเป็นไฟล์ใหม่ (เช่น `my_recipes_seed.sql`)
+-- 3. ลบเครื่องหมาย `-- ` หน้าคำสั่งที่ต้องการใช้งาน แล้วกรอกข้อมูลจริงตามลำดับ:
+--    (1) categories -> (2) ingredients -> (3) recipes -> (4) recipe_ingredients
+-- 4. นำเข้าไฟล์ใหม่ผ่าน phpMyAdmin หรือ MySQL CLI
+--
+-- ============================================================================
+
+-- USE `recipe_thai_finder`;
+
+
+-- ============================================================================
+-- 1. ตาราง `categories` (หมวดหมู่วัตถุดิบทั้ง 4 หมวดหลัก)
+-- ============================================================================
+-- คอลัมน์:
+--   `slug`       VARCHAR(50)  NOT NULL UNIQUE  — รหัสหมวดหมู่ ('meat', 'veg', 'egg_tofu', 'pantry')
+--   `name_th`    VARCHAR(100) NOT NULL         — ชื่อหมวดหมู่ภาษาไทย
+--   `sort_order` INT          NOT NULL DEFAULT 0 — ลำดับการแสดงผล (น้อยไปมาก)
+-- ----------------------------------------------------------------------------
+
+-- INSERT INTO `categories` (`slug`, `name_th`, `sort_order`) VALUES
+--   ('meat',     'เนื้อสัตว์',              1),
+--   ('veg',      'ผักและสมุนไพร',           2),
+--   ('egg_tofu', 'ไข่ / เต้าหู้',           3),
+--   ('pantry',   'เครื่องปรุงติดครัวไทย',    4);
+
+
+-- ============================================================================
+-- 2. ตาราง `ingredients` (วัตถุดิบ + จับคู่คลังอีโมจิ 3D ทั้ง 22 ชิ้น)
+-- ============================================================================
+-- คอลัมน์:
+--   `slug`             VARCHAR(60)  NOT NULL UNIQUE — รหัสวัตถุดิบภาษาอังกฤษ (snake_case)
+--   `name_th`          VARCHAR(120) NOT NULL        — ชื่อวัตถุดิบภาษาไทย
+--   `category_slug`    VARCHAR(50)  NOT NULL        — อ้างอิง `categories.slug` ('meat'|'veg'|'egg_tofu'|'pantry')
+--   `icon_path`        VARCHAR(255) DEFAULT NULL    — พาธรูปอีโมจิ 3D เช่น 'assets/icons-3d/minced_pork.png'
+--   `is_pantry_staple` TINYINT(1)   NOT NULL DEFAULT 0
+--                      0 = วัตถุดิบหลัก (นำมาคำนวณคะแนนจับคู่และจำนวนที่ขาด)
+--                      1 = เครื่องปรุงติดครัว (ถือว่ามีติดบ้าน ไม่หักคะแนนวัตถุดิบขาด)
+--
+-- รายการพาธอีโมจิ 3D พร้อมใช้งานทั้ง 22 ชิ้นใน `assets/icons-3d/`:
+--   [meat — เนื้อสัตว์ (5 ชิ้น)]
+--     1.  minced_pork  | หมูสับ        | assets/icons-3d/minced_pork.png  | is_pantry_staple = 0
+--     2.  chicken      | ไก่           | assets/icons-3d/chicken.png      | is_pantry_staple = 0
+--     3.  shrimp       | กุ้ง          | assets/icons-3d/shrimp.png       | is_pantry_staple = 0
+--     4.  fish         | ปลา          | assets/icons-3d/fish.png         | is_pantry_staple = 0
+--     5.  squid        | หมึก          | assets/icons-3d/squid.png        | is_pantry_staple = 0
+--   [veg — ผักและสมุนไพร (7 ชิ้น)]
+--     6.  basil        | ใบกะเพรา      | assets/icons-3d/basil.png        | is_pantry_staple = 0
+--     7.  garlic       | กระเทียม      | assets/icons-3d/garlic.png       | is_pantry_staple = 0
+--     8.  chili        | พริกขี้หนู     | assets/icons-3d/chili.png        | is_pantry_staple = 0
+--     9.  kale         | คะน้า         | assets/icons-3d/kale.png         | is_pantry_staple = 0
+--     10. lime         | มะนาว         | assets/icons-3d/lime.png         | is_pantry_staple = 0
+--     11. shallot      | หอมแดง        | assets/icons-3d/shallot.png      | is_pantry_staple = 0
+--     12. tomato       | มะเขือเทศ     | assets/icons-3d/tomato.png       | is_pantry_staple = 0
+--   [egg_tofu — ไข่ / เต้าหู้ (3 ชิ้น)]
+--     13. egg          | ไข่ไก่        | assets/icons-3d/egg.png          | is_pantry_staple = 0
+--     14. tofu         | เต้าหู้ไข่      | assets/icons-3d/tofu.png         | is_pantry_staple = 0
+--     15. noodles      | เส้น/วุ้นเส้น   | assets/icons-3d/noodles.png      | is_pantry_staple = 0
+--   [pantry — เครื่องปรุงติดครัวไทย (7 ชิ้น)]
+--     16. fish_sauce   | น้ำปลา        | assets/icons-3d/fish_sauce.png   | is_pantry_staple = 1
+--     17. curry_paste  | พริกแกง       | assets/icons-3d/curry_paste.png  | is_pantry_staple = 1
+--     18. coconut_milk | กะทิ          | assets/icons-3d/coconut_milk.png | is_pantry_staple = 1
+--     19. oyster_sauce | ซอสหอย        | assets/icons-3d/oyster_sauce.png | is_pantry_staple = 1
+--     20. oil          | น้ำมันพืช      | assets/icons-3d/oil.png          | is_pantry_staple = 1
+--     21. palm_sugar   | น้ำตาลปี๊บ     | assets/icons-3d/palm_sugar.png   | is_pantry_staple = 1
+--     22. lemongrass   | ข่า/ตะไคร้     | assets/icons-3d/lemongrass.png   | is_pantry_staple = 0
+-- ----------------------------------------------------------------------------
+
+-- INSERT INTO `ingredients` (`slug`, `name_th`, `category_slug`, `icon_path`, `is_pantry_staple`) VALUES
+--   -- หมวดเนื้อสัตว์ (meat)
+--   ('minced_pork',  'หมูสับ',        'meat',     'assets/icons-3d/minced_pork.png',  0),
+--   ('chicken',      'ไก่',           'meat',     'assets/icons-3d/chicken.png',      0),
+--   ('shrimp',       'กุ้ง',          'meat',     'assets/icons-3d/shrimp.png',       0),
+--   ('fish',         'ปลา',          'meat',     'assets/icons-3d/fish.png',         0),
+--   ('squid',        'หมึก',          'meat',     'assets/icons-3d/squid.png',        0),
+--   -- หมวดผักและสมุนไพร (veg)
+--   ('basil',        'ใบกะเพรา',      'veg',      'assets/icons-3d/basil.png',        0),
+--   ('garlic',       'กระเทียม',      'veg',      'assets/icons-3d/garlic.png',       0),
+--   ('chili',        'พริกขี้หนู',     'veg',      'assets/icons-3d/chili.png',        0),
+--   ('kale',         'คะน้า',         'veg',      'assets/icons-3d/kale.png',         0),
+--   ('lime',         'มะนาว',         'veg',      'assets/icons-3d/lime.png',         0),
+--   ('shallot',      'หอมแดง',        'veg',      'assets/icons-3d/shallot.png',      0),
+--   ('tomato',       'มะเขือเทศ',     'veg',      'assets/icons-3d/tomato.png',       0),
+--   -- หมวดไข่ / เต้าหู้ (egg_tofu)
+--   ('egg',          'ไข่ไก่',        'egg_tofu', 'assets/icons-3d/egg.png',          0),
+--   ('tofu',         'เต้าหู้ไข่',      'egg_tofu', 'assets/icons-3d/tofu.png',         0),
+--   ('noodles',      'เส้น/วุ้นเส้น',   'egg_tofu', 'assets/icons-3d/noodles.png',      0),
+--   -- หมวดเครื่องปรุงติดครัวไทย (pantry)
+--   ('fish_sauce',   'น้ำปลา',        'pantry',   'assets/icons-3d/fish_sauce.png',   1),
+--   ('curry_paste',  'พริกแกง',       'pantry',   'assets/icons-3d/curry_paste.png',  1),
+--   ('coconut_milk', 'กะทิ',          'pantry',   'assets/icons-3d/coconut_milk.png', 1),
+--   ('oyster_sauce', 'ซอสหอย',        'pantry',   'assets/icons-3d/oyster_sauce.png', 1),
+--   ('oil',          'น้ำมันพืช',      'pantry',   'assets/icons-3d/oil.png',          1),
+--   ('palm_sugar',   'น้ำตาลปี๊บ',     'pantry',   'assets/icons-3d/palm_sugar.png',   1),
+--   ('lemongrass',   'ข่า/ตะไคร้',     'pantry',   'assets/icons-3d/lemongrass.png',   0);
+
+
+-- ============================================================================
+-- 3. ตาราง `recipes` (สูตรอาหารไทย)
+-- ============================================================================
+-- คอลัมน์:
+--   `slug`           VARCHAR(80)  NOT NULL UNIQUE — รหัสเมนูภาษาอังกฤษ (kebab-case เช่น 'your-recipe-slug')
+--   `title_th`       VARCHAR(160) NOT NULL        — ชื่อเมนูภาษาไทย
+--   `title_en`       VARCHAR(160) DEFAULT NULL    — ชื่อเมนูภาษาอังกฤษ (ไม่บังคับ)
+--   `description_th` TEXT         DEFAULT NULL    — คำอธิบายเมนูสั้นๆ
+--   `image_url`      VARCHAR(500) DEFAULT NULL    — URL หรือพาธรูปอาหาร เช่น 'assets/images/dish.jpg'
+--   `prep_minutes`   SMALLINT UNSIGNED NOT NULL DEFAULT 15 — เวลาเตรียม + ทำอาหาร (นาที)
+--   `calories`       SMALLINT UNSIGNED NOT NULL DEFAULT 0  — พลังงานโดยประมาณ (kcal ต่อ 1 ที่)
+--   `spice_level`    ENUM('none', 'mild', 'medium', 'hot') NOT NULL DEFAULT 'medium'
+--                    'none' = ไม่เผ็ด | 'mild' = เผ็ดน้อย | 'medium' = เผ็ดกลาง | 'hot' = เผ็ดมาก
+--   `appliance`      ENUM('pan', 'airfryer', 'microwave', 'pot', 'mortar') NOT NULL DEFAULT 'pan'
+--                    'pan' = กระทะ | 'airfryer' = หม้อทอดไร้น้ำมัน | 'microwave' = ไมโครเวฟ
+--                    'pot' = หม้อต้ม | 'mortar' = ครก
+--   `servings`       TINYINT UNSIGNED NOT NULL DEFAULT 2   — จำนวนที่เสิร์ฟเริ่มต้น
+--   `steps_json`     JSON NOT NULL — JSON Array ของขั้นตอนการทำอาหาร เช่น '["ขั้นตอน 1", "ขั้นตอน 2"]'
+-- ----------------------------------------------------------------------------
+
+-- INSERT INTO `recipes` (
+--   `slug`,
+--   `title_th`,
+--   `title_en`,
+--   `description_th`,
+--   `image_url`,
+--   `prep_minutes`,
+--   `calories`,
+--   `spice_level`,
+--   `appliance`,
+--   `servings`,
+--   `steps_json`
+-- ) VALUES (
+--   'your-recipe-slug',
+--   'ชื่อเมนูภาษาไทย',
+--   'English Recipe Name',
+--   'คำอธิบายสั้นๆ เกี่ยวกับรสชาติและจุดเด่นของเมนูนี้',
+--   'https://example.com/path-to-dish-image.jpg',
+--   15,
+--   420,
+--   'medium',
+--   'pan',
+--   2,
+--   JSON_ARRAY(
+--     'ขั้นตอนที่ 1: เตรียมวัตถุดิบให้พร้อมก่อนตั้งไฟ',
+--     'ขั้นตอนที่ 2: ปรุงอาหารตามลำดับและชิมรสตามชอบ',
+--     'ขั้นตอนที่ 3: ตักเสิร์ฟพร้อมข้าวสวยร้อนๆ'
+--   )
+-- );
+
+
+-- ============================================================================
+-- 4. ตาราง `recipe_ingredients` (ความสัมพันธ์สูตรอาหาร <-> วัตถุดิบ + ของใช้แทน)
+-- ============================================================================
+-- คอลัมน์:
+--   `recipe_id`       INT UNSIGNED NOT NULL       — FK อ้างอิง `recipes.id`
+--   `ingredient_id`   INT UNSIGNED NOT NULL       — FK อ้างอิง `ingredients.id`
+--   `amount_text`     VARCHAR(80)  NOT NULL DEFAULT '' — ปริมาณ เช่น '200 กรัม', '2 ช้อนโต๊ะ', '1 กำมือ'
+--   `is_optional`     TINYINT(1)   NOT NULL DEFAULT 0
+--                     0 = วัตถุดิบหลักที่ต้องใช้ในการคำนวณคะแนนจับคู่
+--                     1 = วัตถุดิบเสริม (ใส่หรือไม่ใส่ก็ได้ ไม่นับเป็นของขาด)
+--   `substitute_note` VARCHAR(180) DEFAULT NULL
+--                     คำแนะนำของใช้แทนเมื่อผู้ใช้ขาดวัตถุดิบนี้ 1-2 อย่าง (Near-Match)
+--                     เช่น 'ใช้ใบโหระพาแทนได้' หรือ 'ใช้ซอสปรุงรสแทนน้ำปลาได้'
+--
+-- [แนะนำ] ใช้การ SELECT หา `id` จาก `slug` เพื่อไม่ให้ผิดพลาดเรื่องเลข Auto Increment
+-- ----------------------------------------------------------------------------
+
+-- -- ตัวอย่างการผูกวัตถุดิบหลัก (is_optional = 0, ไม่มีของใช้แทน)
+-- INSERT INTO `recipe_ingredients` (`recipe_id`, `ingredient_id`, `amount_text`, `is_optional`, `substitute_note`)
+-- SELECT r.`id`, i.`id`, '200 กรัม', 0, NULL
+-- FROM `recipes` r
+-- JOIN `ingredients` i ON i.`slug` = 'minced_pork'
+-- WHERE r.`slug` = 'your-recipe-slug';
+--
+-- -- ตัวอย่างการผูกวัตถุดิบหลักที่มีคำแนะนำของใช้แทน (สำหรับแนะนำเมนูเมื่อขาด 1-2 อย่าง)
+-- INSERT INTO `recipe_ingredients` (`recipe_id`, `ingredient_id`, `amount_text`, `is_optional`, `substitute_note`)
+-- SELECT r.`id`, i.`id`, '1 กำมือ', 0, 'ใช้ใบโหระพาหรือใบยี่หร่าแทนได้'
+-- FROM `recipes` r
+-- JOIN `ingredients` i ON i.`slug` = 'basil'
+-- WHERE r.`slug` = 'your-recipe-slug';
+--
+-- -- ตัวอย่างการผูกเครื่องปรุง / วัตถุดิบเสริม (is_optional = 1)
+-- INSERT INTO `recipe_ingredients` (`recipe_id`, `ingredient_id`, `amount_text`, `is_optional`, `substitute_note`)
+-- SELECT r.`id`, i.`id`, '1 ช้อนโต๊ะ', 1, 'ใช้ซีอิ๊วขาวแทนได้'
+-- FROM `recipes` r
+-- JOIN `ingredients` i ON i.`slug` = 'fish_sauce'
+-- WHERE r.`slug` = 'your-recipe-slug';

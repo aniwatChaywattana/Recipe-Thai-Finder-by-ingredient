@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Back egg tofu slice -->
+  <ellipse cx="19" cy="22" rx="11" ry="9" fill="#F2C249" stroke="#3A281E" stroke-width="1.8"/>
+  <ellipse cx="19" cy="19.5" rx="11" ry="8.5" fill="#FFE680" stroke="#3A281E" stroke-width="1.8"/>
+  <path d="M13 17 C15 15, 19 14.5, 22 15.5" fill="none" stroke="#FFF6C4" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Front egg tofu slice -->
+  <ellipse cx="29" cy="31" rx="11.5" ry="9" fill="#F2C249" stroke="#3A281E" stroke-width="1.8"/>
+  <ellipse cx="29" cy="28" rx="11.5" ry="8.5" fill="#FFE680" stroke="#3A281E" stroke-width="1.8"/>
+  <path d="M23 25.5 C25 23.5, 29 23, 32 24" fill="none" stroke="#FFF6C4" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

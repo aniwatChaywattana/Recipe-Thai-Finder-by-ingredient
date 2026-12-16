@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Cap -->
+  <rect x="20" y="5" width="8" height="4.5" rx="1.2" fill="#D93B2B" stroke="#3A281E" stroke-width="1.6"/>
+  <!-- Amber glass bottle -->
+  <path d="M21 9.5 L27 9.5 L27.5 14 C31 16, 33 19, 33 23 L33 40 C33 42, 31.5 43, 29.5 43 L18.5 43 C16.5 43, 15 42, 15 40 L15 23 C15 19, 17 16, 20.5 14 Z" fill="#C96B1E" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Glass highlight -->
+  <path d="M17.5 21 L17.5 39" fill="none" stroke="#F5AC5B" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+  <!-- Blue-white label with fish emblem -->
+  <rect x="16.5" y="23" width="15" height="13" rx="1.2" fill="#FFFFFF" stroke="#3A281E" stroke-width="1.4"/>
+  <rect x="16.5" y="23" width="15" height="3.2" fill="#2B6CB0"/>
+  <path d="M19.5 31 C21.5 28.5, 25 28.5, 27 31 C25 33.5, 21.5 33.5, 19.5 31 Z" fill="#2B6CB0"/>
+  <path d="M27 31 L29.5 29 L29.5 33 Z" fill="#2B6CB0"/>
+</svg>

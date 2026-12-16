@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Back palm sugar dome -->
+  <path d="M18 26 C18 17, 23 12, 29 12 C35 12, 40 17, 40 26 C40 28.5, 35 30, 29 30 C23 30, 18 28.5, 18 26 Z" fill="#C97928" stroke="#3A281E" stroke-width="1.8"/>
+  <path d="M23 16 C25 14.5, 28 14, 31 14.5" fill="none" stroke="#EDA658" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Front palm sugar dome -->
+  <path d="M8 34 C8 23, 13.5 18, 20.5 18 C27.5 18, 33 23, 33 34 C33 37, 27.5 39, 20.5 39 C13.5 39, 8 37, 8 34 Z" fill="#DE8E37" stroke="#3A281E" stroke-width="1.8"/>
+  <path d="M13 23 C15.5 20.5, 19.5 20, 23 21" fill="none" stroke="#F7BE74" stroke-width="2" stroke-linecap="round"/>
+  <path d="M11 35 C15 37, 26 37, 30 35" fill="none" stroke="#B06219" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

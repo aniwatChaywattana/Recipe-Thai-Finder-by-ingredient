@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<!-- Roots -->
+  <path d="M22 41 L21 44 M24 41 L24 44.5 M26 41 L27 44" fill="none" stroke="#8A654E" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Purple-red shallot bulb -->
+  <path d="M24 6 C23 11, 20 14, 15 19 C10 24, 10 33, 15 38 C18 41, 21 41.5, 24 41.5 C27 41.5, 30 41, 33 38 C38 33, 38 24, 33 19 C28 14, 25 11, 24 6 Z" fill="#A83862" stroke="#3A281E" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Papery vertical lines & highlight -->
+  <path d="M24 11 C22 18, 21 31, 23 40" fill="none" stroke="#7A2243" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M24 11 C26 18, 27 31, 25 40" fill="none" stroke="#7A2243" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M17 22 C14.5 26, 14.5 32, 17 36" fill="none" stroke="#DB7097" stroke-width="2" stroke-linecap="round"/>
+</svg>

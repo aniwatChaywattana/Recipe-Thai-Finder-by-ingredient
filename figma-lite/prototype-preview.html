@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe-Thai-Finder-by-ingredient · Lite Prototype (Fridge &amp; Cook Only)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* App Design System Tokens */
+      --canvas: #FAF8F4;
+      --card: #FFFFFF;
+      --subtle: #F2EFE9;
+      --green: #2E7D52;
+      --green-dark: #1F5C3B;
+      --green-tint: #E7F4EC;
+      --amber: #E87A24;
+      --amber-dark: #C96314;
+      --amber-tint: #FFF1E6;
+      --chili: #D64545;
+      --chili-tint: #FDECEC;
+      --text-primary: #1E2421;
+      --text-secondary: #5C6660;
+      --text-muted: #8A938E;
+      --border: #E5E0D8;
+      --border-strong: #D4CEC3;
+
+      /* Figma Chrome Tokens */
+      --figma-bar: #1B1F1D;
+      --figma-bar-border: #2F3532;
+      --figma-pill: #2A302D;
+      --figma-canvas-bg: #EAE6DF;
+      --figma-dot: #CFC9BE;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-xs: 0 1px 3px rgba(30, 36, 33, 0.04);
+      --shadow-sm: 0 2px 10px rgba(30, 36, 33, 0.06), 0 1px 2px rgba(30, 36, 33, 0.04);
+      --shadow-md: 0 10px 28px rgba(30, 36, 33, 0.10), 0 2px 6px rgba(30, 36, 33, 0.05);
+      --shadow-lg: 0 18px 42px rgba(24, 30, 26, 0.16), 0 4px 12px rgba(24, 30, 26, 0.08);
+      --shadow-device: 0 32px 76px rgba(18, 24, 20, 0.30), 0 6px 18px rgba(18, 24, 20, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--figma-canvas-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; }
+    .hidden { display: none !important; }
+
+    /* ================= TOP FIGMA TOOLBAR ================= */
+    .figma-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 58px;
+      background: var(--figma-bar);
+      border-bottom: 1px solid var(--figma-bar-border);
+      color: #F4F6F4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 12px;
+      flex-wrap: nowrap;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .figma-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green), #3FA36D);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(46, 125, 82, 0.45);
+    }
+
+    .toolbar-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .toolbar-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #FFFFFF;
+    }
+
+    .toolbar-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(46, 125, 82, 0.25);
+      color: #8DE0B1;
+      border: 1px solid rgba(141, 224, 177, 0.28);
+      white-space: nowrap;
+    }
+
+    .toolbar-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--figma-pill);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid #3B413D;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #B4BDB7;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seg-btn:hover { color: #FFFFFF; }
+    .seg-btn.active {
+      background: var(--green);
+      color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-action-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--figma-pill);
+      color: #E2E7E4;
+      border: 1px solid #3B413D;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .toolbar-action-btn:hover {
+      background: #363E3A;
+      color: #FFFFFF;
+    }
+
+    /* ================= WORKSPACE CANVAS ================= */
+    .workspace-stage {
+      min-height: calc(100vh - 58px);
+      background-color: var(--figma-canvas-bg);
+      background-image: radial-gradient(var(--figma-dot) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      padding: 26px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ================= DEVICE FRAMES ================= */
+    .device-viewport-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .device-meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555E59;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .device-meta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .device-scaler {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    .iphone-bezel {
+      width: 417px;
+      height: 876px;
+      padding: 12px;
+      border-radius: 54px;
+      background: linear-gradient(145deg, #252A27 0%, #141715 100%);
+      box-shadow: var(--shadow-device), inset 0 0 0 2px #3E4541;
+      position: relative;
+    }
+
+    .iphone-screen {
+      width: 393px;
+      height: 852px;
+      border-radius: 42px;
+      background: var(--canvas);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 30px;
+      border-radius: 999px;
+      background: #121413;
+      z-index: 40;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+
+    .dynamic-island::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2D4A5E, #0B1218);
+    }
+
+    .iphone-statusbar {
+      height: 46px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--canvas);
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .ipad-bezel {
+      width: 1226px;
+      height: 866px;
+      padding: 16px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, #232825 0%, #131614 100%);
+      box-shadow: var(--shadow-device), inset 0 0 0 2px #3D4440;
+      position: relative;
+    }
+
+    .ipad-screen {
+      width: 1194px;
+      height: 834px;
+      border-radius: 22px;
+      background: var(--canvas);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: row;
+    }
+
+    /* ================= APP SHELL (MOBILE & IPAD) ================= */
+    .app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #D0C9BE transparent;
+    }
+
+    .app-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .app-scroll::-webkit-scrollbar-thumb { background: #CFC8BC; border-radius: 999px; }
+
+    /* Mobile Bottom Navigation (3 Tabs Only) */
+    .mobile-bottom-nav {
+      height: 76px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px 14px;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+
+    .nav-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 14px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .nav-tab-btn .nav-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      line-height: 1;
+      padding: 4px 16px;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+    }
+
+    .nav-profile-svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-tab-btn.active .nav-profile-svg circle,
+    .nav-tab-btn.active .nav-profile-svg path,
+    .ipad-nav-btn.active .nav-profile-svg circle,
+    .ipad-nav-btn.active .nav-profile-svg path {
+      fill: currentColor;
+      fill-opacity: 0.16;
+    }
+
+    .nav-tab-btn.active { color: var(--green); }
+    .nav-tab-btn.active .nav-ico { background: var(--green-tint); }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 26%;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    /* iPad Left Sidebar (3 Items + Randomizer) */
+    .ipad-sidebar {
+      width: 220px;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+      transition: width 0.2s ease, padding 0.2s ease;
+    }
+
+    .ipad-sidebar.collapsed {
+      width: 76px;
+      padding: 20px 10px;
+      align-items: center;
+    }
+
+    .ipad-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 4px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ipad-sidebar.collapsed .ipad-brand {
+      justify-content: center;
+      padding: 4px 0 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green), #3E9D67);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(46, 125, 82, 0.28);
+    }
+
+    .brand-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .ipad-sidebar.collapsed .brand-text-wrap,
+    .ipad-sidebar.collapsed .side-label,
+    .ipad-sidebar.collapsed .side-badge,
+    .ipad-sidebar.collapsed .side-rand-text {
+      display: none;
+    }
+
+    .ipad-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .ipad-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .ipad-sidebar.collapsed .ipad-nav-btn {
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .ipad-nav-btn:hover { background: var(--subtle); color: var(--text-primary); }
+    .ipad-nav-btn.active {
+      background: var(--green-tint);
+      color: var(--green);
+      box-shadow: inset 3px 0 0 var(--green);
+    }
+
+    .side-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--subtle);
+      color: var(--text-secondary);
+    }
+
+    .ipad-nav-btn.active .side-badge {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    .ipad-random-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--amber), #F4933E);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(232, 122, 36, 0.30);
+      transition: transform 0.14s ease;
+    }
+
+    .ipad-random-btn:hover { transform: translateY(-1px); }
+
+    .ipad-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--canvas);
+    }
+
+    /* ================= SHARED UI COMPONENTS ================= */
+    .mobile-header {
+      padding: 8px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .app-brand-inline .brand-mark { width: 28px; height: 28px; font-size: 14px; border-radius: 8px; }
+    .app-brand-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lite-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-tint);
+      color: var(--green);
+      border: 1px solid rgba(46, 125, 82, 0.18);
+      white-space: nowrap;
+    }
+
+    .section-pad { padding: 0 16px 18px; }
+
+    .page-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .page-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Search Bar */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box:focus-within { border-color: var(--green); }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .search-clear-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Randomizer Banner */
+    .randomizer-banner {
+      background: linear-gradient(135deg, #E87A24 0%, #F29544 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(232, 122, 36, 0.24);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .randomizer-banner:hover { transform: translateY(-1px); }
+
+    .randomizer-title { font-size: 15px; font-weight: 700; }
+    .randomizer-sub { font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
+    .randomizer-cta {
+      background: #FFFFFF;
+      color: var(--amber-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Hero Featured Dish */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 190px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      background: #232A26;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .hero-card:hover img { transform: scale(1.03); }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 22, 19, 0.12) 0%, rgba(16, 22, 19, 0.45) 50%, rgba(14, 19, 16, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 14px;
+      color: #FFFFFF;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .glass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(20, 26, 22, 0.62);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .glass-badge.green { background: rgba(46, 125, 82, 0.88); border-color: rgba(255, 255, 255, 0.22); }
+    .glass-badge.amber { background: rgba(232, 122, 36, 0.90); border-color: rgba(255, 255, 255, 0.22); }
+
+    .hero-title { font-size: 18px; font-weight: 700; line-height: 1.2; }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Chips & Quick Ingredient Chips */
+    .h-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover { border-color: var(--green); color: var(--text-primary); }
+    .chip.active {
+      background: var(--green-tint);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .chip.amber.active {
+      background: var(--amber-tint);
+      border-color: var(--amber);
+      color: var(--amber-dark);
+    }
+
+    /* Recipe Cards */
+    .recipe-grid-1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .recipe-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .recipe-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .recipe-thumb-wrap {
+      position: relative;
+      height: 138px;
+      background: var(--subtle);
+      overflow: hidden;
+    }
+
+    .recipe-grid-2 .recipe-thumb-wrap { height: 118px; }
+
+    .recipe-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .recipe-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, transparent 45%, rgba(0, 0, 0, 0.35) 100%);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .recipe-thumb-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .bookmark-btn {
+      pointer-events: auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      transition: transform 0.14s ease;
+    }
+
+    .bookmark-btn:hover { transform: scale(1.08); }
+
+    .recipe-body {
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .recipe-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .recipe-grid-2 .recipe-name { font-size: 13px; }
+
+    .recipe-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .match-status-line {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--green-tint);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+    }
+
+    .match-status-line.missing {
+      background: var(--amber-tint);
+      color: var(--amber-dark);
+    }
+
+    /* ================= PANTRY / MY FRIDGE TAB ================= */
+    .pantry-summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pantry-category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .pantry-cat-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pantry-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pantry-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--subtle);
+      border: 1.5px solid transparent;
+      color: var(--text-primary);
+      transition: all 0.14s ease;
+    }
+
+    .pantry-chip.selected {
+      background: var(--green-tint);
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    /* Emoji-Only Tactile Ingredient Tiles */
+    .emoji-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      font-size: 24px;
+      line-height: 1;
+      background: var(--subtle);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 0 rgba(30, 36, 33, 0.06);
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      flex-shrink: 0;
+      position: relative;
+      user-select: none;
+    }
+
+    .emoji-tile:hover {
+      transform: translateY(-1px);
+      border-color: var(--green);
+      background: #FFFFFF;
+    }
+
+    .emoji-tile:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .emoji-tile.selected,
+    .emoji-tile.active {
+      background: var(--green-tint);
+      border-color: var(--green);
+      box-shadow: 0 2px 8px rgba(46, 125, 82, 0.18), inset 0 0 0 1px rgba(46, 125, 82, 0.15);
+    }
+
+    .emoji-tile svg,
+    .emoji-tile .ing-3d-icon {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(30, 36, 33, 0.16));
+    }
+
+    .emoji-tile.compact {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      font-size: 23px;
+    }
+
+    .emoji-tile.compact svg,
+    .emoji-tile.compact .ing-3d-icon {
+      width: 30px;
+      height: 30px;
+    }
+
+    .ing-row-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .ing-row-ico svg,
+    .ing-row-ico .ing-3d-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 1px 2px rgba(30, 36, 33, 0.14));
+    }
+
+    .primary-cta {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(46, 125, 82, 0.25);
+      transition: background 0.15s ease;
+    }
+
+    .primary-cta:hover { background: var(--green-dark); }
+
+    /* ================= IPAD SPLIT LAYOUTS ================= */
+    .ipad-split-finder {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .ipad-left-pane {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ipad-right-pane {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ipad-split-detail {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* ================= RECIPE DETAIL ================= */
+    .detail-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--canvas);
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .detail-hero {
+      position: relative;
+      height: 215px;
+      flex-shrink: 0;
+      background: #1B211E;
+    }
+
+    .detail-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.72) 100%);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .detail-top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .circle-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .detail-sheet {
+      flex: 1;
+      overflow-y: auto;
+      background: var(--canvas);
+      border-radius: 22px 22px 0 0;
+      margin-top: -18px;
+      position: relative;
+      padding: 18px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .serving-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .step-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ing-check-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .ing-check-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ing-check-row.have { border-left: 4px solid var(--green); }
+    .ing-check-row.missing { border-left: 4px solid var(--amber); }
+
+    .ing-sub-hint {
+      font-size: 11.5px;
+      color: var(--amber-dark);
+      background: var(--amber-tint);
+      padding: 4px 8px;
+      border-radius: 8px;
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .sub-tip-line {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--subtle);
+      border-left: 3px solid var(--amber);
+      padding: 5px 8px;
+      border-radius: 6px;
+      line-height: 1.4;
+    }
+
+    .sub-tip-line strong {
+      color: var(--amber-dark);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .near-match-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--amber-tint);
+      border: 1px solid rgba(232, 122, 36, 0.25);
+      border-radius: 12px;
+      margin-top: 4px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-num-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    /* ================= RANDOMIZER MODAL ================= */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 22, 20, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .random-modal {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* ================= PROFILE, HISTORY & SETTINGS ================= */
+    .profile-header-card {
+      background: linear-gradient(135deg, #1F5C3B 0%, #2E7D52 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .profile-top-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .profile-stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .profile-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .profile-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--subtle);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .profile-subtab-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .profile-subtab-btn.active {
+      background: var(--card);
+      color: var(--green);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .history-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .history-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--subtle);
+    }
+
+    .history-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-time {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .history-cook-again-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--green-tint);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s ease;
+    }
+
+    .history-cook-again-btn:hover {
+      background: #D6ECDF;
+    }
+
+    .settings-group-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .settings-group-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .settings-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .settings-toggle-row:first-of-type {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .toggle-pill {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #D4CEC3;
+      position: relative;
+      transition: background 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-pill.on {
+      background: var(--green);
+    }
+
+    .toggle-pill::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s ease;
+    }
+
+    .toggle-pill.on::after {
+      transform: translateX(20px);
+    }
+
+    .cooked-log-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(46, 125, 82, 0.24);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .cooked-log-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .cooked-log-btn.logged {
+      background: var(--green-tint);
+      color: var(--green-dark);
+      box-shadow: none;
+      border: 1.5px solid var(--green);
+    }
+
+    /* ================= SVG ARTBOARD CANVAS ================= */
+    .canvas-stage {
+      width: 100%;
+      max-width: 1360px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .canvas-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .artboard-section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .artboard-grid-mobile {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .artboard-grid-ipad {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .artboard-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: zoom-in;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .artboard-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .artboard-header {
+      padding: 10px 12px;
+      background: #F7F5F0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .artboard-name { font-weight: 700; color: var(--text-primary); }
+    .artboard-dim { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+
+    .artboard-frame {
+      padding: 12px;
+      background: #EFECE6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .artboard-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      background: var(--canvas);
+    }
+
+    .artboard-fallback {
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Lightbox */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 20, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      max-width: 1240px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .lightbox-close {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 84vh;
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      background: var(--canvas);
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= TOP FIGMA TOOLBAR ================= -->
+  <header class="figma-toolbar">
+    <div class="toolbar-left">
+      <div class="figma-logo">🌿</div>
+      <div class="toolbar-title-wrap">
+        <span class="toolbar-title">Recipe-Thai-Finder-by-ingredient · Lite Prototype (Fridge &amp; Cook Only)</span>
+        <span class="toolbar-badge">3-Tab Lite</span>
+      </div>
+    </div>
+
+    <div class="toolbar-center">
+      <div class="segmented" role="tablist" aria-label="View Mode">
+        <button id="modeInteractiveBtn" class="seg-btn active" type="button">▶ Interactive Prototype</button>
+        <button id="modeCanvasBtn" class="seg-btn" type="button">❖ Figma Artboards (SVG Canvas)</button>
+      </div>
+
+      <div id="deviceSwitcher" class="segmented" role="tablist" aria-label="Device Switcher">
+        <button id="devIphoneBtn" class="seg-btn active" type="button">📱 iPhone 16 (393×852)</button>
+        <button id="devIpadBtn" class="seg-btn" type="button">📲 iPad Pro 11" (1194×834)</button>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <button id="resetStateBtn" class="toolbar-action-btn" type="button">↺ รีเซ็ตข้อมูล</button>
+    </div>
+  </header>
+
+  <!-- ================= WORKSPACE STAGE ================= -->
+  <main class="workspace-stage">
+    <!-- INTERACTIVE PROTOTYPE STAGE -->
+    <section id="interactiveStage" class="device-viewport-wrap">
+      <div class="device-meta-bar">
+        <span class="device-meta-dot"></span>
+        <span id="deviceMetaText">iPhone 16 · 393 × 852 px · Lite Fridge &amp; Recipe Detail</span>
+      </div>
+      <div id="deviceScaler" class="device-scaler">
+        <div id="deviceMount"></div>
+      </div>
+    </section>
+
+    <!-- SVG ARTBOARD CANVAS STAGE -->
+    <section id="canvasStage" class="canvas-stage hidden">
+      <div class="canvas-topbar">
+        <div>
+          <div style="font-size:15px;font-weight:700;">Figma Lite Artboards · Fridge &amp; Cook Only (8 Screens)</div>
+          <div style="font-size:12px;color:var(--text-secondary);">คลิกที่การ์ดเพื่อซูมดูรายละเอียดแบบเต็มจอ (Lightbox)</div>
+        </div>
+        <div class="segmented" style="background:#EAE6DF;border-color:var(--border);">
+          <button class="seg-btn active" data-art-filter="all" type="button" style="color:#FFFFFF;">ทั้งหมด (8)</button>
+          <button class="seg-btn" data-art-filter="mobile" type="button">Mobile (5)</button>
+          <button class="seg-btn" data-art-filter="ipad" type="button">iPad Pro (3)</button>
+        </div>
+      </div>
+
+      <div id="mobileArtboardsSection">
+        <div class="artboard-section-title">📱 Mobile Artboards (iPhone 16 · 393×852) — <code>./screens/mobile/</code></div>
+        <div id="mobileArtboardGrid" class="artboard-grid-mobile"></div>
+      </div>
+
+      <div id="ipadArtboardsSection">
+        <div class="artboard-section-title">📲 iPad Pro 11" Landscape Artboards (1194×834) — <code>./screens/ipad/</code></div>
+        <div id="ipadArtboardGrid" class="artboard-grid-ipad"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxOverlay" class="lightbox-overlay hidden">
+    <div class="lightbox-bar">
+      <span id="lightboxTitle">Artboard Preview</span>
+      <button id="lightboxCloseBtn" class="lightbox-close" type="button">✕ ปิดหน้าต่าง (Esc)</button>
+    </div>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="SVG Artboard Zoom" />
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= 1. ARTBOARD MANIFEST (LITE: 5 MOBILE + 3 IPAD) ================= */
+      const MOBILE_ARTBOARDS = [
+        { file: '01-home-fridge-finder.svg', title: '01 · Home Fridge Finder', dim: '393 × 852' },
+        { file: '02-ingredient-picker.svg', title: '02 · My Fridge / Ingredient Picker', dim: '393 × 852' },
+        { file: '03-recipe-results.svg', title: '03 · Matched Recipe Results', dim: '393 × 852' },
+        { file: '04-recipe-detail.svg', title: '04 · Recipe Detail', dim: '393 × 852' },
+        { file: '05-profile-saved-history.svg', title: '05 · Profile, Saved & History', dim: '393 × 852' }
+      ];
+
+      const IPAD_ARTBOARDS = [
+        { file: '01-ipad-fridge-finder-split.svg', title: '01 · iPad Fridge Finder Split', dim: '1194 × 834' },
+        { file: '02-ipad-recipe-detail.svg', title: '02 · iPad Recipe Detail', dim: '1194 × 834' },
+        { file: '03-ipad-profile-saved-history.svg', title: '03 · iPad Profile, Saved & History', dim: '1194 × 834' }
+      ];
+
+      /* ================= 2. THAI INGREDIENTS & 12 REAL-PHOTO RECIPES (NO PRICES) ================= */
+      const PANTRY_CATEGORIES = [
+        'เนื้อสัตว์',
+        'ผักสมุนไพร',
+        'ไข่/เต้าหู้',
+        'เครื่องปรุงติดครัวไทย'
+      ];
+
+      const FRIDGE_INGREDIENT_ICON_KEYS = {
+        "หมูสับ": "minced_pork",
+        "ไก่": "chicken",
+        "กุ้ง": "shrimp",
+        "กะเพรา": "basil",
+        "กระเทียม": "garlic",
+        "พริก": "chili",
+        "คะน้า": "kale",
+        "มะนาว": "lime",
+        "มะละกอ": "tomato",
+        "ผักกาดขาว": "kale",
+        "มันฝรั่ง": "shallot",
+        "เครื่องต้มยำ": "lemongrass",
+        "ไข่ไก่": "egg",
+        "เต้าหู้": "tofu",
+        "พริกแกงเขียวหวาน": "curry_paste",
+        "พริกแกงมัสมั่น": "curry_paste",
+        "กะทิ": "coconut_milk",
+        "เส้นใหญ่": "noodles",
+        "เส้นจันท์": "noodles",
+        "วุ้นเส้น": "noodles",
+        "ข้าวคั่ว": "palm_sugar",
+        "ถั่วลิสงคั่ว": "palm_sugar"
+      };
+
+      const FRIDGE_INGREDIENTS = [
+        { id: 'minced_pork', name: 'หมูสับ', emoji: '🥩', category: 'เนื้อสัตว์' },
+        { id: 'chicken', name: 'ไก่', emoji: '🍗', category: 'เนื้อสัตว์' },
+        { id: 'shrimp', name: 'กุ้ง', emoji: '🍤', category: 'เนื้อสัตว์' },
+        { id: 'basil', name: 'กะเพรา', emoji: '🌿', category: 'ผักสมุนไพร' },
+        { id: 'garlic', name: 'กระเทียม', emoji: '🧄', category: 'ผักสมุนไพร' },
+        { id: 'chili', name: 'พริก', emoji: '🌶️', category: 'ผักสมุนไพร' },
+        { id: 'kale', name: 'คะน้า', emoji: '🥬', category: 'ผักสมุนไพร' },
+        { id: 'lime', name: 'มะนาว', emoji: '🍋', category: 'ผักสมุนไพร' },
+        { id: 'tomato', name: 'มะละกอ', emoji: '🥭', category: 'ผักสมุนไพร' },
+        { id: 'kale', name: 'ผักกาดขาว', emoji: '🥗', category: 'ผักสมุนไพร' },
+        { id: 'shallot', name: 'มันฝรั่ง', emoji: '🥔', category: 'ผักสมุนไพร' },
+        { id: 'lemongrass', name: 'เครื่องต้มยำ', emoji: '🫚', category: 'ผักสมุนไพร' },
+        { id: 'egg', name: 'ไข่ไก่', emoji: '🥚', category: 'ไข่/เต้าหู้' },
+        { id: 'tofu', name: 'เต้าหู้', emoji: '🧈', category: 'ไข่/เต้าหู้' },
+        { id: 'curry_paste', name: 'พริกแกงเขียวหวาน', emoji: '🫙', category: 'เครื่องปรุงติดครัวไทย' },
+        { id: 'curry_paste', name: 'พริกแกงมัสมั่น', emoji: '🍛', category: 'เครื่องปรุงติดครัวไทย' },
+        { id: 'coconut_milk', name: 'กะทิ', emoji: '🥥', category: 'เครื่องปรุงติดครัวไทย' },
+        { id: 'noodles', name: 'เส้นใหญ่', emoji: '🍜', category: 'เครื่องปรุงติดครัวไทย' },
+        { id: 'noodles', name: 'เส้นจันท์', emoji: '🍝', category: 'เครื่องปรุงติดครัวไทย' },
+        { id: 'noodles', name: 'วุ้นเส้น', emoji: '🥢', category: 'เครื่องปรุงติดครัวไทย' },
+        { id: 'palm_sugar', name: 'ข้าวคั่ว', emoji: '🌾', category: 'เครื่องปรุงติดครัวไทย' },
+        { id: 'palm_sugar', name: 'ถั่วลิสงคั่ว', emoji: '🥜', category: 'เครื่องปรุงติดครัวไทย' }
+      ];
+
+      const APPLIANCES = ['ทั้งหมด', 'กระทะ', 'หม้อ', 'หม้อทอดไร้น้ำมัน', 'ไมโครเวฟ', 'ครก / ไม่ใช้ไฟ'];
+      const SPICE_LEVELS = [
+        { value: 'all', label: 'เผ็ดทุกระดับ' },
+        { value: 0, label: 'ไม่เผ็ด' },
+        { value: 1, label: '🌶️ เผ็ดน้อย' },
+        { value: 2, label: '🌶️🌶️ เผ็ดกลาง' },
+        { value: 3, label: '🌶️🌶️🌶️ เผ็ดจัด' }
+      ];
+
+      // All 12 Thai dishes wired to ../figma/assets/images/<id>.jpg + Wikimedia Commons HTTPS fallback
+      const RECIPES = [
+        {
+          id: 'kaprao',
+          name: 'กะเพราหมูสับไข่ดาว',
+          enName: 'Pad Kra Pao Moo Sap Kai Dao',
+          localImg: '../figma/assets/images/kaprao.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Kraphao_mu_khai_dao.jpg',
+          timeMin: 12,
+          calories: 540,
+          spice: 3,
+          appliance: 'กระทะ',
+          baseServings: 1,
+          tip: 'ใช้ไฟแรงตอนใส่ใบกะเพราแล้วปิดไฟทันที จะได้กลิ่นหอมกระทะและใบสีเขียวสดไม่ดำ',
+          ingredients: [
+            { name: 'หมูสับ', qty: 150, unit: 'กรัม' },
+            { name: 'ไข่ไก่', qty: 1, unit: 'ฟอง' },
+            { name: 'กะเพรา', qty: 1, unit: 'กำมือ' },
+            { name: 'กระเทียม', qty: 5, unit: 'กลีบ' },
+            { name: 'พริก', qty: 6, unit: 'เม็ด' }
+          ],
+          substitutions: {
+            'หมูสับ': 'ใช้ไก่สับ เต้าหู้สับ หรือหมูชิ้นแทนได้',
+            'ไข่ไก่': 'ข้ามไข่ดาว หรือใช้ไข่เป็ดทอดแทนได้',
+            'กะเพรา': 'ใช้ใบโหระพา หรือใบแมงลักแทนได้ (กลิ่นต่างเล็กน้อย)',
+            'กระเทียม': 'ใช้กระเทียมเจียวสำเร็จรูปหรือหอมแดงแทนได้',
+            'พริก': 'ใช้พริกป่นหรือพริกไทยดำเพิ่มความเผ็ดแทนได้'
+          },
+          steps: [
+            { text: 'ตั้งกระทะน้ำมันร้อน ทอดไข่ไก่ให้ขอบกรอบไข่แดงเยิ้ม ตักพักไว้' },
+            { text: 'โขลกกระเทียมกับพริกพอหยาบ ผัดในกระทะไฟกลางจนหอมฉุน' },
+            { text: 'ใส่หมูสับลงผัดรวนจนสุก ปรุงรสด้วยน้ำปลา ซอสหอยนางรม และน้ำตาลเล็กน้อย' },
+            { text: 'เร่งไฟแรง ใส่ใบกะเพราผัดคลุก 10 วินาที ปิดไฟตักราดข้าวพร้อมไข่ดาว' }
+          ]
+        },
+        {
+          id: 'kaijiao',
+          name: 'ไข่เจียวหมูสับ',
+          enName: 'Thai Omelette Kai Jeow',
+          localImg: '../figma/assets/images/kaijiao.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/92/Khao_khai_chiao_songkhrueng.jpg',
+          timeMin: 10,
+          calories: 470,
+          spice: 0,
+          appliance: 'กระทะ',
+          baseServings: 1,
+          tip: 'บีบมะนาวลงไป 2-3 หยดตอนตีไข่ จะช่วยให้ไข่เจียวฟูกรอบไม่อมน้ำมัน',
+          ingredients: [
+            { name: 'ไข่ไก่', qty: 2, unit: 'ฟอง' },
+            { name: 'หมูสับ', qty: 100, unit: 'กรัม' },
+            { name: 'กระเทียม', qty: 2, unit: 'กลีบ' },
+            { name: 'มะนาว', qty: 0.5, unit: 'ลูก' }
+          ],
+          substitutions: {
+            'ไข่ไก่': 'ใช้ไข่เป็ดแทนได้ เนื้อไข่เจียวจะแน่นและมันขึ้น',
+            'หมูสับ': 'ใช้กุ้งสับ ไก่สับ แหนม หรือทำไข่เจียวล้วนได้',
+            'กระเทียม': 'ข้ามได้ หรือใช้หอมแดงซอยแทนความหอม',
+            'มะนาว': 'ใช้น้ำส้มสายชู 2-3 หยด หรือน้ำเย็นจัดแทนเพื่อช่วยให้ไข่ฟู'
+          },
+          steps: [
+            { text: 'ตีไข่ไก่กับหมูสับ น้ำปลา และน้ำมะนาว 3 หยดจนขึ้นฟองละเอียด' },
+            { text: 'ตั้งน้ำมันให้ร้อนจัด เทไข่ลงกระทะจากมุมสูงให้ขอบฟูกรอบ' },
+            { text: 'พลิกกลับด้านทอดต่อจนเหลืองทองทั่วแผ่น ตักสะเด็ดน้ำมันพร้อมเสิร์ฟ' }
+          ]
+        },
+        {
+          id: 'tomyum',
+          name: 'ต้มยำกุ้งน้ำข้น',
+          enName: 'Tom Yum Goong',
+          localImg: '../figma/assets/images/tomyum.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/8d/Tom_yam_kung_maphrao_on_nam_khon.jpg',
+          timeMin: 18,
+          calories: 340,
+          spice: 3,
+          appliance: 'หม้อ',
+          baseServings: 2,
+          tip: 'ปิดไฟก่อนบีบมะนาวทุกครั้ง เพื่อให้น้ำต้มยำหอมสดชื่นและไม่ขม',
+          ingredients: [
+            { name: 'กุ้ง', qty: 200, unit: 'กรัม' },
+            { name: 'มะนาว', qty: 2, unit: 'ลูก' },
+            { name: 'พริก', qty: 6, unit: 'เม็ด' },
+            { name: 'เครื่องต้มยำ', qty: 1, unit: 'ชุด' }
+          ],
+          substitutions: {
+            'กุ้ง': 'ใช้เนื้อไก่ ปลาหมึก เห็ด หรือเต้าหู้แทนได้',
+            'มะนาว': 'ใช้น้ำมะขามเปียกหรือน้ำส้มสายชูหมักเล็กน้อยแทน',
+            'พริก': 'ใช้พริกป่นหรือน้ำพริกเผาเพิ่มความเผ็ดแทนได้',
+            'เครื่องต้มยำ': 'ใช้ผงปรุงรสต้มยำสำเร็จรูปหรือซุปก้อนต้มยำแทนได้'
+          },
+          steps: [
+            { text: 'ต้มน้ำซุปกับข่า ตะไคร้ ใบมะกรูด ให้เดือดหอมเต็มหม้อ' },
+            { text: 'ใส่น้ำพริกเผา นมข้นจืด และกุ้งสด ต้มพอเนื้อกุ้งเด้งสุกสีส้มสวย' },
+            { text: 'ปิดไฟ เติมน้ำปลา พริกบุบ และน้ำมะนาวสด ชิมรสเปรี้ยวเผ็ดเค็มกลมกล่อม' }
+          ]
+        },
+        {
+          id: 'greencurry',
+          name: 'แกงเขียวหวานไก่',
+          enName: 'Thai Green Curry Gaeng Keow Wan',
+          localImg: '../figma/assets/images/greencurry.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e5/Thai_green_chicken_curry_and_roti.jpg',
+          timeMin: 25,
+          calories: 510,
+          spice: 2,
+          appliance: 'หม้อ',
+          baseServings: 2,
+          tip: 'เคี่ยวหัวกะทิกับพริกแกงเขียวหวานจนแตกมันสีเขียวสวยก่อนใส่เนื้อไก่',
+          ingredients: [
+            { name: 'ไก่', qty: 250, unit: 'กรัม' },
+            { name: 'พริกแกงเขียวหวาน', qty: 2, unit: 'ช้อนโต๊ะ' },
+            { name: 'กะทิ', qty: 250, unit: 'มล.' },
+            { name: 'พริก', qty: 3, unit: 'เม็ด' }
+          ],
+          substitutions: {
+            'ไก่': 'ใช้หมู เนื้อ เต้าหู้ทอด หรือลูกชิ้นปลาแทนได้',
+            'พริกแกงเขียวหวาน': 'ใช้พริกแกงเผ็ดผสมใบโหระพาปั่นแทนได้',
+            'กะทิ': 'ใช้นมสดรสจืด หรือนมถั่วเหลืองผสมเนยจืดเล็กน้อยแทน',
+            'พริก': 'ใช้พริกชี้ฟ้าแห้งหรือข้ามได้ถ้าไม่ชอบเผ็ด'
+          },
+          steps: [
+            { text: 'เคี่ยวหัวกะทิครึ่งกล่องด้วยไฟกลาง ผัดพริกแกงเขียวหวานจนหอมแตกมัน' },
+            { text: 'ใส่เนื้อไก่หั่นชิ้นลงผัดให้เข้าเนื้อ เติมหางกะทิและน้ำเปล่าพอท่วม' },
+            { text: 'ปรุงรสด้วยน้ำปลา น้ำตาลปี๊บ ใส่พริกหั่นแฉลบ ต้มต่อจนไก่นุ่มเข้าเนื้อ' }
+          ]
+        },
+        {
+          id: 'padseeew',
+          name: 'ผัดซีอิ๊วหมู',
+          enName: 'Pad See Ew',
+          localImg: '../figma/assets/images/padseeew.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Pad_See_Ew.jpg',
+          timeMin: 15,
+          calories: 590,
+          spice: 0,
+          appliance: 'กระทะ',
+          baseServings: 1,
+          tip: 'คลุกเส้นใหญ่กับซีอิ๊วดำก่อนลงกระทะ เส้นจะสีสวยสม่ำเสมอและหอมกลิ่นกระทะ',
+          ingredients: [
+            { name: 'เส้นใหญ่', qty: 180, unit: 'กรัม' },
+            { name: 'คะน้า', qty: 100, unit: 'กรัม' },
+            { name: 'หมูสับ', qty: 120, unit: 'กรัม' },
+            { name: 'ไข่ไก่', qty: 1, unit: 'ฟอง' },
+            { name: 'กระเทียม', qty: 3, unit: 'กลีบ' }
+          ],
+          substitutions: {
+            'เส้นใหญ่': 'ใช้เส้นหมี่ขาว เส้นเล็ก หรือวุ้นเส้นแทนได้',
+            'คะน้า': 'ใช้กวางตุ้ง ผักบุ้ง หรือบรอกโคลีแทนได้',
+            'หมูสับ': 'ใช้ไก่ หมูชิ้น กุ้ง หรือเต้าหู้แข็งแทนได้',
+            'ไข่ไก่': 'ข้ามได้ หรือใช้เต้าหู้ไข่หั่นชิ้นแทน',
+            'กระเทียม': 'ใช้น้ำมันกระเทียมเจียวแทนได้'
+          },
+          steps: [
+            { text: 'เจียวกระเทียมให้หอม ใส่เนื้อหมูลงผัดจนเกือบสุก' },
+            { text: 'ตอกไข่ไก่ลงยีพอสุก ตามด้วยเส้นใหญ่คลุกซีอิ๊วดำ ผัดไฟแรงให้หอมกระทะ' },
+            { text: 'ใส่ยอดคะน้า ปรุงซอสปรุงรสและน้ำตาล ผัดเร็วๆ ให้ผักกรอบสีเขียวสด' }
+          ]
+        },
+        {
+          id: 'friedrice',
+          name: 'ข้าวผัดไข่',
+          enName: 'Thai Fried Rice Khao Pad',
+          localImg: '../figma/assets/images/friedrice.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6f/Khao_phat_mu.jpg',
+          timeMin: 12,
+          calories: 520,
+          spice: 0,
+          appliance: 'กระทะ',
+          baseServings: 1,
+          tip: 'ใช้ข้าวสวยแช่เย็น 1 คืน ผัดไฟแรงแล้วเม็ดข้าวจะร่วนสวยหอมกลิ่นกระทะ',
+          ingredients: [
+            { name: 'ไข่ไก่', qty: 2, unit: 'ฟอง' },
+            { name: 'หมูสับ', qty: 80, unit: 'กรัม' },
+            { name: 'กระเทียม', qty: 4, unit: 'กลีบ' },
+            { name: 'คะน้า', qty: 60, unit: 'กรัม' }
+          ],
+          substitutions: {
+            'ไข่ไก่': 'ใช้เต้าหู้ยีหรือเพิ่มเนื้อสัตว์แทนได้',
+            'หมูสับ': 'ใช้ไส้กรอก กุนเชียง ปูอัด หรือไก่แทนได้',
+            'กระเทียม': 'ใช้หอมใหญ่หรือต้นหอมสับผัดแทนได้',
+            'คะน้า': 'ใช้แครอท ข้าวโพด ถั่วลันเตา หรือต้นหอมแทนได้'
+          },
+          steps: [
+            { text: 'เจียวกระเทียมสับกับหมูสับให้หอม ตอกไข่ไก่ลงผัดพอสุกเป็นชิ้นสวย' },
+            { text: 'ใส่ข้าวสวยเย็นลงผัดไฟแรง ยีให้เม็ดข้าวร่วนไม่จับก้อน' },
+            { text: 'ใส่คะน้าหั่นเต๋า ปรุงซีอิ๊วขาว น้ำตาล พริกไทย คลุกเร็วๆ ตักเสิร์ฟคู่มะนาว' }
+          ]
+        },
+        {
+          id: 'tomjued',
+          name: 'ต้มจืดเต้าหู้หมูสับ',
+          enName: 'Thai Clear Soup Tom Jued',
+          localImg: '../figma/assets/images/tomjued.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e3/Tom_chuet_taohu.jpg',
+          timeMin: 14,
+          calories: 280,
+          spice: 0,
+          appliance: 'ไมโครเวฟ',
+          baseServings: 2,
+          tip: 'ทำง่ายทั้งในหม้อหรือชามไมโครเวฟ ปั้นหมูสับชิ้นเล็กจะสุกนุ่มน้ำซุปใสหวาน',
+          ingredients: [
+            { name: 'เต้าหู้', qty: 1, unit: 'หลอด' },
+            { name: 'หมูสับ', qty: 120, unit: 'กรัม' },
+            { name: 'กระเทียม', qty: 3, unit: 'กลีบ' },
+            { name: 'ผักกาดขาว', qty: 100, unit: 'กรัม' }
+          ],
+          substitutions: {
+            'เต้าหู้': 'ใช้เต้าหู้ขาวอ่อน ไข่เจียวหั่นชิ้น หรือวุ้นเส้นแทนได้',
+            'หมูสับ': 'ใช้ไก่สับ กุ้งสับ หรือลูกชิ้นแทนได้',
+            'กระเทียม': 'ใช้สามเกลอหรือพริกไทยป่นอย่างเดียวแทนได้',
+            'ผักกาดขาว': 'ใช้กะหล่ำปลี ตำลึง หรือหัวไชเท้าแทนได้'
+          },
+          steps: [
+            { text: 'หมักหมูสับกับกระเทียมสับ ซีอิ๊วขาว และพริกไทย ปั้นเป็นก้อนพอดีคำ' },
+            { text: 'ต้มน้ำซุปหรือเข้าไมโครเวฟ 800W นาน 5 นาทีพร้อมหมูสับปั้นก้อนจนสุก' },
+            { text: 'ใส่ผักกาดขาวและเต้าหู้ไข่หั่นชิ้น อุ่นต่ออีก 2 นาที ปิดไฟโรยกระเทียมเจียว' }
+          ]
+        },
+        {
+          id: 'padthai',
+          name: 'ผัดไทยกุ้งสด',
+          enName: 'Pad Thai Goong',
+          localImg: '../figma/assets/images/padthai.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/39/Phat_Thai_kung_Chang_Khien_street_stall.jpg',
+          timeMin: 18,
+          calories: 560,
+          spice: 1,
+          appliance: 'กระทะ',
+          baseServings: 1,
+          tip: 'ผัดซอสมะขามเปียกกับน้ำตาลปี๊บให้เหนียวข้นก่อนใส่เส้น เส้นจะเหนียวนุ่มไม่ขาด',
+          ingredients: [
+            { name: 'กุ้ง', qty: 150, unit: 'กรัม' },
+            { name: 'ไข่ไก่', qty: 1, unit: 'ฟอง' },
+            { name: 'เต้าหู้', qty: 0.5, unit: 'ก้อน' },
+            { name: 'มะนาว', qty: 0.5, unit: 'ลูก' },
+            { name: 'เส้นจันท์', qty: 120, unit: 'กรัม' }
+          ],
+          substitutions: {
+            'กุ้ง': 'ใช้ไก่ ปลาหมึก หรือเต้าหู้ล้วนแทนได้',
+            'ไข่ไก่': 'ข้ามได้สำหรับสูตรมังสวิรัติ',
+            'เต้าหู้': 'ใช้ถั่วลิสงคั่วเพิ่มหรือข้ามได้',
+            'มะนาว': 'เพิ่มน้ำมะขามเปียกในซอสแทนความเปรี้ยวได้',
+            'เส้นจันท์': 'ใช้เส้นเล็ก วุ้นเส้น หรือเส้นหมี่แทนได้'
+          },
+          steps: [
+            { text: 'ผัดเต้าหู้หั่นเต๋ากับกุ้งสดจนกุ้งสุก 80% ตักกุ้งพักไว้ข้างกระทะ' },
+            { text: 'ใส่เส้นจันท์แช่น้ำและซอสมะขามเปียก ผัดจนเส้นเหนียวนุ่มเคลือบซอสทั่ว' },
+            { text: 'ตอกไข่ไก่ลงยีให้เคลือบเส้น ใส่ถั่วงอก กุยช่าย และกุ้ง เสิร์ฟคู่มะนาวและถั่วลิสง' }
+          ]
+        },
+        {
+          id: 'somtum',
+          name: 'ส้มตำไทย',
+          enName: 'Som Tum Thai Papaya Salad',
+          localImg: '../figma/assets/images/somtum.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/0a/Som_tam_thai.JPG',
+          timeMin: 10,
+          calories: 195,
+          spice: 3,
+          appliance: 'ครก / ไม่ใช้ไฟ',
+          baseServings: 1,
+          tip: 'แช่เส้นมะละกอสับในน้ำเย็นจัด 5 นาทีก่อนตำ จะได้เส้นกรอบเด้งฉ่ำน้ำส้มตำ',
+          ingredients: [
+            { name: 'มะละกอ', qty: 150, unit: 'กรัม' },
+            { name: 'พริก', qty: 5, unit: 'เม็ด' },
+            { name: 'กระเทียม', qty: 3, unit: 'กลีบ' },
+            { name: 'มะนาว', qty: 1.5, unit: 'ลูก' },
+            { name: 'ถั่วลิสงคั่ว', qty: 2, unit: 'ช้อนโต๊ะ' }
+          ],
+          substitutions: {
+            'มะละกอ': 'ใช้แตงกวา แครอท ข้าวโพด หรือมะม่วงดิบแทนได้',
+            'พริก': 'ใช้พริกป่นแทนได้',
+            'กระเทียม': 'ข้ามได้หากไม่ชอบกลิ่นฉุน',
+            'มะนาว': 'ใช้น้ำมะขามเปียกหรือน้ำส้มสายชูหมักแทนได้',
+            'ถั่วลิสงคั่ว': 'ใช้เม็ดมะม่วงหิมพานต์คั่วหรือกุ้งแห้งแทนได้'
+          },
+          steps: [
+            { text: 'โขลกกระเทียมกับพริกขี้หนูพอแตก ใส่น้ำตาลปี๊บและถั่วฝักยาวบุบเบาๆ' },
+            { text: 'ปรุงรสด้วยน้ำปลาและน้ำมะนาวสด คนให้น้ำตาลปี๊บละลายเข้ากันดี' },
+            { text: 'ใส่เส้นมะละกอสับ มะเขือเทศ และถั่วลิสงคั่ว ตำคลุกเคล้าเบาๆ ให้เข้าเนื้อ' }
+          ]
+        },
+        {
+          id: 'massaman',
+          name: 'มัสมั่นไก่',
+          enName: 'Massaman Curry',
+          localImg: '../figma/assets/images/massaman.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/b/b5/Kaeng_matsaman_kai.JPG',
+          timeMin: 35,
+          calories: 580,
+          spice: 1,
+          appliance: 'หม้อ',
+          baseServings: 2,
+          tip: 'เคี่ยวไฟอ่อนพร้อมมันฝรั่งและถั่วลิสงคั่ว น้ำแกงจะหอมมันเข้มข้นละมุนลิ้น',
+          ingredients: [
+            { name: 'ไก่', qty: 300, unit: 'กรัม' },
+            { name: 'พริกแกงมัสมั่น', qty: 2, unit: 'ช้อนโต๊ะ' },
+            { name: 'กะทิ', qty: 250, unit: 'มล.' },
+            { name: 'มันฝรั่ง', qty: 1, unit: 'หัว' }
+          ],
+          substitutions: {
+            'ไก่': 'ใช้หมู เนื้อวัว หรือเต้าหู้ทอดแทนได้',
+            'พริกแกงมัสมั่น': 'ใช้พริกแกงกะหรี่ผสมผงอบเชยและถั่วลิสงบดแทน',
+            'กะทิ': 'ใช้นมสดจืดหรือนมข้นจืดแทนได้',
+            'มันฝรั่ง': 'ใช้มันเทศ ฟักทอง หรือเผือกแทนได้'
+          },
+          steps: [
+            { text: 'ผัดพริกแกงมัสมั่นกับหัวกะทิไฟอ่อนจนหอมเครื่องเทศและแตกมันสีสวย' },
+            { text: 'ใส่เนื้อไก่ มันฝรั่ง และหางกะทิ เคี่ยวไฟอ่อนจนไก่และมันฝรั่งนุ่ม' },
+            { text: 'ปรุงรสด้วยน้ำมะขามเปียก น้ำปลา น้ำตาลปี๊บ โรยถั่วลิสงคั่วพร้อมเสิร์ฟ' }
+          ]
+        },
+        {
+          id: 'yumwoonsen',
+          name: 'ยำวุ้นเส้นหมูสับ',
+          enName: 'Yum Woon Sen',
+          localImg: '../figma/assets/images/yumwoonsen.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Yam_wunsen.jpg',
+          timeMin: 12,
+          calories: 320,
+          spice: 2,
+          appliance: 'หม้อ',
+          baseServings: 2,
+          tip: 'ลวกวุ้นเส้นในน้ำเดือดจัดเพียง 40 วินาทีแล้วคลุกน้ำยำทันที เส้นจะเหนียวนุ่มไม่อืด',
+          ingredients: [
+            { name: 'วุ้นเส้น', qty: 80, unit: 'กรัม' },
+            { name: 'หมูสับ', qty: 120, unit: 'กรัม' },
+            { name: 'พริก', qty: 5, unit: 'เม็ด' },
+            { name: 'มะนาว', qty: 2, unit: 'ลูก' },
+            { name: 'กระเทียม', qty: 3, unit: 'กลีบ' }
+          ],
+          substitutions: {
+            'วุ้นเส้น': 'ใช้เส้นมาม่า เส้นบุก หรือเห็ดเข็มทองแทนได้',
+            'หมูสับ': 'ใช้หมูยอ ไส้กรอก กุ้ง หรือปลากระป๋องแทนได้',
+            'พริก': 'ใช้พริกป่นหรือพริกขี้หนูแห้งแทนได้',
+            'มะนาว': 'ใช้น้ำส้มสายชูหมักหรือน้ำกระเทียมดองผสมเล็กน้อยแทน',
+            'กระเทียม': 'ใช้หอมแดงซอยแทนได้'
+          },
+          steps: [
+            { text: 'รวนหมูสับในน้ำซุปเล็กน้อยจนสุก แล้วลวกวุ้นเส้นในน้ำเดือด 40 วินาที' },
+            { text: 'ผสมน้ำยำด้วยน้ำปลา น้ำมะนาว น้ำตาลทราย และพริกกระเทียมสับละเอียด' },
+            { text: 'คลุกวุ้นเส้น หมูสับ และผักขึ้นฉ่ายในน้ำยำให้ชุ่มฉ่ำ ตักเสิร์ฟทันที' }
+          ]
+        },
+        {
+          id: 'larb',
+          name: 'ลาบหมู',
+          enName: 'Larb Moo',
+          localImg: '../figma/assets/images/larb.jpg',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Lap_mu.JPG',
+          timeMin: 12,
+          calories: 310,
+          spice: 3,
+          appliance: 'หม้อทอดไร้น้ำมัน',
+          baseServings: 2,
+          tip: 'รวนหมูสับหรืออบในหม้อทอดไร้น้ำมัน 180°C 6 นาที แล้วคลุกข้าวคั่วและน้ำมะนาวสดจะหอมมาก',
+          ingredients: [
+            { name: 'หมูสับ', qty: 200, unit: 'กรัม' },
+            { name: 'มะนาว', qty: 2, unit: 'ลูก' },
+            { name: 'พริก', qty: 4, unit: 'เม็ด' },
+            { name: 'ข้าวคั่ว', qty: 2, unit: 'ช้อนโต๊ะ' }
+          ],
+          substitutions: {
+            'หมูสับ': 'ใช้ไก่สับ เห็ดนางฟ้าฉีก หรือเต้าหู้สับแทนได้',
+            'มะนาว': 'ใช้น้ำมะขามเปียกเข้มข้นแทนได้',
+            'พริก': 'ใช้พริกสดซอยแทนพริกป่นได้',
+            'ข้าวคั่ว': 'ใช้ข้าวสวยคั่วบด หรือข้ามชั่วคราว (ใส่หอมแดงเพิ่มความหอม)'
+          },
+          steps: [
+            { text: 'รวนหมูสับในหม้อหรืออบหม้อทอดไร้น้ำมัน 180°C จนสุกทั่ว พักให้อุ่น' },
+            { text: 'ปรุงรสด้วยน้ำปลา น้ำมะนาว พริกป่น ข้าวคั่ว และใบสะระแหน่ คลุกเคล้าให้เข้ากัน' }
+          ]
+        }
+      ];
+
+      /* ================= 3. APPLICATION STATE ================= */
+      function createInitialState() {
+        return {
+          mode: 'interactive', // 'interactive' | 'canvas'
+          device: 'iphone',    // 'iphone' | 'ipad'
+          activeTab: 'finder', // 'finder' | 'fridge' | 'profile'
+          profileSubTab: 'saved', // 'saved' | 'history' | 'settings'
+          mobileGridCols: 1,   // 1 | 2
+          searchQuery: '',
+          selectedIngredients: new Set(['หมูสับ', 'ไข่ไก่', 'กะเพรา', 'กระเทียม', 'พริก', 'มะนาว']),
+          customPantryItems: [],
+          applianceFilter: 'ทั้งหมด',
+          spiceFilter: 'all',
+          savedCollection: 'all', // 'all' | 'fast' | 'mild' | 'match100'
+          randomModalRecipeId: null,
+          detailRecipeId: null,
+          detailServings: 1,
+          justLoggedCookedId: null,
+          savedIds: new Set(['kaprao', 'tomyum', 'greencurry', 'padthai', 'somtum', 'massaman']),
+          cookingHistory: [
+            { recipeId: 'kaprao', timestamp: 'ทำเมื่อ 2 วันที่แล้ว' },
+            { recipeId: 'kaijiao', timestamp: 'ทำเมื่อ 4 วันที่แล้ว' },
+            { recipeId: 'tomyum', timestamp: 'ทำเมื่อ 1 สัปดาห์ที่แล้ว' },
+            { recipeId: 'somtum', timestamp: 'ทำเมื่อ 2 สัปดาห์ที่แล้ว' }
+          ],
+          settings: {
+            defaultSpice: 'all',
+            avoidBeef: false,
+            avoidSeafood: false,
+            defaultAppliance: 'ทั้งหมด'
+          },
+          artboardFilter: 'all'
+        };
+      }
+
+      let state = createInitialState();
+
+      /* ================= 4. HELPERS ================= */
+      function getRecipeById(id) {
+        return RECIPES.find(function (r) { return r.id === id; }) || RECIPES[0];
+      }
+
+      function getIngredientEmoji(name) {
+        const found = FRIDGE_INGREDIENTS.find(function (i) { return i.name === name; });
+        return found ? found.emoji : '🥗';
+      }
+
+      function getIngredientIconHTML(name) {
+        const key = FRIDGE_INGREDIENT_ICON_KEYS[name];
+        if (key) {
+          return '<img src="./assets/icons-3d/' + key + '.png" alt="' + name + '" class="ing-3d-icon" loading="lazy" />';
+        }
+        return getIngredientEmoji(name);
+      }
+
+      function foodPhotoHTML(recipe, className) {
+        return (
+          '<img class="' + className + '" src="' + recipe.localImg + '" alt="' + recipe.name + '" loading="lazy" ' +
+          'onerror="this.onerror=null;this.src=\'' + recipe.fallbackUrl + '\'" />'
+        );
+      }
+
+      function spiceText(level) {
+        if (level === 0) return 'ไม่เผ็ด';
+        if (level === 1) return '🌶️ เผ็ดน้อย';
+        if (level === 2) return '🌶️🌶️ เผ็ดกลาง';
+        return '🌶️🌶️🌶️ เผ็ดจัด';
+      }
+
+      function computeMatch(recipe) {
+        const total = recipe.ingredients.length;
+        const have = [];
+        const missing = [];
+        recipe.ingredients.forEach(function (ing) {
+          if (state.selectedIngredients.has(ing.name)) {
+            have.push(ing);
+          } else {
+            missing.push(ing);
+          }
+        });
+        const pct = total > 0 ? Math.round((have.length / total) * 100) : 0;
+        return { pct: pct, have: have, missing: missing };
+      }
+
+      function getFilteredRecipes() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return RECIPES
+          .filter(function (r) {
+            const okApp = state.applianceFilter === 'ทั้งหมด' || r.appliance === state.applianceFilter;
+            const okSpice = state.spiceFilter === 'all' || r.spice === state.spiceFilter;
+            const okBeef = !state.settings.avoidBeef || !r.ingredients.some(function (i) {
+              return i.name.indexOf('เนื้อวัว') !== -1 || i.name === 'เนื้อ';
+            });
+            const okSeafood = !state.settings.avoidSeafood || !r.ingredients.some(function (i) {
+              return i.name === 'กุ้ง' || i.name.indexOf('ปลา') !== -1 || i.name.indexOf('หมึก') !== -1 || i.name.indexOf('ปู') !== -1;
+            });
+            const okSearch = !q ||
+              r.name.toLowerCase().indexOf(q) !== -1 ||
+              r.enName.toLowerCase().indexOf(q) !== -1 ||
+              r.ingredients.some(function (i) { return i.name.toLowerCase().indexOf(q) !== -1; });
+            return okApp && okSpice && okBeef && okSeafood && okSearch;
+          })
+          .map(function (r) {
+            return { recipe: r, match: computeMatch(r) };
+          })
+          .sort(function (a, b) {
+            if (b.match.pct !== a.match.pct) return b.match.pct - a.match.pct;
+            return a.recipe.timeMin - b.recipe.timeMin;
+          });
+      }
+
+      function getSubstitutionTips(recipe, missing) {
+        if (!missing || missing.length === 0 || !recipe.substitutions) return '';
+        const tips = missing
+          .map(function (ing) {
+            const sub = recipe.substitutions[ing.name];
+            return sub ? ing.name + ': ' + sub : '';
+          })
+          .filter(Boolean);
+        return tips.slice(0, 2).join(' · ');
+      }
+
+      function openRecipeDetail(recipeId) {
+        const r = getRecipeById(recipeId);
+        state.detailRecipeId = r.id;
+        state.detailServings = r.baseServings;
+        state.justLoggedCookedId = null;
+        renderApp();
+      }
+
+      function triggerRandomizer() {
+        const pool = getFilteredRecipes();
+        const source = pool.length > 0 ? pool : RECIPES.map(function (r) { return { recipe: r }; });
+        let pick = source[Math.floor(Math.random() * source.length)].recipe;
+        if (source.length > 1 && pick.id === state.randomModalRecipeId) {
+          pick = source[(source.findIndex(function (x) { return x.recipe.id === pick.id; }) + 1) % source.length].recipe;
+        }
+        state.randomModalRecipeId = pick.id;
+        renderApp();
+      }
+
+      /* ================= 5. RENDER COMPONENTS ================= */
+      function renderRecipeCardHTML(item) {
+        const r = item.recipe;
+        const m = item.match;
+        const isSaved = state.savedIds.has(r.id);
+        const matchBadgeClass = m.pct === 100 ? 'green' : 'amber';
+        const missingNames = m.missing.map(function (x) { return x.name; });
+        const matchText = m.missing.length === 0
+          ? '✓ ครบ ' + m.have.length + '/' + r.ingredients.length + ' อย่าง พร้อมทำทันที'
+          : 'ขาด ' + m.missing.length + ' อย่าง: ' + (missingNames.length <= 3 ? missingNames.join(', ') : missingNames.slice(0, 3).join(', ') + ' +' + (missingNames.length - 3));
+        const subTip = m.missing.length > 0 ? getSubstitutionTips(r, m.missing) : '';
+
+        return (
+          '<article class="recipe-card" data-open-recipe="' + r.id + '">' +
+            '<div class="recipe-thumb-wrap">' +
+              foodPhotoHTML(r, 'recipe-thumb') +
+              '<div class="recipe-thumb-overlay">' +
+                '<div class="recipe-thumb-top">' +
+                  '<span class="glass-badge ' + matchBadgeClass + '">' + m.pct + '% ตรงวัตถุดิบ</span>' +
+                  '<button class="bookmark-btn" type="button" data-toggle-save="' + r.id + '" aria-label="บันทึกสูตร">' +
+                    (isSaved ? '❤️' : '🤍') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="recipe-body">' +
+              '<div class="recipe-name">' + r.name + '</div>' +
+              '<div class="recipe-meta-row">' +
+                '<span>⏱ ' + r.timeMin + ' นาที</span>' +
+                '<span>🔥 ' + r.calories + ' kcal</span>' +
+                '<span>' + spiceText(r.spice) + '</span>' +
+              '</div>' +
+              '<div class="match-status-line ' + (m.missing.length > 0 ? 'missing' : '') + '">' + matchText + '</div>' +
+              (subTip ? '<div class="sub-tip-line"><strong>💡 วัตถุดิบใช้แทนได้:</strong> ' + subTip + '</div>' : '') +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderMobileNav() {
+        const savedCount = state.savedIds.size;
+        const fridgeCount = state.selectedIngredients.size;
+        return (
+          '<nav class="mobile-bottom-nav" aria-label="Lite Navigation">' +
+            '<button class="nav-tab-btn ' + (state.activeTab === 'finder' ? 'active' : '') + '" data-tab="finder" type="button">' +
+              '<span class="nav-ico">🍳</span>' +
+              '<span>ค้นเมนู</span>' +
+            '</button>' +
+            '<button class="nav-tab-btn ' + (state.activeTab === 'fridge' ? 'active' : '') + '" data-tab="fridge" type="button">' +
+              '<span class="nav-ico">🧊</span>' +
+              '<span>ตู้เย็นฉัน</span>' +
+              '<span class="nav-badge">' + fridgeCount + '</span>' +
+            '</button>' +
+            '<button class="nav-tab-btn ' + (state.activeTab === 'profile' ? 'active' : '') + '" data-tab="profile" type="button">' +
+              '<span class="nav-ico"><svg class="nav-profile-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6"/></svg></span>' +
+              '<span>โปรไฟล์</span>' +
+              (savedCount > 0 ? '<span class="nav-badge" style="background:var(--green);">' + savedCount + '</span>' : '') +
+            '</button>' +
+          '</nav>'
+        );
+      }
+
+      function renderIpadSidebar(collapsed) {
+        const fridgeCount = state.selectedIngredients.size;
+        const savedCount = state.savedIds.size;
+        return (
+          '<aside class="ipad-sidebar ' + (collapsed ? 'collapsed' : '') + '">' +
+            '<div class="ipad-brand">' +
+              '<div class="brand-mark">🌿</div>' +
+              '<div class="brand-text-wrap">' +
+                '<div class="brand-title">Recipe-Thai-Finder-by-ingredient</div>' +
+                '<div class="brand-sub">Lite · Fridge &amp; Cook</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ipad-nav-list">' +
+              '<button class="ipad-nav-btn ' + (state.activeTab === 'finder' ? 'active' : '') + '" data-tab="finder" type="button">' +
+                '<span>🍳</span><span class="side-label">ค้นเมนูจากของที่มี</span>' +
+              '</button>' +
+              '<button class="ipad-nav-btn ' + (state.activeTab === 'fridge' ? 'active' : '') + '" data-tab="fridge" type="button">' +
+                '<span>🧊</span><span class="side-label">ตู้เย็นของฉัน</span>' +
+                '<span class="side-badge">' + fridgeCount + '</span>' +
+              '</button>' +
+              '<button class="ipad-nav-btn ' + (state.activeTab === 'profile' ? 'active' : '') + '" data-tab="profile" type="button">' +
+                '<svg class="nav-profile-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6"/></svg><span class="side-label">โปรไฟล์ &amp; สูตรของฉัน</span>' +
+                '<span class="side-badge">' + savedCount + '</span>' +
+              '</button>' +
+            '</div>' +
+            '<button class="ipad-random-btn" data-open-random="true" type="button">' +
+              '<span>🎲</span><span class="side-rand-text">คิดไม่ออก? สุ่มเมนูเลย!</span>' +
+            '</button>' +
+          '</aside>'
+        );
+      }
+
+      /* ================= 6. TAB VIEWS ================= */
+      function renderFinderResultsHTML(results, gridClass) {
+        if (results.length === 0) {
+          return '<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;color:var(--text-secondary);font-size:13px;">ไม่พบเมนูที่ตรงกับตัวกรอง ลองล้างคำค้นหาหรือเลือกอุปกรณ์เป็น "ทั้งหมด"</div>';
+        }
+
+        const exactMatches = results.filter(function (x) { return x.match.missing.length === 0; });
+        const nearMatches = results.filter(function (x) { return x.match.missing.length >= 1 && x.match.missing.length <= 3; });
+        const otherMatches = results.filter(function (x) { return x.match.missing.length > 3; });
+
+        let html = '';
+
+        if (exactMatches.length > 0) {
+          html +=
+            '<div class="section-header-row">' +
+              '<span style="font-size:13.5px;font-weight:700;color:var(--green);">✅ พร้อมทำทันที (' + exactMatches.length + ' เมนู)</span>' +
+            '</div>' +
+            '<div class="' + gridClass + '">' +
+              exactMatches.map(renderRecipeCardHTML).join('') +
+            '</div>';
+        } else {
+          html +=
+            '<div style="background:var(--card);border:1px dashed var(--border-strong);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--text-secondary);">' +
+              'ยังไม่มีเมนูที่วัตถุดิบครบ 100% — ลองดูเมนูแนะนำด้านล่างที่ขาดอีกแค่ 1–3 อย่าง หรือใช้วัตถุดิบแทนได้' +
+            '</div>';
+        }
+
+        if (nearMatches.length > 0) {
+          html +=
+            '<div class="near-match-header">' +
+              '<div>' +
+                '<div style="font-size:13.5px;font-weight:700;color:var(--amber-dark);">✨ แนะนำเพิ่มเติม (ขาดอีก 1–2 อย่างก็ทำได้)</div>' +
+                '<div style="font-size:11.5px;color:var(--text-secondary);">แสดงวัตถุดิบที่ขาดพร้อมตัวช่วยใช้แทนได้</div>' +
+              '</div>' +
+              '<span class="lite-pill" style="background:#fff;color:var(--amber-dark);border-color:rgba(232,122,36,0.3);">' + nearMatches.length + ' เมนู</span>' +
+            '</div>' +
+            '<div class="' + gridClass + '">' +
+              nearMatches.map(renderRecipeCardHTML).join('') +
+            '</div>';
+        }
+
+        if (otherMatches.length > 0) {
+          html +=
+            '<div class="section-header-row">' +
+              '<span style="font-size:13px;font-weight:700;color:var(--text-secondary);">🍽️ เมนูอื่นๆ (' + otherMatches.length + ' เมนู)</span>' +
+            '</div>' +
+            '<div class="' + gridClass + '">' +
+              otherMatches.map(renderRecipeCardHTML).join('') +
+            '</div>';
+        }
+
+        return html;
+      }
+
+      function renderMobileFinder() {
+        const results = getFilteredRecipes();
+        const heroItem = results[0] || { recipe: RECIPES[0], match: computeMatch(RECIPES[0]) };
+        const gridClass = state.mobileGridCols === 2 ? 'recipe-grid-2' : 'recipe-grid-1';
+
+        return (
+          '<div class="app-scroll">' +
+            '<div class="mobile-header">' +
+              '<div class="app-brand-inline">' +
+                '<div class="brand-mark">🌿</div>' +
+                '<span class="app-brand-name">Recipe-Thai-Finder-by-ingredient</span>' +
+              '</div>' +
+              '<span class="lite-pill">Lite</span>' +
+            '</div>' +
+
+            '<div class="section-pad" style="display:flex;flex-direction:column;gap:12px;">' +
+              '<div>' +
+                '<h1 class="page-title">วันนี้กินอะไรดี?</h1>' +
+                '<p class="page-sub">เลือกของที่มีในตู้เย็น แล้วทำอาหารไทยได้เลย</p>' +
+              '</div>' +
+
+              '<div class="search-box">' +
+                '<span>🔍</span>' +
+                '<input id="recipeSearchInput" class="search-input" type="text" placeholder="ค้นหาเมนู หรือวัตถุดิบ เช่น กะเพรา, กุ้ง..." value="' + state.searchQuery.replace(/"/g, '&quot;') + '" />' +
+                (state.searchQuery ? '<button class="search-clear-btn" data-clear-search="true" type="button">✕</button>' : '') +
+              '</div>' +
+
+              '<div class="randomizer-banner" data-open-random="true">' +
+                '<div>' +
+                  '<div class="randomizer-title">🎲 คิดไม่ออก? สุ่มเมนูเลย!</div>' +
+                  '<div class="randomizer-sub">สุ่มจากเมนูไทยยอดฮิตที่ตรงกับของในตู้เย็น</div>' +
+                '</div>' +
+                '<span class="randomizer-cta">สุ่มให้หน่อย</span>' +
+              '</div>' +
+
+              '<div class="hero-card" data-open-recipe="' + heroItem.recipe.id + '">' +
+                foodPhotoHTML(heroItem.recipe, '') +
+                '<div class="hero-scrim">' +
+                  '<div class="hero-top-row">' +
+                    '<span class="glass-badge green">✨ เมนูแนะนำ · ' + heroItem.match.pct + '% ตรงวัตถุดิบ</span>' +
+                    '<span class="glass-badge">' + heroItem.recipe.appliance + '</span>' +
+                  '</div>' +
+                  '<div>' +
+                    '<div class="hero-title">' + heroItem.recipe.name + '</div>' +
+                    '<div class="hero-meta">' +
+                      '<span>⏱ ' + heroItem.recipe.timeMin + ' นาที</span>' +
+                      '<span>🔥 ' + heroItem.recipe.calories + ' kcal</span>' +
+                      '<span>' + spiceText(heroItem.recipe.spice) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                '<span style="font-size:13px;font-weight:700;">วัตถุดิบในตู้เย็น (' + state.selectedIngredients.size + ')</span>' +
+                '<button data-tab="fridge" type="button" style="font-size:12px;font-weight:700;color:var(--green);">จัดการทั้งหมด →</button>' +
+              '</div>' +
+
+              '<div class="h-scroll">' +
+                FRIDGE_INGREDIENTS.slice(0, 10).map(function (ing) {
+                  const active = state.selectedIngredients.has(ing.name);
+                  return (
+                    '<button class="emoji-tile compact ' + (active ? 'active' : '') + '" data-toggle-ing="' + ing.name + '" title="' + ing.name + '" aria-label="' + ing.name + '" type="button">' +
+                      getIngredientIconHTML(ing.name) +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>' +
+
+              '<div class="h-scroll">' +
+                APPLIANCES.map(function (app) {
+                  const active = state.applianceFilter === app;
+                  return '<button class="chip amber ' + (active ? 'active' : '') + '" data-app-filter="' + app + '" type="button">' + app + '</button>';
+                }).join('') +
+              '</div>' +
+
+              '<div class="h-scroll">' +
+                SPICE_LEVELS.map(function (sp) {
+                  const active = state.spiceFilter === sp.value;
+                  return '<button class="chip ' + (active ? 'active' : '') + '" data-spice-filter="' + sp.value + '" type="button">' + sp.label + '</button>';
+                }).join('') +
+              '</div>' +
+
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px;">' +
+                '<span style="font-size:14px;font-weight:700;">สูตรที่จับคู่ได้ (' + results.length + ' เมนู)</span>' +
+                '<button data-toggle-cols="true" type="button" style="font-size:11.5px;font-weight:600;color:var(--text-secondary);background:var(--card);border:1px solid var(--border);padding:4px 10px;border-radius:999px;">' +
+                  (state.mobileGridCols === 1 ? '⊞ มุมมอง 2 คอลัมน์' : '☰ มุมมอง 1 คอลัมน์') +
+                '</button>' +
+              '</div>' +
+
+              renderFinderResultsHTML(results, gridClass) +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderFridgeTab(isIpad) {
+        const match100Count = RECIPES.filter(function (r) { return computeMatch(r).pct === 100; }).length;
+
+        return (
+          '<div class="app-scroll">' +
+            (isIpad ? '' :
+              '<div class="mobile-header">' +
+                '<div class="app-brand-inline">' +
+                  '<div class="brand-mark">🌿</div>' +
+                  '<span class="app-brand-name">ตู้เย็นฉัน · My Fridge</span>' +
+                '</div>' +
+                '<span class="lite-pill">' + state.selectedIngredients.size + ' อย่าง</span>' +
+              '</div>'
+            ) +
+            '<div class="section-pad" style="padding-top:' + (isIpad ? '20px' : '0') + ';display:flex;flex-direction:column;gap:12px;">' +
+              '<div>' +
+                '<h1 class="page-title">🧊 ตู้เย็นของฉัน</h1>' +
+                '<p class="page-sub">แตะวัตถุดิบที่มีติดบ้าน ระบบจะจับคู่สูตรไทยให้อัตโนมัติ</p>' +
+              '</div>' +
+
+              '<div class="pantry-summary-card">' +
+                '<div>' +
+                  '<div style="font-size:14px;font-weight:700;">มีวัตถุดิบ ' + state.selectedIngredients.size + ' อย่าง</div>' +
+                  '<div style="font-size:12px;color:var(--green);font-weight:600;">ทำได้ครบ 100% ทันที ' + match100Count + ' เมนู</div>' +
+                '</div>' +
+                '<button data-tab="finder" type="button" style="padding:8px 14px;border-radius:12px;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;">ดูสูตรที่ทำได้ →</button>' +
+              '</div>' +
+
+              '<div class="search-box">' +
+                '<input id="customIngInput" class="search-input" type="text" placeholder="เพิ่มวัตถุดิบอื่นๆ เช่น โหระพา, ปลาทู..." />' +
+                '<button id="addCustomIngBtn" type="button" style="padding:6px 12px;border-radius:10px;background:var(--green);color:#fff;font-size:12px;font-weight:700;">+ เพิ่ม</button>' +
+              '</div>' +
+
+              (state.customPantryItems.length > 0 ?
+                '<div class="pantry-category-card">' +
+                  '<div class="pantry-cat-title"><span>✨ วัตถุดิบที่เพิ่มเอง</span></div>' +
+                  '<div class="pantry-chips-wrap">' +
+                    state.customPantryItems.map(function (name) {
+                      const sel = state.selectedIngredients.has(name);
+                      return '<button class="pantry-chip ' + (sel ? 'selected' : '') + '" data-toggle-ing="' + name + '" type="button">🥗 ' + name + (sel ? ' ✓' : '') + '</button>';
+                    }).join('') +
+                  '</div>' +
+                '</div>' : '') +
+
+              PANTRY_CATEGORIES.map(function (cat) {
+                const items = FRIDGE_INGREDIENTS.filter(function (i) { return i.category === cat; });
+                return (
+                  '<div class="pantry-category-card">' +
+                    '<div class="pantry-cat-title"><span>' + cat + '</span><span style="font-size:11.5px;color:var(--text-secondary);">' + items.length + ' รายการ</span></div>' +
+                    '<div class="pantry-chips-wrap">' +
+                      items.map(function (i) {
+                        const sel = state.selectedIngredients.has(i.name);
+                        return (
+                          '<button class="emoji-tile ' + (sel ? 'selected' : '') + '" data-toggle-ing="' + i.name + '" title="' + i.name + '" aria-label="' + i.name + '" type="button">' +
+                            getIngredientIconHTML(i.name) +
+                          '</button>'
+                        );
+                      }).join('') +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('') +
+
+              '<button class="primary-cta" data-tab="finder" type="button">🍳 ดู ' + RECIPES.length + ' สูตรที่จับคู่ได้</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderProfileTab(isIpad) {
+        const savedCount = state.savedIds.size;
+        const historyCount = state.cookingHistory.length;
+
+        let subContentHTML = '';
+
+        if (state.profileSubTab === 'saved') {
+          const savedRecipes = RECIPES
+            .filter(function (r) { return state.savedIds.has(r.id); })
+            .map(function (r) { return { recipe: r, match: computeMatch(r) }; })
+            .filter(function (item) {
+              if (state.savedCollection === 'fast') return item.recipe.timeMin <= 15;
+              if (state.savedCollection === 'mild') return item.recipe.spice === 0;
+              if (state.savedCollection === 'match100') return item.match.pct === 100;
+              return true;
+            });
+
+          const collections = [
+            { id: 'all', label: 'ทั้งหมด (' + savedCount + ')' },
+            { id: 'fast', label: '⚡ ทำเร็ว ≤ 15 นาที' },
+            { id: 'mild', label: '🥛 ไม่เผ็ด' },
+            { id: 'match100', label: '✅ ครบวัตถุดิบ 100%' }
+          ];
+
+          subContentHTML =
+            '<div class="h-scroll">' +
+              collections.map(function (c) {
+                return '<button class="chip ' + (state.savedCollection === c.id ? 'active' : '') + '" data-saved-col="' + c.id + '" type="button">' + c.label + '</button>';
+              }).join('') +
+            '</div>' +
+            (savedRecipes.length === 0
+              ? '<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 18px;text-align:center;">' +
+                  '<div style="font-size:30px;margin-bottom:8px;">🍲</div>' +
+                  '<div style="font-size:14px;font-weight:700;margin-bottom:4px;">ยังไม่มีสูตรในหมวดนี้</div>' +
+                  '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">ลองกดหัวใจที่เมนูอาหารไทยเพื่อบันทึกเก็บไว้ทำภายหลัง</div>' +
+                  '<button data-tab="finder" type="button" style="padding:9px 16px;border-radius:12px;background:var(--green);color:#fff;font-size:12.5px;font-weight:700;">ไปค้นหาเมนู</button>' +
+                '</div>'
+              : '<div class="' + (isIpad ? 'recipe-grid-2' : 'recipe-grid-1') + '">' +
+                  savedRecipes.map(renderRecipeCardHTML).join('') +
+                '</div>');
+        } else if (state.profileSubTab === 'history') {
+          subContentHTML = state.cookingHistory.length === 0
+            ? '<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 18px;text-align:center;">' +
+                '<div style="font-size:30px;margin-bottom:8px;">🍳</div>' +
+                '<div style="font-size:14px;font-weight:700;margin-bottom:4px;">ยังไม่มีประวัติการทำอาหาร</div>' +
+                '<div style="font-size:12px;color:var(--text-secondary);">เปิดดูสูตรอาหารแล้วกด "บันทึกว่าทำเมนูนี้แล้ว ✓" เพื่อเก็บสถิติ</div>' +
+              '</div>'
+            : '<div class="' + (isIpad ? 'recipe-grid-2' : 'recipe-grid-1') + '">' +
+                state.cookingHistory.map(function (entry) {
+                  const r = getRecipeById(entry.recipeId);
+                  return (
+                    '<div class="history-card">' +
+                      foodPhotoHTML(r, 'history-thumb') +
+                      '<div class="history-info">' +
+                        '<div class="history-title">' + r.name + '</div>' +
+                        '<div class="history-time">🕒 ' + entry.timestamp + '</div>' +
+                        '<div class="history-time">⏱ ' + r.timeMin + ' นาที · ' + spiceText(r.spice) + '</div>' +
+                      '</div>' +
+                      '<button class="history-cook-again-btn" data-open-recipe="' + r.id + '" type="button">ทำอีกครั้ง</button>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>';
+        } else {
+          const defaultSpiceOptions = [
+            { value: 'all', label: 'ทุกระดับ' },
+            { value: 0, label: 'ไม่เผ็ด' },
+            { value: 1, label: 'เผ็ดน้อย' },
+            { value: 2, label: 'เผ็ดกลาง' },
+            { value: 3, label: 'เผ็ดมาก' }
+          ];
+
+          subContentHTML =
+            '<div class="settings-group-card">' +
+              '<div class="settings-group-title">' +
+                '<span>🌶️ ระดับความเผ็ดเริ่มต้น</span>' +
+                '<span style="font-size:11px;color:var(--green);font-weight:600;">ซิงค์กับตัวกรองค้นเมนู</span>' +
+              '</div>' +
+              '<div class="pantry-chips-wrap">' +
+                defaultSpiceOptions.map(function (sp) {
+                  const active = state.settings.defaultSpice === sp.value;
+                  return '<button class="chip ' + (active ? 'active' : '') + '" data-setting-spice="' + sp.value + '" type="button">' + sp.label + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="settings-group-card">' +
+              '<div class="settings-group-title"><span>🥗 ข้อจำกัดอาหาร (Dietary)</span></div>' +
+              '<div class="settings-toggle-row" data-setting-toggle="avoidBeef">' +
+                '<div>' +
+                  '<div style="font-size:13.5px;font-weight:600;">ไม่ทานเนื้อวัว</div>' +
+                  '<div style="font-size:11.5px;color:var(--text-secondary);">ซ่อนเมนูที่มีเนื้อวัวจากผลการค้นหา</div>' +
+                '</div>' +
+                '<div class="toggle-pill ' + (state.settings.avoidBeef ? 'on' : '') + '"></div>' +
+              '</div>' +
+              '<div class="settings-toggle-row" data-setting-toggle="avoidSeafood">' +
+                '<div>' +
+                  '<div style="font-size:13.5px;font-weight:600;">ไม่ทานอาหารทะเล</div>' +
+                  '<div style="font-size:11.5px;color:var(--text-secondary);">ซ่อนเมนูที่มีกุ้ง ปลา หรืออาหารทะเล</div>' +
+                '</div>' +
+                '<div class="toggle-pill ' + (state.settings.avoidSeafood ? 'on' : '') + '"></div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="settings-group-card">' +
+              '<div class="settings-group-title">' +
+                '<span>🍳 อุปกรณ์ครัวเริ่มต้น</span>' +
+                '<span style="font-size:11px;color:var(--amber-dark);font-weight:600;">ซิงค์กับตัวกรองค้นเมนู</span>' +
+              '</div>' +
+              '<div class="pantry-chips-wrap">' +
+                APPLIANCES.map(function (app) {
+                  const active = state.settings.defaultAppliance === app;
+                  return '<button class="chip amber ' + (active ? 'active' : '') + '" data-setting-app="' + app + '" type="button">' + app + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>';
+        }
+
+        return (
+          '<div class="app-scroll">' +
+            (isIpad ? '' :
+              '<div class="mobile-header">' +
+                '<div class="app-brand-inline">' +
+                  '<div class="brand-mark">🌿</div>' +
+                  '<span class="app-brand-name">โปรไฟล์ · Profile &amp; Saved</span>' +
+                '</div>' +
+                '<span class="lite-pill">เชฟประจำบ้าน</span>' +
+              '</div>'
+            ) +
+            '<div class="section-pad" style="padding-top:' + (isIpad ? '20px' : '0') + ';display:flex;flex-direction:column;gap:12px;">' +
+              '<div class="profile-header-card">' +
+                '<div class="profile-top-row">' +
+                  '<div class="profile-avatar">👨‍🍳</div>' +
+                  '<div>' +
+                    '<div class="profile-name">คุณอนิวัฒน์ · เชฟประจำบ้าน</div>' +
+                    '<div class="profile-stats-row">' +
+                      '<span class="profile-stat-pill">❤️ บันทึก ' + savedCount + ' สูตร</span>' +
+                      '<span class="profile-stat-pill">🍳 เคยทำแล้ว ' + historyCount + ' เมนู</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="profile-subtabs" role="tablist">' +
+                '<button class="profile-subtab-btn ' + (state.profileSubTab === 'saved' ? 'active' : '') + '" data-profile-sub="saved" type="button">สูตรที่บันทึกไว้</button>' +
+                '<button class="profile-subtab-btn ' + (state.profileSubTab === 'history' ? 'active' : '') + '" data-profile-sub="history" type="button">ประวัติที่เคยทำ</button>' +
+                '<button class="profile-subtab-btn ' + (state.profileSubTab === 'settings' ? 'active' : '') + '" data-profile-sub="settings" type="button">⚙️ ตั้งค่า</button>' +
+              '</div>' +
+
+              subContentHTML +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ================= 7. IPAD SPLIT VIEWS ================= */
+      function renderIpadFinderSplit() {
+        const results = getFilteredRecipes();
+        const heroItem = results[0] || { recipe: RECIPES[0], match: computeMatch(RECIPES[0]) };
+
+        return (
+          '<div class="ipad-split-finder">' +
+            '<div class="ipad-left-pane">' +
+              '<div>' +
+                '<h2 style="font-size:17px;font-weight:700;">🧊 วัตถุดิบ &amp; ตัวกรอง</h2>' +
+                '<p style="font-size:12px;color:var(--text-secondary);">แตะเพื่อปรับวัตถุดิบในตู้เย็นแบบเรียลไทม์</p>' +
+              '</div>' +
+
+              '<div class="search-box">' +
+                '<span>🔍</span>' +
+                '<input id="recipeSearchInput" class="search-input" type="text" placeholder="ค้นหาเมนู หรือวัตถุดิบ..." value="' + state.searchQuery.replace(/"/g, '&quot;') + '" />' +
+                (state.searchQuery ? '<button class="search-clear-btn" data-clear-search="true" type="button">✕</button>' : '') +
+              '</div>' +
+
+              '<div>' +
+                '<div style="font-size:12px;font-weight:700;margin-bottom:7px;color:var(--text-secondary);">ของในตู้เย็น (' + state.selectedIngredients.size + ')</div>' +
+                '<div class="pantry-chips-wrap">' +
+                  FRIDGE_INGREDIENTS.map(function (i) {
+                    const sel = state.selectedIngredients.has(i.name);
+                    return '<button class="emoji-tile compact ' + (sel ? 'selected' : '') + '" data-toggle-ing="' + i.name + '" title="' + i.name + '" aria-label="' + i.name + '" type="button">' + getIngredientIconHTML(i.name) + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              '<div>' +
+                '<div style="font-size:12px;font-weight:700;margin-bottom:7px;color:var(--text-secondary);">อุปกรณ์ครัว</div>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+                  APPLIANCES.map(function (app) {
+                    return '<button class="chip amber ' + (state.applianceFilter === app ? 'active' : '') + '" data-app-filter="' + app + '" type="button">' + app + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              '<div>' +
+                '<div style="font-size:12px;font-weight:700;margin-bottom:7px;color:var(--text-secondary);">ระดับความเผ็ด</div>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+                  SPICE_LEVELS.map(function (sp) {
+                    return '<button class="chip ' + (state.spiceFilter === sp.value ? 'active' : '') + '" data-spice-filter="' + sp.value + '" type="button">' + sp.label + '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="ipad-right-pane">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                '<div>' +
+                  '<h1 class="page-title">วันนี้กินอะไรดี?</h1>' +
+                  '<p class="page-sub">พบ ' + results.length + ' เมนูไทย เรียงตาม % ตรงวัตถุดิบในตู้เย็น</p>' +
+                '</div>' +
+                '<span class="lite-pill">Fridge &amp; Recipe Detail</span>' +
+              '</div>' +
+
+              '<div class="hero-card" style="height:175px;flex-shrink:0;" data-open-recipe="' + heroItem.recipe.id + '">' +
+                foodPhotoHTML(heroItem.recipe, '') +
+                '<div class="hero-scrim">' +
+                  '<div class="hero-top-row">' +
+                    '<span class="glass-badge green">✨ เมนูแนะนำอันดับ 1 · ' + heroItem.match.pct + '% ตรงวัตถุดิบ</span>' +
+                    '<span class="glass-badge">' + heroItem.recipe.appliance + '</span>' +
+                  '</div>' +
+                  '<div>' +
+                    '<div class="hero-title">' + heroItem.recipe.name + ' (' + heroItem.recipe.enName + ')</div>' +
+                    '<div class="hero-meta">' +
+                      '<span>⏱ ' + heroItem.recipe.timeMin + ' นาที</span>' +
+                      '<span>🔥 ' + heroItem.recipe.calories + ' kcal</span>' +
+                      '<span>' + spiceText(heroItem.recipe.spice) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              renderFinderResultsHTML(results, 'recipe-grid-2') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ================= 8. RECIPE DETAIL ================= */
+      function renderRecipeDetail(isIpad) {
+        const r = getRecipeById(state.detailRecipeId);
+        const match = computeMatch(r);
+        const scale = state.detailServings / r.baseServings;
+        const isSaved = state.savedIds.has(r.id);
+
+        const ingListHTML = r.ingredients.map(function (ing) {
+          const have = state.selectedIngredients.has(ing.name);
+          const scaledQty = Math.round(ing.qty * scale * 10) / 10;
+          const subText = !have && r.substitutions && r.substitutions[ing.name] ? r.substitutions[ing.name] : '';
+          return (
+            '<div class="ing-check-row ' + (have ? 'have' : 'missing') + '" data-toggle-ing="' + ing.name + '">' +
+              '<div class="ing-check-main">' +
+                '<div style="display:flex;align-items:center;gap:8px;">' +
+                  '<span>' + (have ? '✅' : '🟧') + '</span>' +
+                  '<span class="ing-row-ico" aria-hidden="true">' + getIngredientIconHTML(ing.name) + '</span>' +
+                  '<span style="font-weight:600;">' + ing.name + '</span>' +
+                  '<span style="font-size:11px;padding:2px 7px;border-radius:999px;background:' + (have ? 'var(--green-tint)' : 'var(--amber-tint)') + ';color:' + (have ? 'var(--green)' : 'var(--amber-dark)') + ';font-weight:700;">' + (have ? 'มีแล้ว' : 'ขาด') + '</span>' +
+                '</div>' +
+                '<span style="font-weight:700;color:var(--text-secondary);">' + scaledQty + ' ' + ing.unit + '</span>' +
+              '</div>' +
+              (subText ? '<div class="ing-sub-hint">💡 วัตถุดิบใช้แทนได้: ' + subText + '</div>' : '') +
+            '</div>'
+          );
+        }).join('');
+
+        const stepsHTML = r.steps.map(function (st, idx) {
+          return (
+            '<div class="step-card">' +
+              '<span class="step-num-pill">ขั้นตอนที่ ' + (idx + 1) + '</span>' +
+              '<div style="font-size:13.5px;line-height:1.5;">' + st.text + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        const isJustLogged = state.justLoggedCookedId === r.id;
+        const cookedBtnHTML =
+          '<button class="cooked-log-btn ' + (isJustLogged ? 'logged' : '') + '" data-log-cooked="' + r.id + '" type="button">' +
+            (isJustLogged ? '✓ บันทึกลงประวัติที่เคยทำแล้ว (ทำเมื่อสักครู่)' : 'บันทึกว่าทำเมนูนี้แล้ว ✓') +
+          '</button>';
+
+        if (isIpad) {
+          return (
+            '<div class="ipad-split-detail">' +
+              '<div class="ipad-left-pane">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                  '<button data-close-detail="true" type="button" style="font-size:13px;font-weight:700;color:var(--green);">← กลับหน้ารวมเมนู</button>' +
+                  '<button data-toggle-save="' + r.id + '" type="button" style="font-size:18px;" aria-label="บันทึกสูตร">' + (isSaved ? '❤️' : '🤍') + '</button>' +
+                '</div>' +
+
+                '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                  '<span style="font-size:14px;font-weight:700;">วัตถุดิบ (' + match.have.length + '/' + r.ingredients.length + ')</span>' +
+                  '<div class="serving-stepper">' +
+                    '<button class="step-circle" data-servings-delta="-1" type="button">-</button>' +
+                    '<span style="font-size:12.5px;font-weight:700;">' + state.detailServings + ' ที่</span>' +
+                    '<button class="step-circle" data-servings-delta="1" type="button">+</button>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div style="display:flex;flex-direction:column;gap:8px;">' + ingListHTML + '</div>' +
+
+                '<div style="background:var(--amber-tint);border-radius:12px;padding:11px 12px;font-size:12px;color:var(--amber-dark);line-height:1.45;">' +
+                  '<strong>💡 เคล็ดลับก้นครัว:</strong> ' + r.tip +
+                '</div>' +
+
+                cookedBtnHTML +
+              '</div>' +
+
+              '<div class="ipad-right-pane">' +
+                '<div class="hero-card" style="height:220px;flex-shrink:0;cursor:default;">' +
+                  foodPhotoHTML(r, '') +
+                  '<div class="hero-scrim">' +
+                    '<div class="hero-top-row">' +
+                      '<span class="glass-badge green">📖 Recipe Detail · ' + match.pct + '% ตรงวัตถุดิบ</span>' +
+                      '<span class="glass-badge">' + r.appliance + '</span>' +
+                    '</div>' +
+                    '<div>' +
+                      '<div class="hero-title" style="font-size:22px;">' + r.name + '</div>' +
+                      '<div class="hero-meta">' +
+                        '<span>⏱ ' + r.timeMin + ' นาที</span>' +
+                        '<span>🔥 ' + r.calories + ' kcal</span>' +
+                        '<span>' + spiceText(r.spice) + '</span>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div style="font-size:15px;font-weight:700;">ขั้นตอนการทำ (' + r.steps.length + ' ขั้นตอน)</div>' +
+                '<div style="display:flex;flex-direction:column;gap:10px;">' + stepsHTML + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<div class="detail-overlay">' +
+            '<div class="detail-hero">' +
+              foodPhotoHTML(r, '') +
+              '<div class="detail-hero-scrim">' +
+                '<div class="detail-top-actions">' +
+                  '<button class="circle-icon-btn" data-close-detail="true" type="button">←</button>' +
+                  '<button class="circle-icon-btn" data-toggle-save="' + r.id + '" type="button" aria-label="บันทึกสูตร">' + (isSaved ? '❤️' : '🤍') + '</button>' +
+                '</div>' +
+                '<div style="color:#fff;">' +
+                  '<span class="glass-badge green" style="margin-bottom:6px;">' + match.pct + '% ตรงวัตถุดิบ</span>' +
+                  '<div style="font-size:20px;font-weight:700;line-height:1.2;">' + r.name + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="detail-sheet">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
+                '<div style="font-size:12px;color:var(--text-secondary);font-weight:600;">⏱ ' + r.timeMin + ' นาที · 🔥 ' + r.calories + ' kcal · ' + spiceText(r.spice) + '</div>' +
+                '<div class="serving-stepper">' +
+                  '<button class="step-circle" data-servings-delta="-1" type="button">-</button>' +
+                  '<span style="font-size:12px;font-weight:700;">' + state.detailServings + ' ที่</span>' +
+                  '<button class="step-circle" data-servings-delta="1" type="button">+</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div style="font-size:14px;font-weight:700;">วัตถุดิบ (แตะเพื่อสลับ มีแล้ว/ขาด)</div>' +
+              '<div style="display:flex;flex-direction:column;gap:7px;">' + ingListHTML + '</div>' +
+
+              '<div style="background:var(--amber-tint);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--amber-dark);line-height:1.45;">' +
+                '<strong>💡 เคล็ดลับ:</strong> ' + r.tip +
+              '</div>' +
+
+              '<div style="font-size:14px;font-weight:700;">วิธีทำ (' + r.steps.length + ' ขั้นตอน)</div>' +
+              '<div style="display:flex;flex-direction:column;gap:8px;">' + stepsHTML + '</div>' +
+
+              cookedBtnHTML +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderRandomizerModal() {
+        if (!state.randomModalRecipeId) return '';
+        const r = getRecipeById(state.randomModalRecipeId);
+        const match = computeMatch(r);
+        return (
+          '<div class="modal-backdrop" data-close-random="true">' +
+            '<div class="random-modal" onclick="event.stopPropagation()">' +
+              '<div style="position:relative;height:190px;">' +
+                foodPhotoHTML(r, 'recipe-thumb') +
+                '<div class="hero-scrim" style="padding:12px;">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                    '<span class="glass-badge amber">🎲 สุ่มเมนูได้แล้ว!</span>' +
+                    '<button class="circle-icon-btn" style="width:30px;height:30px;font-size:13px;" data-close-random="true" type="button">✕</button>' +
+                  '</div>' +
+                  '<span class="glass-badge green" style="align-self:flex-start;">' + match.pct + '% ตรงวัตถุดิบ</span>' +
+                '</div>' +
+              '</div>' +
+              '<div style="padding:16px;">' +
+                '<div style="font-size:19px;font-weight:700;">' + r.name + '</div>' +
+                '<div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">⏱ ' + r.timeMin + ' นาที · 🔥 ' + r.calories + ' kcal · ' + spiceText(r.spice) + '</div>' +
+                '<div style="font-size:12.5px;color:var(--text-secondary);margin-top:10px;line-height:1.45;">' + r.tip + '</div>' +
+                '<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:8px;margin-top:14px;">' +
+                  '<button data-reroll-random="true" type="button" style="padding:11px;border-radius:12px;background:var(--subtle);font-size:13px;font-weight:700;">🎲 สุ่มใหม่</button>' +
+                  '<button data-accept-random="' + r.id + '" type="button" style="padding:11px;border-radius:12px;background:var(--green);color:#fff;font-size:13px;font-weight:700;">🍳 ดูวิธีทำเลย</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* ================= 9. MAIN APP & ARTBOARD RENDERER ================= */
+      function updateDeviceScale() {
+        const scaler = document.getElementById('deviceScaler');
+        if (!scaler || state.mode !== 'interactive') return;
+        const availW = window.innerWidth - 40;
+        const targetW = state.device === 'iphone' ? 417 : 1226;
+        const scale = availW < targetW ? Math.max(0.32, availW / targetW) : 1;
+        scaler.style.transform = scale < 1 ? 'scale(' + scale + ')' : 'none';
+      }
+
+      function renderApp() {
+        const mount = document.getElementById('deviceMount');
+        const meta = document.getElementById('deviceMetaText');
+        const isIpad = state.device === 'ipad';
+
+        meta.textContent = isIpad
+          ? 'iPad Pro 11" Landscape · 1194 × 834 px · Lite Fridge & Recipe Detail'
+          : 'iPhone 16 · 393 × 852 px · Lite Fridge & Recipe Detail';
+
+        if (!isIpad) {
+          let bodyHTML = '';
+          if (state.activeTab === 'finder') bodyHTML = renderMobileFinder();
+          else if (state.activeTab === 'fridge') bodyHTML = renderFridgeTab(false);
+          else bodyHTML = renderProfileTab(false);
+
+          mount.innerHTML =
+            '<div class="iphone-bezel">' +
+              '<div class="iphone-screen">' +
+                '<div class="dynamic-island"></div>' +
+                '<div class="iphone-statusbar">' +
+                  '<span>9:41</span>' +
+                  '<span>5G 🔋</span>' +
+                '</div>' +
+                bodyHTML +
+                renderMobileNav() +
+                (state.detailRecipeId ? renderRecipeDetail(false) : '') +
+                renderRandomizerModal() +
+              '</div>' +
+            '</div>';
+        } else {
+          const hasDetail = Boolean(state.detailRecipeId);
+          let mainHTML = '';
+          if (hasDetail) mainHTML = renderRecipeDetail(true);
+          else if (state.activeTab === 'finder') mainHTML = renderIpadFinderSplit();
+          else if (state.activeTab === 'fridge') mainHTML = renderFridgeTab(true);
+          else mainHTML = renderProfileTab(true);
+
+          mount.innerHTML =
+            '<div class="ipad-bezel">' +
+              '<div class="ipad-screen">' +
+                renderIpadSidebar(false) +
+                '<div class="ipad-main">' + mainHTML + '</div>' +
+                renderRandomizerModal() +
+              '</div>' +
+            '</div>';
+        }
+
+        // Preserve focus on search input if typing
+        const searchEl = document.getElementById('recipeSearchInput');
+        if (searchEl && document.activeElement !== searchEl && state._keepSearchFocus) {
+          searchEl.focus();
+          const len = searchEl.value.length;
+          searchEl.setSelectionRange(len, len);
+          state._keepSearchFocus = false;
+        }
+
+        updateDeviceScale();
+      }
+
+      function renderArtboards() {
+        const mobileGrid = document.getElementById('mobileArtboardGrid');
+        const ipadGrid = document.getElementById('ipadArtboardGrid');
+
+        function cardHTML(folder, item) {
+          const src = './screens/' + folder + '/' + item.file;
+          return (
+            '<div class="artboard-card" data-lightbox-src="' + src + '" data-lightbox-title="' + item.title + ' (' + item.dim + ')">' +
+              '<div class="artboard-header">' +
+                '<span class="artboard-name"><span>#</span> ' + item.title + '</span>' +
+                '<span class="artboard-dim">' + item.dim + '</span>' +
+              '</div>' +
+              '<div class="artboard-frame">' +
+                '<img src="' + src + '" alt="' + item.title + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.classList.remove(\'hidden\');" />' +
+                '<div class="artboard-fallback hidden">กำลังรอไฟล์ SVG:<br><code>' + src + '</code></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        mobileGrid.innerHTML = MOBILE_ARTBOARDS.map(function (item) {
+          return cardHTML('mobile', item);
+        }).join('');
+
+        ipadGrid.innerHTML = IPAD_ARTBOARDS.map(function (item) {
+          return cardHTML('ipad', item);
+        }).join('');
+
+        applyArtboardFilter();
+      }
+
+      function applyArtboardFilter() {
+        const mSec = document.getElementById('mobileArtboardsSection');
+        const iSec = document.getElementById('ipadArtboardsSection');
+        mSec.classList.toggle('hidden', state.artboardFilter === 'ipad');
+        iSec.classList.toggle('hidden', state.artboardFilter === 'mobile');
+
+        document.querySelectorAll('[data-art-filter]').forEach(function (btn) {
+          const active = btn.getAttribute('data-art-filter') === state.artboardFilter;
+          btn.classList.toggle('active', active);
+          btn.style.color = active ? '#FFFFFF' : 'var(--text-secondary)';
+        });
+      }
+
+      /* ================= 10. EVENT LISTENERS ================= */
+      function switchMode(newMode) {
+        state.mode = newMode;
+        const isInteractive = newMode === 'interactive';
+        document.getElementById('interactiveStage').classList.toggle('hidden', !isInteractive);
+        document.getElementById('canvasStage').classList.toggle('hidden', isInteractive);
+        document.getElementById('deviceSwitcher').classList.toggle('hidden', !isInteractive);
+        document.getElementById('modeInteractiveBtn').classList.toggle('active', isInteractive);
+        document.getElementById('modeCanvasBtn').classList.toggle('active', !isInteractive);
+        updateDeviceScale();
+      }
+
+      function switchDevice(newDevice) {
+        state.device = newDevice;
+        document.getElementById('devIphoneBtn').classList.toggle('active', newDevice === 'iphone');
+        document.getElementById('devIpadBtn').classList.toggle('active', newDevice === 'ipad');
+        renderApp();
+      }
+
+      document.getElementById('modeInteractiveBtn').addEventListener('click', function () { switchMode('interactive'); });
+      document.getElementById('modeCanvasBtn').addEventListener('click', function () { switchMode('canvas'); });
+      document.getElementById('devIphoneBtn').addEventListener('click', function () { switchDevice('iphone'); });
+      document.getElementById('devIpadBtn').addEventListener('click', function () { switchDevice('ipad'); });
+
+      document.getElementById('resetStateBtn').addEventListener('click', function () {
+        const prevMode = state.mode;
+        const prevDevice = state.device;
+        state = createInitialState();
+        state.mode = prevMode;
+        state.device = prevDevice;
+        renderApp();
+      });
+
+      document.addEventListener('input', function (e) {
+        if (e.target && e.target.id === 'recipeSearchInput') {
+          state.searchQuery = e.target.value;
+          state._keepSearchFocus = true;
+          renderApp();
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        const target = e.target;
+
+        // Artboard filter
+        const artFilter = target.closest('[data-art-filter]');
+        if (artFilter) {
+          state.artboardFilter = artFilter.getAttribute('data-art-filter');
+          applyArtboardFilter();
+          return;
+        }
+
+        // Lightbox open
+        const lbCard = target.closest('[data-lightbox-src]');
+        if (lbCard) {
+          document.getElementById('lightboxImg').src = lbCard.getAttribute('data-lightbox-src');
+          document.getElementById('lightboxTitle').textContent = lbCard.getAttribute('data-lightbox-title');
+          document.getElementById('lightboxOverlay').classList.remove('hidden');
+          return;
+        }
+
+        // Tab switch
+        const tabBtn = target.closest('[data-tab]');
+        if (tabBtn) {
+          state.detailRecipeId = null;
+          state.activeTab = tabBtn.getAttribute('data-tab');
+          renderApp();
+          return;
+        }
+
+        // Clear search
+        if (target.closest('[data-clear-search]')) {
+          state.searchQuery = '';
+          renderApp();
+          return;
+        }
+
+        // Toggle bookmark
+        const saveBtn = target.closest('[data-toggle-save]');
+        if (saveBtn) {
+          e.stopPropagation();
+          const rid = saveBtn.getAttribute('data-toggle-save');
+          if (state.savedIds.has(rid)) state.savedIds.delete(rid);
+          else state.savedIds.add(rid);
+          renderApp();
+          return;
+        }
+
+        // Toggle ingredient
+        const ingBtn = target.closest('[data-toggle-ing]');
+        if (ingBtn) {
+          const name = ingBtn.getAttribute('data-toggle-ing');
+          if (state.selectedIngredients.has(name)) state.selectedIngredients.delete(name);
+          else state.selectedIngredients.add(name);
+          renderApp();
+          return;
+        }
+
+        // Custom ingredient add
+        if (target.id === 'addCustomIngBtn') {
+          const inp = document.getElementById('customIngInput');
+          const val = inp ? inp.value.trim() : '';
+          if (val) {
+            if (state.customPantryItems.indexOf(val) === -1 && !FRIDGE_INGREDIENTS.some(function (i) { return i.name === val; })) {
+              state.customPantryItems.push(val);
+            }
+            state.selectedIngredients.add(val);
+            renderApp();
+          }
+          return;
+        }
+
+        // Appliance filter
+        const appBtn = target.closest('[data-app-filter]');
+        if (appBtn) {
+          state.applianceFilter = appBtn.getAttribute('data-app-filter');
+          renderApp();
+          return;
+        }
+
+        // Spice filter
+        const spBtn = target.closest('[data-spice-filter]');
+        if (spBtn) {
+          const v = spBtn.getAttribute('data-spice-filter');
+          state.spiceFilter = v === 'all' ? 'all' : Number(v);
+          renderApp();
+          return;
+        }
+
+        // Saved collection filter
+        const colBtn = target.closest('[data-saved-col]');
+        if (colBtn) {
+          state.savedCollection = colBtn.getAttribute('data-saved-col');
+          renderApp();
+          return;
+        }
+
+        // Toggle mobile grid columns
+        if (target.closest('[data-toggle-cols]')) {
+          state.mobileGridCols = state.mobileGridCols === 1 ? 2 : 1;
+          renderApp();
+          return;
+        }
+
+        // Randomizer actions
+        if (target.closest('[data-open-random]') || target.closest('[data-reroll-random]')) {
+          triggerRandomizer();
+          return;
+        }
+        if (target.closest('[data-close-random]')) {
+          state.randomModalRecipeId = null;
+          renderApp();
+          return;
+        }
+        const acceptRand = target.closest('[data-accept-random]');
+        if (acceptRand) {
+          const rid = acceptRand.getAttribute('data-accept-random');
+          state.randomModalRecipeId = null;
+          openRecipeDetail(rid);
+          return;
+        }
+
+        // Open / close recipe detail
+        const openRec = target.closest('[data-open-recipe]');
+        if (openRec) {
+          openRecipeDetail(openRec.getAttribute('data-open-recipe'));
+          return;
+        }
+        if (target.closest('[data-close-detail]')) {
+          state.detailRecipeId = null;
+          renderApp();
+          return;
+        }
+
+        // Profile sub-tabs
+        const profSubBtn = target.closest('[data-profile-sub]');
+        if (profSubBtn) {
+          state.profileSubTab = profSubBtn.getAttribute('data-profile-sub');
+          renderApp();
+          return;
+        }
+
+        // Log cooked recipe into Cooking History
+        const logCookedBtn = target.closest('[data-log-cooked]');
+        if (logCookedBtn) {
+          const rid = logCookedBtn.getAttribute('data-log-cooked');
+          state.cookingHistory.unshift({ recipeId: rid, timestamp: 'ทำเมื่อสักครู่' });
+          state.justLoggedCookedId = rid;
+          renderApp();
+          return;
+        }
+
+        // Settings: default spice level (syncs with spiceFilter)
+        const setSpiceBtn = target.closest('[data-setting-spice]');
+        if (setSpiceBtn) {
+          const v = setSpiceBtn.getAttribute('data-setting-spice');
+          const parsed = v === 'all' ? 'all' : Number(v);
+          state.settings.defaultSpice = parsed;
+          state.spiceFilter = parsed;
+          renderApp();
+          return;
+        }
+
+        // Settings: dietary toggles
+        const setToggleRow = target.closest('[data-setting-toggle]');
+        if (setToggleRow) {
+          const key = setToggleRow.getAttribute('data-setting-toggle');
+          if (key === 'avoidBeef' || key === 'avoidSeafood') {
+            state.settings[key] = !state.settings[key];
+            renderApp();
+          }
+          return;
+        }
+
+        // Settings: default appliance (syncs with applianceFilter)
+        const setAppBtn = target.closest('[data-setting-app]');
+        if (setAppBtn) {
+          const app = setAppBtn.getAttribute('data-setting-app');
+          state.settings.defaultAppliance = app;
+          state.applianceFilter = app;
+          renderApp();
+          return;
+        }
+
+        // Servings stepper
+        const servBtn = target.closest('[data-servings-delta]');
+        if (servBtn) {
+          const delta = Number(servBtn.getAttribute('data-servings-delta'));
+          state.detailServings = Math.max(1, Math.min(8, state.detailServings + delta));
+          renderApp();
+          return;
+        }
+      });
+
+      // Lightbox close
+      document.getElementById('lightboxCloseBtn').addEventListener('click', function () {
+        document.getElementById('lightboxOverlay').classList.add('hidden');
+      });
+      document.getElementById('lightboxOverlay').addEventListener('click', function (e) {
+        if (e.target === this) this.classList.add('hidden');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.getElementById('lightboxOverlay').classList.add('hidden');
+          if (state.randomModalRecipeId) {
+            state.randomModalRecipeId = null;
+            renderApp();
+          }
+        }
+      });
+
+      window.addEventListener('resize', updateDeviceScale);
+
+      // Initial boot
+      renderArtboards();
+      renderApp();
+    })();
+  </script>
+</body>
+</html>

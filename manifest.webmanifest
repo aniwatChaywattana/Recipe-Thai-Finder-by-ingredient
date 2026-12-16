@@ -1,9 +1,25 @@
 {
   "name": "Recipe-Thai-Finder-by-ingredient",
   "short_name": "ThaiFridge",
+  "description": "ค้นหาเมนูอาหารไทยจากวัตถุดิบที่มีในตู้เย็น ด้วยอีโมจิ 3D พร้อมแนะนำเมนูแม้ขาด 1–2 อย่าง",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#FAF8F4",
   "theme_color": "#2E7D52",
-  "lang": "th"
+  "lang": "th",
+  "dir": "ltr",
+  "categories": [
+    "food",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icons-3d/minced_pork.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
