@@ -17,7 +17,11 @@
 --
 -- ============================================================================
 
--- USE `recipe_thai_finder`;
+-- [คำแนะนำการนำเข้าผ่าน phpMyAdmin — ปลอดภัยสำหรับโฮสต์มหาวิทยาลัย / cPanel]
+-- - โฮสต์ร่วมมหาวิทยาลัย / cPanel: เลือกฐานข้อมูลที่ได้รับมอบหมายก่อน Import (คอมเมนต์ CREATE DATABASE / USE ไว้เพื่อเลี่ยง Error `#1044 Access denied`)
+-- - เครื่องส่วนตัว (XAMPP / Laragon): สร้างฐานข้อมูลชื่อ `thai_recipe_ingredient_db` (Collation: `utf8mb4_unicode_ci`) หรือเอา `-- ` ด้านล่างออกก่อน Import
+-- CREATE DATABASE IF NOT EXISTS `thai_recipe_ingredient_db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- USE `thai_recipe_ingredient_db`;
 
 
 -- ============================================================================

@@ -5,9 +5,15 @@
 -- Contains: 4 categories, 48 ingredients (42 Batch 1 + 6 Batch 2 3D icons),
 --           59 authentic Easy & Medium Thai recipes + recipe_ingredients
 -- Safe to re-run (idempotent via ON DUPLICATE KEY UPDATE / INSERT IGNORE)
+--
+-- [คำแนะนำการนำเข้าผ่าน phpMyAdmin — ปลอดภัยสำหรับโฮสต์มหาวิทยาลัย / cPanel]
+-- 1. โฮสต์ร่วมของมหาวิทยาลัย / cPanel: เลือกฐานข้อมูลที่ได้รับมอบหมายก่อน แล้ว Import `schema.sql` -> `seed.sql`
+--    (คอมเมนต์คำสั่ง USE ไว้เพื่อป้องกัน Error `#1044 Access denied`)
+-- 2. เครื่องส่วนตัว (XAMPP / Laragon): สร้างและเลือกฐานข้อมูล `thai_recipe_ingredient_db`
+--    (Collation: `utf8mb4_unicode_ci`) หรือเอา `-- ` หน้าคำสั่ง USE ด้านล่างออกก่อน Import
 -- =============================================================================
 
-USE `recipe_thai_finder`;
+-- USE `thai_recipe_ingredient_db`;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 

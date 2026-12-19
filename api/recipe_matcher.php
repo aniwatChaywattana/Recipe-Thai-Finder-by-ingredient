@@ -385,8 +385,15 @@ function fetch_filtered_recipe_rows(PDO $pdo, array $params): array
         $bind[] = (int) $maxTime;
     }
     if ($query !== '') {
-        $sql .= ' AND (title_th LIKE ? OR title_en LIKE ? OR description_th LIKE ?)';
+        $sql .= ' AND (title_th LIKE ? OR title_en LIKE ? OR description_th LIKE ? OR EXISTS ('
+            . 'SELECT 1 FROM recipe_ingredients ri_q '
+            . 'INNER JOIN ingredients i_q ON i_q.id = ri_q.ingredient_id '
+            . 'WHERE ri_q.recipe_id = recipes.id '
+            . 'AND (i_q.name_th LIKE ? OR i_q.slug LIKE ?)'
+            . '))';
         $like = '%' . $query . '%';
+        $bind[] = $like;
+        $bind[] = $like;
         $bind[] = $like;
         $bind[] = $like;
         $bind[] = $like;

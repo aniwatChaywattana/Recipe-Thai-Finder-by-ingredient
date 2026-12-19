@@ -66,6 +66,65 @@ function sanitize_profile_payload(array $input, array $defaultProfile): array
     ];
 }
 
+function parse_desired_saved_state(array $input): ?bool
+{
+    if (!array_key_exists('saved', $input) || $input['saved'] === null) {
+        return null;
+    }
+
+    $raw = $input['saved'];
+    if (is_bool($raw)) {
+        return $raw;
+    }
+    if (is_int($raw)) {
+        return $raw !== 0;
+    }
+    if (is_string($raw)) {
+        $parsed = filter_var($raw, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        if ($parsed !== null) {
+            return $parsed;
+        }
+    }
+
+    return (bool) $raw;
+}
+
+function apply_toggle_save(PDO $pdo, int $userId, int $recipeId, array $input): bool
+{
+    $desiredSaved = parse_desired_saved_state($input);
+
+    if ($desiredSaved === true) {
+        $ins = $pdo->prepare('INSERT IGNORE INTO saved_recipes (user_id, recipe_id) VALUES (?, ?)');
+        $ins->execute([$userId, $recipeId]);
+        return true;
+    }
+
+    if ($desiredSaved === false) {
+        $del = $pdo->prepare('DELETE FROM saved_recipes WHERE user_id = ? AND recipe_id = ?');
+        $del->execute([$userId, $recipeId]);
+        return false;
+    }
+
+    $check = $pdo->prepare('SELECT id FROM saved_recipes WHERE user_id = ? AND recipe_id = ?');
+    $check->execute([$userId, $recipeId]);
+    if ($check->fetch()) {
+        $del = $pdo->prepare('DELETE FROM saved_recipes WHERE user_id = ? AND recipe_id = ?');
+        $del->execute([$userId, $recipeId]);
+        return false;
+    }
+
+    $ins = $pdo->prepare('INSERT IGNORE INTO saved_recipes (user_id, recipe_id) VALUES (?, ?)');
+    $ins->execute([$userId, $recipeId]);
+    return true;
+}
+
+if (
+    PHP_SAPI === 'cli'
+    && (!isset($_SERVER['SCRIPT_FILENAME']) || realpath((string) $_SERVER['SCRIPT_FILENAME']) !== __FILE__)
+) {
+    return;
+}
+
 if (!$pdo) {
     if ($method === 'POST') {
         $input = json_decode((string) file_get_contents('php://input'), true);
@@ -94,12 +153,13 @@ if (!$pdo) {
         }
 
         if ($action === 'toggle_save' && isset($input['recipe_id'])) {
+            $desiredSaved = parse_desired_saved_state($input);
             json_response([
                 'ok' => true,
                 'db_connected' => false,
                 'persisted' => false,
                 'recipe_id' => (int) $input['recipe_id'],
-                'saved' => !empty($input['saved']) ? (bool) $input['saved'] : true,
+                'saved' => $desiredSaved !== null ? $desiredSaved : true,
                 'message' => 'อัปเดตรายการบันทึกในโหมดออฟไลน์แล้ว',
             ]);
         }
@@ -177,17 +237,14 @@ try {
 
         if ($action === 'toggle_save' && isset($input['recipe_id'])) {
             $recipeId = (int) $input['recipe_id'];
-            $check = $pdo->prepare('SELECT id FROM saved_recipes WHERE user_id = ? AND recipe_id = ?');
-            $check->execute([$userId, $recipeId]);
-            if ($check->fetch()) {
-                $del = $pdo->prepare('DELETE FROM saved_recipes WHERE user_id = ? AND recipe_id = ?');
-                $del->execute([$userId, $recipeId]);
-                json_response(['ok' => true, 'db_connected' => true, 'persisted' => true, 'recipe_id' => $recipeId, 'saved' => false]);
-            } else {
-                $ins = $pdo->prepare('INSERT INTO saved_recipes (user_id, recipe_id) VALUES (?, ?)');
-                $ins->execute([$userId, $recipeId]);
-                json_response(['ok' => true, 'db_connected' => true, 'persisted' => true, 'recipe_id' => $recipeId, 'saved' => true]);
-            }
+            $saved = apply_toggle_save($pdo, $userId, $recipeId, $input);
+            json_response([
+                'ok' => true,
+                'db_connected' => true,
+                'persisted' => true,
+                'recipe_id' => $recipeId,
+                'saved' => $saved,
+            ]);
         }
 
         if ($action === 'log_cooked' && isset($input['recipe_id'])) {

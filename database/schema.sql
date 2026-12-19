@@ -1,11 +1,18 @@
 -- Recipe-Thai-Finder-by-ingredient
--- MySQL Schema (utf8mb4) - Empty tables ready for recipes & ingredients data
-
-CREATE DATABASE IF NOT EXISTS `recipe_thai_finder`
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE `recipe_thai_finder`;
+-- MySQL Schema (utf8mb4) - โครงสร้าง 7 ตารางสำหรับฐานข้อมูลสูตรอาหารไทยและวัตถุดิบ
+--
+-- [คำแนะนำการนำเข้าผ่าน phpMyAdmin — ปลอดภัยสำหรับโฮสต์มหาวิทยาลัย / cPanel]
+-- 1. โฮสต์ร่วมของมหาวิทยาลัย / cPanel (Shared Hosting):
+--    - ให้คลิกเลือกฐานข้อมูลที่ได้รับมอบหมายใน phpMyAdmin ก่อน แล้วค่อย Import `schema.sql` -> `seed.sql`
+--    - คอมเมนต์คำสั่ง CREATE DATABASE / USE ไว้เป็นค่าเริ่มต้น เพื่อป้องกัน Error `#1044 Access denied`
+-- 2. เครื่องส่วนตัว (XAMPP / Laragon / MySQL Local):
+--    - สร้างฐานข้อมูลชื่อ `thai_recipe_ingredient_db` (Collation: `utf8mb4_unicode_ci`) แล้วเลือกฐานข้อมูลก่อน Import
+--    - หรือเอาเครื่องหมาย `-- ` หน้า 2 คำสั่งด้านล่างออกก่อนนำเข้าก็ได้
+--
+-- CREATE DATABASE IF NOT EXISTS `thai_recipe_ingredient_db`
+--   CHARACTER SET utf8mb4
+--   COLLATE utf8mb4_unicode_ci;
+-- USE `thai_recipe_ingredient_db`;
 
 -- 1. หมวดหมู่วัตถุดิบ
 CREATE TABLE IF NOT EXISTS `categories` (

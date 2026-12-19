@@ -502,13 +502,17 @@
       .filter(Boolean);
   }
 
+  function normalizeAllergyKey(label) {
+    return String(label || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
   function getExcludedAllergenSlugs(allergies) {
     const excluded = new Set();
     if (!Array.isArray(allergies)) return excluded;
     allergies.forEach((raw) => {
-      const label = String(raw || '').trim();
-      if (!label) return;
-      const mapped = ALLERGY_EXCLUDED_SLUGS[label] || ALLERGY_EXCLUDED_SLUGS[label.toLowerCase()];
+      const key = normalizeAllergyKey(raw);
+      if (!key) return;
+      const mapped = ALLERGY_EXCLUDED_SLUGS[key];
       if (Array.isArray(mapped)) {
         mapped.forEach((slug) => excluded.add(String(slug).toLowerCase()));
       }
@@ -616,14 +620,23 @@
       if (maxTimeMinutes !== null && Number(recipe.prep_minutes || 0) > maxTimeMinutes) {
         return;
       }
+
+      const ings = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
       if (queryLower !== '') {
         const hay = `${recipe.title_th || ''} ${recipe.title_en || ''} ${recipe.description_th || ''}`.toLowerCase();
-        if (!hay.includes(queryLower)) {
+        const matchesRecipeText = hay.includes(queryLower);
+        const matchesIngredient =
+          !matchesRecipeText &&
+          ings.some((item) => {
+            const ingName = String((item && item.name_th) || '').toLowerCase();
+            const ingSlug = String((item && item.slug) || '').toLowerCase();
+            return ingName.includes(queryLower) || ingSlug.includes(queryLower);
+          });
+        if (!matchesRecipeText && !matchesIngredient) {
           return;
         }
       }
 
-      const ings = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
       // Pantry staples (is_pantry_staple = 1) and optional ingredients do not count as missing
       let required = ings.filter(
         (item) => Number(item.is_optional || 0) === 0 && Number(item.is_pantry_staple || 0) === 0
@@ -1723,32 +1736,17 @@
     if (nameInput) nameInput.value = p.display_name || DEFAULT_PROFILE.display_name;
     if (spiceSelect) spiceSelect.value = p.default_spice || 'medium';
 
-    const allergySet = new Set(Array.isArray(p.allergies) ? p.allergies : []);
+    const allergySet = new Set(
+      (Array.isArray(p.allergies) ? p.allergies : []).map((item) => normalizeAllergyKey(item))
+    );
     $$('input[name="allergy"]').forEach((cb) => {
-      cb.checked = allergySet.has(cb.value);
+      cb.checked = allergySet.has(normalizeAllergyKey(cb.value));
     });
 
     const applianceSet = new Set(Array.isArray(p.appliances) ? p.appliances : []);
     $$('input[name="appliance"]').forEach((cb) => {
       cb.checked = applianceSet.has(cb.value);
     });
-  }
-
-  function applyProfileDefaultsToFilters(profile) {
-    const validFilterSpices = ['none', 'medium', 'hot', 'all', 'mild'];
-    if (profile.default_spice && validFilterSpices.includes(profile.default_spice)) {
-      state.spice = profile.default_spice;
-    }
-
-    if (Array.isArray(profile.appliances) && profile.appliances.length > 0) {
-      if (state.appliance === 'all' || !profile.appliances.includes(state.appliance)) {
-        state.appliance = profile.appliances[0];
-      }
-    } else {
-      state.appliance = 'all';
-    }
-
-    syncCookingFilterPills();
   }
 
   function createProfileRecipeCard(recipe, mode) {
@@ -1907,7 +1905,7 @@
     }
   }
 
-  async function loadProfile(syncFilters = false) {
+  async function loadProfile() {
     const localProfile = readLocalProfile();
     let loadedFromDb = false;
 
@@ -1947,9 +1945,6 @@
 
     state.savedRecipeIds = new Set(state.savedRecipes.map((r) => Number(r.id)));
     syncSettingsFormFromProfile();
-    if (syncFilters) {
-      applyProfileDefaultsToFilters(state.profile);
-    }
     renderProfileView();
   }
 
@@ -1982,7 +1977,7 @@
         saved: nextSaved,
       });
       if (res && !res.static_mode && res.persisted) {
-        await loadProfile(false);
+        await loadProfile();
         renderHomeRecipes();
         if (state.activeView === 'results') renderResultsView();
         if (state.activeView === 'detail') renderRecipeDetail();
@@ -2014,7 +2009,7 @@
         recipe_id: recipeId,
       });
       if (res && !res.static_mode && res.persisted) {
-        await loadProfile(false);
+        await loadProfile();
         return;
       }
     }
@@ -2418,11 +2413,11 @@
           allergies,
           appliances,
         };
-        let message = 'บันทึกการตั้งค่าเรียบร้อย';
+        let message = 'บันทึกโปรไฟล์และอัปเดตตัวกรองอาหารที่แพ้เรียบร้อยแล้ว';
 
         const res = await apiPost('./api/profile.php', payload);
         if (res && res.static_mode) {
-          message = 'บันทึกการตั้งค่าไว้ในเครื่องเรียบร้อย (โหมดพรีวิวบนเบราว์เซอร์)';
+          message = 'บันทึกโปรไฟล์และอัปเดตตัวกรองอาหารที่แพ้ไว้ในเครื่องแล้ว (โหมดพรีวิวบนเบราว์เซอร์)';
         } else {
           if (res && res.profile) {
             nextProfile = {
@@ -2432,15 +2427,17 @@
               appliances: Array.isArray(res.profile.appliances) ? res.profile.appliances : appliances,
             };
           }
-          if (res && res.message) {
-            message = res.message;
+          if (res && res.persisted) {
+            message = 'บันทึกโปรไฟล์และอัปเดตตัวกรองอาหารที่แพ้เรียบร้อยแล้ว';
+          } else if (res && res.message) {
+            message = `${res.message} · อัปเดตตัวกรองอาหารที่แพ้แล้ว`;
           }
         }
 
         state.profile = nextProfile;
         state.lastRandomRecipeId = null;
         writeLocalProfile(nextProfile);
-        applyProfileDefaultsToFilters(nextProfile);
+        syncSettingsFormFromProfile();
         renderProfileView();
         renderResultsActiveFilters();
         await loadRecipes();
@@ -2493,7 +2490,7 @@
     syncCookingFilterPills();
     syncSortBar();
     await loadIngredients();
-    await loadProfile(false);
+    await loadProfile();
     await loadRecipes();
   }
 

@@ -91,12 +91,17 @@ Recipe-Thai-Finder-by-ingredient/
 - **เซิร์ฟเวอร์ PHP + MySQL ของอาจารย์ / Hosting**: อัปโหลดไฟล์ทั้งหมดขึ้นโฟลเดอร์ `public_html/` หรือโฟลเดอร์ที่กำหนดผ่าน FTP/SFTP/Git
 
 ### ขั้นตอนที่ 2: Import ฐานข้อมูลผ่าน phpMyAdmin (ตามลำดับ 2 ไฟล์)
-1. เปิด **phpMyAdmin** (เช่น `http://localhost/phpmyadmin`)
-2. **Import ไฟล์ที่ 1 — `database/schema.sql`**:
+> **ปลอดภัยสำหรับโฮสต์มหาวิทยาลัย / cPanel (Shared Hosting):** ไฟล์ `database/schema.sql` และ `database/seed.sql` ได้คอมเมนต์คำสั่ง `CREATE DATABASE` และ `USE` ไว้เป็นค่าเริ่มต้น เพื่อไม่ให้เกิด Error `#1044 Access denied` บน phpMyAdmin แบบแชร์โฮสต์
+
+1. เปิด **phpMyAdmin** (เช่น `http://localhost/phpmyadmin` หรือ phpMyAdmin ของมหาวิทยาลัย/cPanel)
+2. **เลือกฐานข้อมูลเป้าหมายก่อน Import**:
+   - **กรณีโฮสต์ร่วมมหาวิทยาลัย / cPanel**: คลิกเลือกชื่อฐานข้อมูลที่ได้รับมอบหมายทางแถบซ้ายได้เลย
+   - **กรณีเครื่องส่วนตัว (XAMPP / Laragon)**: สร้างฐานข้อมูลใหม่ชื่อ **`thai_recipe_ingredient_db`** (เลือก Collation เป็น `utf8mb4_unicode_ci`) แล้วคลิกเลือกฐานข้อมูลนั้น (หรือเอาคอมเมนต์ `-- ` หน้า `CREATE DATABASE` / `USE` ที่ด้านบนของ `schema.sql` และ `seed.sql` ออกก็ได้)
+3. **Import ไฟล์ที่ 1 — `database/schema.sql`**:
    - ไปที่แท็บ **Import (นำเข้า)** → เลือกไฟล์ `database/schema.sql` → กด **Go / Import**
-   - ระบบจะสร้างฐานข้อมูลชื่อ `recipe_thai_finder` พร้อมตารางทั้ง 7 ตาราง ได้แก่ `categories`, `ingredients`, `recipes`, `recipe_ingredients`, `user_profiles`, `saved_recipes`, และ `cooking_history`
-3. **Import ไฟล์ที่ 2 — `database/seed.sql`**:
-   - เลือกฐานข้อมูล `recipe_thai_finder` (หรือนำเข้าจากหน้าหลักได้เลยเพราะไฟล์มี `USE recipe_thai_finder;`)
+   - ระบบจะสร้างตารางทั้ง 7 ตาราง ได้แก่ `categories`, `ingredients`, `recipes`, `recipe_ingredients`, `user_profiles`, `saved_recipes`, และ `cooking_history`
+4. **Import ไฟล์ที่ 2 — `database/seed.sql`**:
+   - ตรวจสอบว่าเลือกฐานข้อมูลเป้าหมายอยู่ (เช่น `thai_recipe_ingredient_db` หรือฐานข้อมูลของมหาวิทยาลัย)
    - ไปที่แท็บ **Import (นำเข้า)** → เลือกไฟล์ `database/seed.sql` → กด **Go / Import**
    - ระบบจะเติมข้อมูลจริงครบชุดทันที: **4 หมวดหมู่**, **48 วัตถุดิบ**, **59 สูตรอาหารไทย** และ **504 รายการจับคู่วัตถุดิบพร้อมคำแนะนำของใช้แทน** (รองรับการรันซ้ำอย่างปลอดภัยด้วย `ON DUPLICATE KEY UPDATE`)
 
@@ -107,12 +112,12 @@ Recipe-Thai-Finder-by-ingredient/
 <?php
 define('DB_HOST', '127.0.0.1');
 define('DB_PORT', '3306');
-define('DB_NAME', 'recipe_thai_finder');
+define('DB_NAME', 'thai_recipe_ingredient_db');
 define('DB_USER', 'your_db_user');
 define('DB_PASS', 'your_db_password');
 ```
 
-(หรือหากไม่สร้าง `api/config.local.php` ระบบจะอ่านค่าจาก Environment Variables `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` หรือใช้ค่าตั้งต้นของ XAMPP/Laragon `root` / รหัสผ่านว่างโดยอัตโนมัติ)
+(หรือหากไม่สร้าง `api/config.local.php` ระบบจะอ่านค่าจาก Environment Variables `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` หรือใช้ค่าตั้งต้นของ XAMPP/Laragon `thai_recipe_ingredient_db` / `root` / รหัสผ่านว่างโดยอัตโนมัติ)
 
 > **ความปลอดภัยบน Apache:** ไฟล์ `.htaccess` ในโปรเจกต์ได้บล็อกการเข้าถึงโฟลเดอร์ `database/` รวมถึงไฟล์ภายใน `api/config.php`, `api/config.local.php`, `api/db.php` และ `api/recipe_matcher.php` จากภายนอกโดยตรงไว้เรียบร้อยแล้ว
 
@@ -144,7 +149,7 @@ define('DB_PASS', 'your_db_password');
 **สิ่งที่ใช้งานได้จริงทันทีบน GitHub Pages (Static Fallback Mode):**
 - โหลดข้อมูล **59 สูตรอาหารไทย** และ **48 วัตถุดิบ 3D** จาก `assets/data/recipes.json` อัตโนมัติ
 - จิ้มเลือก/ยกเลิกอีโมจิวัตถุดิบ 3D ทั้ง 48 ชิ้น เพื่อจับคู่สูตรแบบ **Exact Match (100%)** และ **Near-Match (ขาด 1–2 อย่างพร้อมคำแนะนำของใช้แทน)**
-- ค้นหาด้วยคำค้นหา, กรองตามอุปกรณ์ครัว (`กระทะ`, `หม้อต้ม`, `หม้อทอดไร้น้ำมัน`, `ไมโครเวฟ`), ระดับความเผ็ด, เวลาทำอาหาร และเรียงลำดับผลลัพธ์
+- ค้นหาด้วยคำค้นหา (ทั้งชื่อเมนู คำอธิบาย และชื่อวัตถุดิบ), กรองตามอุปกรณ์ครัว (`กระทะ`, `หม้อต้ม`, `หม้อทอดไร้น้ำมัน`, `ไมโครเวฟ`, `ครก`), ระดับความเผ็ด, เวลาทำอาหาร และเรียงลำดับผลลัพธ์
 - กดปุ่ม **สุ่มเมนูเลย!** เพื่อสุ่มเมนูจากคลัง 59 สูตร พร้อมกดดูรายละเอียดสูตร ปรับจำนวนที่เสิร์ฟ (`-` / `+`)
 - กด **บุ๊กมาร์กสูตรโปรด**, **บันทึกว่าทำเมนูนี้แล้ว ✓**, และ **บันทึกการตั้งค่าโปรไฟล์** โดยเก็บข้อมูลถาวรไว้ใน `localStorage` ของเบราว์เซอร์ (`rtf_mobile_lite_profile_v1`, `rtf_mobile_lite_saved_v1`, `rtf_mobile_lite_history_v1`)
 

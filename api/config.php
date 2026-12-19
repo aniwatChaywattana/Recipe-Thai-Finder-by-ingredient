@@ -17,7 +17,7 @@ if (!defined('DB_PORT')) {
     define('DB_PORT', getenv('DB_PORT') ?: '3306');
 }
 if (!defined('DB_NAME')) {
-    define('DB_NAME', getenv('DB_NAME') ?: 'recipe_thai_finder');
+    define('DB_NAME', getenv('DB_NAME') ?: 'thai_recipe_ingredient_db');
 }
 if (!defined('DB_USER')) {
     define('DB_USER', getenv('DB_USER') ?: 'root');
