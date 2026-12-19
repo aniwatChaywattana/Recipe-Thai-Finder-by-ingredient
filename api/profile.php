@@ -4,7 +4,7 @@ require_once __DIR__ . '/auth.php';
 
 $defaultProfile = [
     'id' => 1,
-    'display_name' => 'เชฟประจำบ้าน',
+    'display_name' => 'usertester',
     'default_spice' => 'medium',
     'allergies' => ['ไม่ทานเนื้อวัว'],
     'appliances' => ['pan', 'airfryer'],

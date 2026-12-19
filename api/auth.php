@@ -83,7 +83,7 @@ function format_auth_user_row(array $row): array
     return [
         'id' => (int) ($row['id'] ?? 0),
         'email' => $email,
-        'display_name' => (string) ($row['display_name'] ?? 'เชฟประจำบ้าน'),
+        'display_name' => (string) ($row['display_name'] ?? 'usertester'),
         'default_spice' => (string) ($row['default_spice'] ?? 'medium'),
         'allergies' => is_array($allergiesDecoded) ? array_values($allergiesDecoded) : [],
         'appliances' => is_array($appliancesDecoded) ? array_values($appliancesDecoded) : [],

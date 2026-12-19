@@ -126,7 +126,7 @@
 
   const DEFAULT_PROFILE = {
     id: 1,
-    display_name: 'เชฟประจำบ้าน',
+    display_name: 'usertester',
     default_spice: 'medium',
     allergies: ['ไม่ทานเนื้อวัว'],
     appliances: ['pan', 'airfryer'],
@@ -349,6 +349,7 @@
         display_name: typeof parsed.display_name === 'string'
           && parsed.display_name.trim()
           && parsed.display_name.trim() !== 'คุณอนิวัฒน์ · เชฟประจำบ้าน'
+          && parsed.display_name.trim() !== 'เชฟประจำบ้าน'
           ? parsed.display_name.trim()
           : DEFAULT_PROFILE.display_name,
         default_spice: typeof parsed.default_spice === 'string'
@@ -1956,7 +1957,7 @@
           ${isRegister ? `
             <label class="form-field">
               <span class="field-label">ชื่อแสดงผล</span>
-              <input type="text" id="auth-display-name" class="field-input" maxlength="120" autocomplete="name" placeholder="เช่น คุณมินนี่ · เชฟประจำบ้าน" />
+              <input type="text" id="auth-display-name" class="field-input" maxlength="120" autocomplete="name" placeholder="เช่น usertester" />
             </label>
           ` : ''}
 
