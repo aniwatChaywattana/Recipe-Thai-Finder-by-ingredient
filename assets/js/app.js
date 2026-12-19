@@ -1759,8 +1759,6 @@
           <span class="detail-match-pill">${matchPercent}% ตรงตู้เย็น</span>
         </div>
 
-        ${recipe.description_th ? `<p class="detail-desc">${escapeHtml(recipe.description_th)}</p>` : ''}
-
         <div class="detail-stats">
           <span class="stat-pill">⏱ ${Number(recipe.prep_minutes) || 0} นาที</span>
           <span class="stat-pill">🔥 ${Number(recipe.calories) || 0} kcal</span>
@@ -1795,6 +1793,14 @@
             ${stepsHtml}
           </ol>
         </div>
+
+        ${recipe.description_th ? `
+        <div class="detail-section detail-reference-section">
+          <div class="detail-section-head">
+            <h3>อ้างอิง</h3>
+          </div>
+          <p class="detail-desc detail-reference-card">${escapeHtml(recipe.description_th)}</p>
+        </div>` : ''}
       </div>
 
       <div class="detail-sticky-cta">
