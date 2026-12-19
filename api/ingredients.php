@@ -10,34 +10,54 @@ if (is_file($iconsManifestPath)) {
     }
 }
 
-// 22 ready 3D icons ordered in the exact 4 Figma Mobile Lite categories
+// 42 ready 3D icons ordered in the exact 4 Figma Mobile Lite categories (meat 9 / veg 18 / egg_tofu 5 / pantry 10)
 $figmaIconCatalog = [
-    // meat (5)
-    ['slug' => 'minced_pork', 'thai_name' => 'หมูสับ', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
-    ['slug' => 'chicken', 'thai_name' => 'ไก่', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
-    ['slug' => 'shrimp', 'thai_name' => 'กุ้ง', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
-    ['slug' => 'fish', 'thai_name' => 'ปลา', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
-    ['slug' => 'squid', 'thai_name' => 'หมึก', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
-    // veg (7)
-    ['slug' => 'basil', 'thai_name' => 'ใบกะเพรา', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    // meat (9)
+    ['slug' => 'minced_pork', 'thai_name' => 'หมูสับ / เนื้อหมู', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
+    ['slug' => 'pork_belly', 'thai_name' => 'หมูสามชั้น / หมูกรอบ', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
+    ['slug' => 'chicken', 'thai_name' => 'เนื้อไก่', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
+    ['slug' => 'beef', 'thai_name' => 'เนื้อวัว', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
+    ['slug' => 'shrimp', 'thai_name' => 'กุ้งสด', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
+    ['slug' => 'fish', 'thai_name' => 'เนื้อปลา / ปลาทู', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
+    ['slug' => 'squid', 'thai_name' => 'ปลาหมึก', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
+    ['slug' => 'canned_fish', 'thai_name' => 'ปลากระป๋อง', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
+    ['slug' => 'pork_sausage', 'thai_name' => 'หมูยอ / กุนเชียง / ไส้กรอก', 'category_slug' => 'meat', 'is_pantry_staple' => 0],
+    // veg (18)
+    ['slug' => 'basil', 'thai_name' => 'ใบกะเพรา / โหระพา', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
     ['slug' => 'garlic', 'thai_name' => 'กระเทียม', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
-    ['slug' => 'chili', 'thai_name' => 'พริกขี้หนู', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'chili', 'thai_name' => 'พริกขี้หนู / พริกชี้ฟ้า', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
     ['slug' => 'kale', 'thai_name' => 'คะน้า', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
     ['slug' => 'lime', 'thai_name' => 'มะนาว', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
     ['slug' => 'shallot', 'thai_name' => 'หอมแดง', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
     ['slug' => 'tomato', 'thai_name' => 'มะเขือเทศ', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
-    // egg_tofu (3)
-    ['slug' => 'egg', 'thai_name' => 'ไข่ไก่', 'category_slug' => 'egg_tofu', 'is_pantry_staple' => 0],
-    ['slug' => 'tofu', 'thai_name' => 'เต้าหู้ไข่', 'category_slug' => 'egg_tofu', 'is_pantry_staple' => 0],
-    ['slug' => 'noodles', 'thai_name' => 'เส้น/วุ้นเส้น', 'category_slug' => 'egg_tofu', 'is_pantry_staple' => 0],
-    // pantry (7)
+    ['slug' => 'mushroom', 'thai_name' => 'เห็ดฟาง', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'onion', 'thai_name' => 'หอมหัวใหญ่', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'spring_onion', 'thai_name' => 'ต้นหอม / ผักชี', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'long_bean', 'thai_name' => 'ถั่วฝักยาว', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'carrot', 'thai_name' => 'แครอท', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'cabbage', 'thai_name' => 'กะหล่ำปลี / ผักกาดดอง', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'cucumber', 'thai_name' => 'แตงกวา', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'ginger', 'thai_name' => 'ขิงอ่อน', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'baby_corn', 'thai_name' => 'ข้าวโพดอ่อน', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'papaya', 'thai_name' => 'มะละกอดิบ', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    ['slug' => 'kaffir_lime', 'thai_name' => 'ใบมะกรูด', 'category_slug' => 'veg', 'is_pantry_staple' => 0],
+    // egg_tofu (5)
+    ['slug' => 'egg', 'thai_name' => 'ไข่ไก่ / ไข่เป็ด / ไข่เค็ม', 'category_slug' => 'egg_tofu', 'is_pantry_staple' => 0],
+    ['slug' => 'tofu', 'thai_name' => 'เต้าหู้', 'category_slug' => 'egg_tofu', 'is_pantry_staple' => 0],
+    ['slug' => 'noodles', 'thai_name' => 'เส้นใหญ่ / วุ้นเส้น / เส้นเล็ก', 'category_slug' => 'egg_tofu', 'is_pantry_staple' => 0],
+    ['slug' => 'cooked_rice', 'thai_name' => 'ข้าวสวย', 'category_slug' => 'egg_tofu', 'is_pantry_staple' => 0],
+    ['slug' => 'instant_noodles', 'thai_name' => 'บะหมี่กึ่งสำเร็จรูป / มาม่า', 'category_slug' => 'egg_tofu', 'is_pantry_staple' => 0],
+    // pantry (10)
     ['slug' => 'fish_sauce', 'thai_name' => 'น้ำปลา', 'category_slug' => 'pantry', 'is_pantry_staple' => 1],
-    ['slug' => 'curry_paste', 'thai_name' => 'พริกแกง', 'category_slug' => 'pantry', 'is_pantry_staple' => 1],
-    ['slug' => 'coconut_milk', 'thai_name' => 'กะทิ', 'category_slug' => 'pantry', 'is_pantry_staple' => 1],
-    ['slug' => 'oyster_sauce', 'thai_name' => 'ซอสหอย', 'category_slug' => 'pantry', 'is_pantry_staple' => 1],
+    ['slug' => 'curry_paste', 'thai_name' => 'พริกแกง', 'category_slug' => 'pantry', 'is_pantry_staple' => 0],
+    ['slug' => 'coconut_milk', 'thai_name' => 'กะทิ', 'category_slug' => 'pantry', 'is_pantry_staple' => 0],
+    ['slug' => 'oyster_sauce', 'thai_name' => 'น้ำมันหอย / ซีอิ๊ว', 'category_slug' => 'pantry', 'is_pantry_staple' => 1],
     ['slug' => 'oil', 'thai_name' => 'น้ำมันพืช', 'category_slug' => 'pantry', 'is_pantry_staple' => 1],
-    ['slug' => 'palm_sugar', 'thai_name' => 'น้ำตาลปี๊บ', 'category_slug' => 'pantry', 'is_pantry_staple' => 1],
-    ['slug' => 'lemongrass', 'thai_name' => 'ข่า/ตะไคร้', 'category_slug' => 'pantry', 'is_pantry_staple' => 0],
+    ['slug' => 'palm_sugar', 'thai_name' => 'น้ำตาลปี๊บ / น้ำตาล', 'category_slug' => 'pantry', 'is_pantry_staple' => 1],
+    ['slug' => 'lemongrass', 'thai_name' => 'ข่า / ตะไคร้', 'category_slug' => 'pantry', 'is_pantry_staple' => 0],
+    ['slug' => 'chili_paste', 'thai_name' => 'น้ำพริกเผา / กะปิ', 'category_slug' => 'pantry', 'is_pantry_staple' => 0],
+    ['slug' => 'tamarind', 'thai_name' => 'น้ำมะขามเปียก', 'category_slug' => 'pantry', 'is_pantry_staple' => 1],
+    ['slug' => 'peanut', 'thai_name' => 'ถั่วลิสงคั่ว / ข้าวคั่ว', 'category_slug' => 'pantry', 'is_pantry_staple' => 0],
 ];
 
 $iconsReady = [];
@@ -70,9 +90,9 @@ if (!$pdo) {
 
 try {
     $stmt = $pdo->query(
-        'SELECT id, slug, name_th, category_slug, icon_path, is_pantry_staple
+        "SELECT id, slug, name_th, category_slug, icon_path, is_pantry_staple
          FROM ingredients
-         ORDER BY category_slug ASC, id ASC'
+         ORDER BY FIELD(category_slug, 'meat', 'veg', 'egg_tofu', 'pantry'), id ASC"
     );
     $rows = array_map(static function (array $row): array {
         $row['id'] = (int) $row['id'];

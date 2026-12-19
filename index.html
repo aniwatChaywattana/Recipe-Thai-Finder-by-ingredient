@@ -138,7 +138,8 @@
           <div class="filter-section">
             <div class="filter-label">อุปกรณ์ครัว</div>
             <div id="filter-appliance" class="filter-pills">
-              <button type="button" class="filter-pill active" data-appliance="pan">กระทะ</button>
+              <button type="button" class="filter-pill" data-appliance="pan">กระทะ</button>
+              <button type="button" class="filter-pill" data-appliance="pot">หม้อต้ม</button>
               <button type="button" class="filter-pill" data-appliance="airfryer">หม้อทอดไร้น้ำมัน</button>
               <button type="button" class="filter-pill" data-appliance="microwave">ไมโครเวฟ</button>
             </div>
@@ -148,7 +149,7 @@
             <div class="filter-label">ระดับความเผ็ด</div>
             <div id="filter-spice" class="filter-pills">
               <button type="button" class="filter-pill spice-pill" data-spice="none">ไม่เผ็ด</button>
-              <button type="button" class="filter-pill spice-pill active" data-spice="medium">เผ็ดกลาง</button>
+              <button type="button" class="filter-pill spice-pill" data-spice="medium">เผ็ดกลาง</button>
               <button type="button" class="filter-pill spice-pill" data-spice="hot">เผ็ดมาก</button>
             </div>
           </div>
@@ -156,9 +157,9 @@
           <div class="filter-section">
             <div class="filter-label">เวลาทำอาหาร</div>
             <div id="filter-time" class="filter-pills">
-              <button type="button" class="filter-pill active" data-time="15">≤ 15 นาที</button>
+              <button type="button" class="filter-pill" data-time="15">≤ 15 นาที</button>
               <button type="button" class="filter-pill" data-time="30">≤ 30 นาที</button>
-              <button type="button" class="filter-pill" data-time="all">ไม่จำกัด</button>
+              <button type="button" class="filter-pill active" data-time="all">ไม่จำกัด</button>
             </div>
           </div>
         </div>
@@ -350,6 +351,7 @@
               <span class="field-label">อุปกรณ์ครัวที่มี</span>
               <div class="check-grid">
                 <label class="check-pill"><input type="checkbox" name="appliance" value="pan" checked /><span>กระทะ</span></label>
+                <label class="check-pill"><input type="checkbox" name="appliance" value="pot" /><span>หม้อต้ม</span></label>
                 <label class="check-pill"><input type="checkbox" name="appliance" value="airfryer" checked /><span>หม้อทอดไร้น้ำมัน</span></label>
                 <label class="check-pill"><input type="checkbox" name="appliance" value="microwave" /><span>ไมโครเวฟ</span></label>
               </div>

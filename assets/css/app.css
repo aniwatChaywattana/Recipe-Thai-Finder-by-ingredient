@@ -1641,6 +1641,13 @@ img {
   color: var(--text-2);
 }
 
+.detail-desc {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
 .detail-match-pill {
   padding: 4px 10px;
   border-radius: 12px;

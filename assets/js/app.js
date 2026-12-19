@@ -3,6 +3,8 @@
 
   const STORAGE_KEYS = {
     PROFILE: 'rtf_mobile_lite_profile_v1',
+    SAVED: 'rtf_mobile_lite_saved_v1',
+    HISTORY: 'rtf_mobile_lite_history_v1',
   };
 
   const CATEGORY_ORDER = ['meat', 'veg', 'egg_tofu', 'pantry'];
@@ -10,7 +12,7 @@
   const CATEGORY_LABELS = {
     meat: 'เนื้อสัตว์',
     veg: 'ผักและสมุนไพร',
-    egg_tofu: 'ไข่ / เต้าหู้',
+    egg_tofu: 'ไข่ / เต้าหู้ / ข้าวและเส้น',
     pantry: 'เครื่องปรุงติดครัวไทย',
   };
 
@@ -24,15 +26,19 @@
 
   const APPLIANCE_LABELS = {
     pan: 'กระทะ',
+    pot: 'หม้อต้ม',
     airfryer: 'หม้อทอดไร้น้ำมัน',
     microwave: 'ไมโครเวฟ',
+    mortar: 'ครก',
     all: 'ทุกอุปกรณ์',
   };
 
   const APPLIANCE_SHORT_LABELS = {
     pan: 'กระทะ',
+    pot: 'หม้อต้ม',
     airfryer: 'หม้อทอด',
     microwave: 'ไมโครเวฟ',
+    mortar: 'ครก',
   };
 
   const TIME_LABELS = {
@@ -41,30 +47,54 @@
     all: 'ไม่จำกัด',
   };
 
-  // Fallback catalog of all 22 Figma Mobile Lite 3D icons in exact category order
+  // Fallback catalog of all 42 Figma Mobile Lite 3D icons in exact category order (meat 9 / veg 18 / egg_tofu 5 / pantry 10)
   const FALLBACK_ICONS_READY = [
-    { slug: 'minced_pork', thai_name: 'หมูสับ', category_slug: 'meat', icon_path: 'assets/icons-3d/minced_pork.png', is_pantry_staple: 0 },
-    { slug: 'chicken', thai_name: 'ไก่', category_slug: 'meat', icon_path: 'assets/icons-3d/chicken.png', is_pantry_staple: 0 },
-    { slug: 'shrimp', thai_name: 'กุ้ง', category_slug: 'meat', icon_path: 'assets/icons-3d/shrimp.png', is_pantry_staple: 0 },
-    { slug: 'fish', thai_name: 'ปลา', category_slug: 'meat', icon_path: 'assets/icons-3d/fish.png', is_pantry_staple: 0 },
-    { slug: 'squid', thai_name: 'หมึก', category_slug: 'meat', icon_path: 'assets/icons-3d/squid.png', is_pantry_staple: 0 },
-    { slug: 'basil', thai_name: 'ใบกะเพรา', category_slug: 'veg', icon_path: 'assets/icons-3d/basil.png', is_pantry_staple: 0 },
-    { slug: 'garlic', thai_name: 'กระเทียม', category_slug: 'veg', icon_path: 'assets/icons-3d/garlic.png', is_pantry_staple: 0 },
-    { slug: 'chili', thai_name: 'พริกขี้หนู', category_slug: 'veg', icon_path: 'assets/icons-3d/chili.png', is_pantry_staple: 0 },
-    { slug: 'kale', thai_name: 'คะน้า', category_slug: 'veg', icon_path: 'assets/icons-3d/kale.png', is_pantry_staple: 0 },
-    { slug: 'lime', thai_name: 'มะนาว', category_slug: 'veg', icon_path: 'assets/icons-3d/lime.png', is_pantry_staple: 0 },
-    { slug: 'shallot', thai_name: 'หอมแดง', category_slug: 'veg', icon_path: 'assets/icons-3d/shallot.png', is_pantry_staple: 0 },
-    { slug: 'tomato', thai_name: 'มะเขือเทศ', category_slug: 'veg', icon_path: 'assets/icons-3d/tomato.png', is_pantry_staple: 0 },
-    { slug: 'egg', thai_name: 'ไข่ไก่', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/egg.png', is_pantry_staple: 0 },
-    { slug: 'tofu', thai_name: 'เต้าหู้ไข่', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/tofu.png', is_pantry_staple: 0 },
-    { slug: 'noodles', thai_name: 'เส้น/วุ้นเส้น', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/noodles.png', is_pantry_staple: 0 },
-    { slug: 'fish_sauce', thai_name: 'น้ำปลา', category_slug: 'pantry', icon_path: 'assets/icons-3d/fish_sauce.png', is_pantry_staple: 1 },
-    { slug: 'curry_paste', thai_name: 'พริกแกง', category_slug: 'pantry', icon_path: 'assets/icons-3d/curry_paste.png', is_pantry_staple: 1 },
-    { slug: 'coconut_milk', thai_name: 'กะทิ', category_slug: 'pantry', icon_path: 'assets/icons-3d/coconut_milk.png', is_pantry_staple: 1 },
-    { slug: 'oyster_sauce', thai_name: 'ซอสหอย', category_slug: 'pantry', icon_path: 'assets/icons-3d/oyster_sauce.png', is_pantry_staple: 1 },
-    { slug: 'oil', thai_name: 'น้ำมันพืช', category_slug: 'pantry', icon_path: 'assets/icons-3d/oil.png', is_pantry_staple: 1 },
-    { slug: 'palm_sugar', thai_name: 'น้ำตาลปี๊บ', category_slug: 'pantry', icon_path: 'assets/icons-3d/palm_sugar.png', is_pantry_staple: 1 },
-    { slug: 'lemongrass', thai_name: 'ข่า/ตะไคร้', category_slug: 'pantry', icon_path: 'assets/icons-3d/lemongrass.png', is_pantry_staple: 0 },
+    // meat (9)
+    { id: 1, slug: 'minced_pork', thai_name: 'หมูสับ / เนื้อหมู', category_slug: 'meat', icon_path: 'assets/icons-3d/minced_pork.png', is_pantry_staple: 0 },
+    { id: 2, slug: 'pork_belly', thai_name: 'หมูสามชั้น / หมูกรอบ', category_slug: 'meat', icon_path: 'assets/icons-3d/pork_belly.png', is_pantry_staple: 0 },
+    { id: 3, slug: 'chicken', thai_name: 'เนื้อไก่', category_slug: 'meat', icon_path: 'assets/icons-3d/chicken.png', is_pantry_staple: 0 },
+    { id: 4, slug: 'beef', thai_name: 'เนื้อวัว', category_slug: 'meat', icon_path: 'assets/icons-3d/beef.png', is_pantry_staple: 0 },
+    { id: 5, slug: 'shrimp', thai_name: 'กุ้งสด', category_slug: 'meat', icon_path: 'assets/icons-3d/shrimp.png', is_pantry_staple: 0 },
+    { id: 6, slug: 'fish', thai_name: 'เนื้อปลา / ปลาทู', category_slug: 'meat', icon_path: 'assets/icons-3d/fish.png', is_pantry_staple: 0 },
+    { id: 7, slug: 'squid', thai_name: 'ปลาหมึก', category_slug: 'meat', icon_path: 'assets/icons-3d/squid.png', is_pantry_staple: 0 },
+    { id: 8, slug: 'canned_fish', thai_name: 'ปลากระป๋อง', category_slug: 'meat', icon_path: 'assets/icons-3d/canned_fish.png', is_pantry_staple: 0 },
+    { id: 9, slug: 'pork_sausage', thai_name: 'หมูยอ / กุนเชียง / ไส้กรอก', category_slug: 'meat', icon_path: 'assets/icons-3d/pork_sausage.png', is_pantry_staple: 0 },
+    // veg (18)
+    { id: 10, slug: 'basil', thai_name: 'ใบกะเพรา / โหระพา', category_slug: 'veg', icon_path: 'assets/icons-3d/basil.png', is_pantry_staple: 0 },
+    { id: 11, slug: 'garlic', thai_name: 'กระเทียม', category_slug: 'veg', icon_path: 'assets/icons-3d/garlic.png', is_pantry_staple: 0 },
+    { id: 12, slug: 'chili', thai_name: 'พริกขี้หนู / พริกชี้ฟ้า', category_slug: 'veg', icon_path: 'assets/icons-3d/chili.png', is_pantry_staple: 0 },
+    { id: 13, slug: 'kale', thai_name: 'คะน้า', category_slug: 'veg', icon_path: 'assets/icons-3d/kale.png', is_pantry_staple: 0 },
+    { id: 14, slug: 'lime', thai_name: 'มะนาว', category_slug: 'veg', icon_path: 'assets/icons-3d/lime.png', is_pantry_staple: 0 },
+    { id: 15, slug: 'shallot', thai_name: 'หอมแดง', category_slug: 'veg', icon_path: 'assets/icons-3d/shallot.png', is_pantry_staple: 0 },
+    { id: 16, slug: 'tomato', thai_name: 'มะเขือเทศ', category_slug: 'veg', icon_path: 'assets/icons-3d/tomato.png', is_pantry_staple: 0 },
+    { id: 17, slug: 'mushroom', thai_name: 'เห็ดฟาง', category_slug: 'veg', icon_path: 'assets/icons-3d/mushroom.png', is_pantry_staple: 0 },
+    { id: 18, slug: 'onion', thai_name: 'หอมหัวใหญ่', category_slug: 'veg', icon_path: 'assets/icons-3d/onion.png', is_pantry_staple: 0 },
+    { id: 19, slug: 'spring_onion', thai_name: 'ต้นหอม / ผักชี', category_slug: 'veg', icon_path: 'assets/icons-3d/spring_onion.png', is_pantry_staple: 0 },
+    { id: 20, slug: 'long_bean', thai_name: 'ถั่วฝักยาว', category_slug: 'veg', icon_path: 'assets/icons-3d/long_bean.png', is_pantry_staple: 0 },
+    { id: 21, slug: 'carrot', thai_name: 'แครอท', category_slug: 'veg', icon_path: 'assets/icons-3d/carrot.png', is_pantry_staple: 0 },
+    { id: 22, slug: 'cabbage', thai_name: 'กะหล่ำปลี / ผักกาดดอง', category_slug: 'veg', icon_path: 'assets/icons-3d/cabbage.png', is_pantry_staple: 0 },
+    { id: 23, slug: 'cucumber', thai_name: 'แตงกวา', category_slug: 'veg', icon_path: 'assets/icons-3d/cucumber.png', is_pantry_staple: 0 },
+    { id: 24, slug: 'ginger', thai_name: 'ขิงอ่อน', category_slug: 'veg', icon_path: 'assets/icons-3d/ginger.png', is_pantry_staple: 0 },
+    { id: 25, slug: 'baby_corn', thai_name: 'ข้าวโพดอ่อน', category_slug: 'veg', icon_path: 'assets/icons-3d/baby_corn.png', is_pantry_staple: 0 },
+    { id: 26, slug: 'papaya', thai_name: 'มะละกอดิบ', category_slug: 'veg', icon_path: 'assets/icons-3d/papaya.png', is_pantry_staple: 0 },
+    { id: 27, slug: 'kaffir_lime', thai_name: 'ใบมะกรูด', category_slug: 'veg', icon_path: 'assets/icons-3d/kaffir_lime.png', is_pantry_staple: 0 },
+    // egg_tofu (5)
+    { id: 28, slug: 'egg', thai_name: 'ไข่ไก่ / ไข่เป็ด / ไข่เค็ม', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/egg.png', is_pantry_staple: 0 },
+    { id: 29, slug: 'tofu', thai_name: 'เต้าหู้', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/tofu.png', is_pantry_staple: 0 },
+    { id: 30, slug: 'noodles', thai_name: 'เส้นใหญ่ / วุ้นเส้น / เส้นเล็ก', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/noodles.png', is_pantry_staple: 0 },
+    { id: 31, slug: 'cooked_rice', thai_name: 'ข้าวสวย', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/cooked_rice.png', is_pantry_staple: 0 },
+    { id: 32, slug: 'instant_noodles', thai_name: 'บะหมี่กึ่งสำเร็จรูป / มาม่า', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/instant_noodles.png', is_pantry_staple: 0 },
+    // pantry (10)
+    { id: 33, slug: 'fish_sauce', thai_name: 'น้ำปลา', category_slug: 'pantry', icon_path: 'assets/icons-3d/fish_sauce.png', is_pantry_staple: 1 },
+    { id: 34, slug: 'curry_paste', thai_name: 'พริกแกง', category_slug: 'pantry', icon_path: 'assets/icons-3d/curry_paste.png', is_pantry_staple: 0 },
+    { id: 35, slug: 'coconut_milk', thai_name: 'กะทิ', category_slug: 'pantry', icon_path: 'assets/icons-3d/coconut_milk.png', is_pantry_staple: 0 },
+    { id: 36, slug: 'oyster_sauce', thai_name: 'น้ำมันหอย / ซีอิ๊ว', category_slug: 'pantry', icon_path: 'assets/icons-3d/oyster_sauce.png', is_pantry_staple: 1 },
+    { id: 37, slug: 'oil', thai_name: 'น้ำมันพืช', category_slug: 'pantry', icon_path: 'assets/icons-3d/oil.png', is_pantry_staple: 1 },
+    { id: 38, slug: 'palm_sugar', thai_name: 'น้ำตาลปี๊บ / น้ำตาล', category_slug: 'pantry', icon_path: 'assets/icons-3d/palm_sugar.png', is_pantry_staple: 1 },
+    { id: 39, slug: 'lemongrass', thai_name: 'ข่า / ตะไคร้', category_slug: 'pantry', icon_path: 'assets/icons-3d/lemongrass.png', is_pantry_staple: 0 },
+    { id: 40, slug: 'chili_paste', thai_name: 'น้ำพริกเผา / กะปิ', category_slug: 'pantry', icon_path: 'assets/icons-3d/chili_paste.png', is_pantry_staple: 0 },
+    { id: 41, slug: 'tamarind', thai_name: 'น้ำมะขามเปียก', category_slug: 'pantry', icon_path: 'assets/icons-3d/tamarind.png', is_pantry_staple: 1 },
+    { id: 42, slug: 'peanut', thai_name: 'ถั่วลิสงคั่ว / ข้าวคั่ว', category_slug: 'pantry', icon_path: 'assets/icons-3d/peanut.png', is_pantry_staple: 0 },
   ];
 
   const DEFAULT_PREVIEW_SLUGS = ['minced_pork', 'basil', 'egg', 'chili'];
@@ -83,13 +113,15 @@
     profileSubTab: 'saved',
     dbConnected: false,
     staticMode: false,
-    ingredientsSource: 'icons', // 'db' | 'icons'
+    staticDataset: null,
+    staticDatasetPromise: null,
+    ingredientsSource: 'icons', // 'db' | 'static' | 'icons'
     catalog: [],
     catalogByKey: new Map(),
     selectedKeys: new Set(),
-    appliance: 'pan',
-    spice: 'medium',
-    maxTime: '15',
+    appliance: 'all',
+    spice: 'all',
+    maxTime: 'all',
     sort: 'match',
     query: '',
     exactMatches: [],
@@ -97,6 +129,7 @@
     currentDetail: null,
     currentServings: 2,
     detailCookedJustNow: false,
+    lastRandomRecipeId: null,
     profile: { ...DEFAULT_PROFILE },
     savedRecipes: [],
     cookingHistory: [],
@@ -205,6 +238,40 @@
     }
   }
 
+  async function loadStaticDataset() {
+    if (state.staticDataset) {
+      return state.staticDataset;
+    }
+    if (state.staticDatasetPromise) {
+      return state.staticDatasetPromise;
+    }
+
+    state.staticDatasetPromise = (async () => {
+      try {
+        const res = await fetch('./assets/data/recipes.json', {
+          headers: { Accept: 'application/json' },
+        });
+        if (res && res.ok) {
+          const decoded = await res.json();
+          if (decoded && typeof decoded === 'object') {
+            state.staticDataset = {
+              categories: Array.isArray(decoded.categories) ? decoded.categories : [],
+              ingredients: Array.isArray(decoded.ingredients) ? decoded.ingredients : [],
+              recipes: Array.isArray(decoded.recipes) ? decoded.recipes : [],
+            };
+            return state.staticDataset;
+          }
+        }
+      } catch {
+        // Ignore fetch error and fall back to empty dataset
+      }
+      state.staticDataset = { categories: [], ingredients: [], recipes: [] };
+      return state.staticDataset;
+    })();
+
+    return state.staticDatasetPromise;
+  }
+
   async function loadStaticIconsFromManifest() {
     let manifestMap = null;
     try {
@@ -227,6 +294,7 @@
         ? manifestMap[item.slug]
         : item.icon_path;
       return {
+        id: item.id,
         slug: item.slug,
         thai_name: item.thai_name,
         category_slug: item.category_slug,
@@ -264,6 +332,273 @@
     } catch {
       // Ignore quota / private mode storage errors
     }
+  }
+
+  function readLocalSavedIds() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEYS.SAVED);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      const unique = [];
+      const seen = new Set();
+      parsed.forEach((val) => {
+        const id = Number(val);
+        if (Number.isInteger(id) && id > 0 && !seen.has(id)) {
+          seen.add(id);
+          unique.push(id);
+        }
+      });
+      return unique;
+    } catch {
+      return [];
+    }
+  }
+
+  function writeLocalSavedIds(ids) {
+    try {
+      const clean = [];
+      const seen = new Set();
+      (Array.isArray(ids) ? ids : []).forEach((val) => {
+        const id = Number(val);
+        if (Number.isInteger(id) && id > 0 && !seen.has(id)) {
+          seen.add(id);
+          clean.push(id);
+        }
+      });
+      window.localStorage.setItem(STORAGE_KEYS.SAVED, JSON.stringify(clean));
+    } catch {
+      // Ignore quota / private mode storage errors
+    }
+  }
+
+  function readLocalHistoryEntries() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEYS.HISTORY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .map((entry) => {
+          if (!entry || typeof entry !== 'object') return null;
+          const recipeId = Number(entry.recipe_id ?? entry.id);
+          if (!Number.isInteger(recipeId) || recipeId <= 0) return null;
+          return {
+            recipe_id: recipeId,
+            cooked_at: typeof entry.cooked_at === 'string' && entry.cooked_at ? entry.cooked_at : new Date().toISOString(),
+            note: entry.note ? String(entry.note) : null,
+          };
+        })
+        .filter(Boolean)
+        .slice(0, 50);
+    } catch {
+      return [];
+    }
+  }
+
+  function writeLocalHistoryEntries(entries) {
+    try {
+      const clean = (Array.isArray(entries) ? entries : [])
+        .map((entry) => {
+          if (!entry || typeof entry !== 'object') return null;
+          const recipeId = Number(entry.recipe_id ?? entry.id);
+          if (!Number.isInteger(recipeId) || recipeId <= 0) return null;
+          return {
+            recipe_id: recipeId,
+            cooked_at: typeof entry.cooked_at === 'string' && entry.cooked_at ? entry.cooked_at : new Date().toISOString(),
+            note: entry.note ? String(entry.note) : null,
+          };
+        })
+        .filter(Boolean)
+        .slice(0, 50);
+      window.localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(clean));
+    } catch {
+      // Ignore quota / private mode storage errors
+    }
+  }
+
+  function hydrateLocalSavedAndHistory(dataset) {
+    const recipes = Array.isArray(dataset && dataset.recipes) ? dataset.recipes : [];
+    const recipeById = new Map();
+    recipes.forEach((r) => {
+      recipeById.set(Number(r.id), r);
+    });
+
+    const savedIds = readLocalSavedIds();
+    const savedRecipes = savedIds
+      .map((id) => recipeById.get(id))
+      .filter(Boolean);
+
+    const historyEntries = readLocalHistoryEntries();
+    const cookingHistory = historyEntries
+      .map((entry) => {
+        const r = recipeById.get(entry.recipe_id);
+        if (!r) return null;
+        return {
+          ...r,
+          cooked_at: entry.cooked_at,
+          note: entry.note,
+        };
+      })
+      .filter(Boolean);
+
+    return { savedRecipes, cookingHistory };
+  }
+
+  function sortRecipeMatches(list, sort) {
+    return list.sort((a, b) => {
+      if (sort === 'time') {
+        return (
+          (Number(a.prep_minutes) - Number(b.prep_minutes)) ||
+          (Number(b.match_percent) - Number(a.match_percent)) ||
+          (Number(a.missing_count) - Number(b.missing_count)) ||
+          (Number(a.id) - Number(b.id))
+        );
+      }
+      if (sort === 'calories') {
+        return (
+          (Number(a.calories) - Number(b.calories)) ||
+          (Number(b.match_percent) - Number(a.match_percent)) ||
+          (Number(a.missing_count) - Number(b.missing_count)) ||
+          (Number(a.id) - Number(b.id))
+        );
+      }
+      // Default: 'match'
+      return (
+        (Number(b.match_percent) - Number(a.match_percent)) ||
+        (Number(a.missing_count) - Number(b.missing_count)) ||
+        (Number(a.prep_minutes) - Number(b.prep_minutes)) ||
+        (Number(a.id) - Number(b.id))
+      );
+    });
+  }
+
+  function matchStaticRecipes(recipes) {
+    const selectedIds = new Set();
+    const selectedSlugs = new Set();
+
+    state.selectedKeys.forEach((rawKey) => {
+      const key = String(rawKey || '').trim();
+      if (!key) return;
+      if (/^\d+$/.test(key)) {
+        selectedIds.add(Number(key));
+      } else {
+        selectedSlugs.add(key.toLowerCase());
+      }
+      const catalogItem = state.catalogByKey.get(key);
+      if (catalogItem) {
+        if (catalogItem.id !== null && catalogItem.id !== undefined) {
+          selectedIds.add(Number(catalogItem.id));
+        }
+        if (catalogItem.slug) {
+          selectedSlugs.add(String(catalogItem.slug).toLowerCase());
+        }
+      }
+    });
+
+    const hasSelectedIngredients = selectedIds.size > 0 || selectedSlugs.size > 0;
+    const queryLower = state.query.trim().toLowerCase();
+    const spiceFilter = String(state.spice || 'all').trim();
+    const applianceFilter = String(state.appliance || 'all').trim();
+    const maxTimeRaw = String(state.maxTime || 'all').trim();
+    const maxTimeMinutes =
+      maxTimeRaw !== '' && maxTimeRaw !== 'all' && /^\d+$/.test(maxTimeRaw) && Number(maxTimeRaw) > 0
+        ? Number(maxTimeRaw)
+        : null;
+
+    const exactMatches = [];
+    const nearMatches = [];
+
+    (Array.isArray(recipes) ? recipes : []).forEach((recipe) => {
+      if (spiceFilter !== '' && spiceFilter !== 'all' && recipe.spice_level !== spiceFilter) {
+        return;
+      }
+      if (applianceFilter !== '' && applianceFilter !== 'all' && recipe.appliance !== applianceFilter) {
+        return;
+      }
+      if (maxTimeMinutes !== null && Number(recipe.prep_minutes || 0) > maxTimeMinutes) {
+        return;
+      }
+      if (queryLower !== '') {
+        const hay = `${recipe.title_th || ''} ${recipe.title_en || ''} ${recipe.description_th || ''}`.toLowerCase();
+        if (!hay.includes(queryLower)) {
+          return;
+        }
+      }
+
+      const ings = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+      // Pantry staples (is_pantry_staple = 1) and optional ingredients do not count as missing
+      let required = ings.filter(
+        (item) => Number(item.is_optional || 0) === 0 && Number(item.is_pantry_staple || 0) === 0
+      );
+      if (required.length === 0) {
+        required = ings;
+      }
+
+      const totalReq = required.length;
+      let matchedReq = 0;
+      const missing = [];
+      const substitutions = [];
+
+      required.forEach((item) => {
+        const itemId = Number(item.id);
+        const itemSlug = String(item.slug || '').toLowerCase();
+        const isMatched =
+          (Number.isFinite(itemId) && selectedIds.has(itemId)) ||
+          (itemSlug !== '' && selectedSlugs.has(itemSlug));
+
+        if (isMatched) {
+          matchedReq += 1;
+        } else {
+          missing.push({
+            id: itemId,
+            slug: item.slug || '',
+            name_th: item.name_th,
+            icon_path: item.icon_path,
+            substitute_note: item.substitute_note || null,
+          });
+          if (item.substitute_note && String(item.substitute_note).trim()) {
+            substitutions.push(`${item.name_th}: ${String(item.substitute_note).trim()}`);
+          }
+        }
+      });
+
+      if (!hasSelectedIngredients) {
+        exactMatches.push({
+          ...recipe,
+          match_percent: 100,
+          matched_count: totalReq,
+          required_count: totalReq,
+          missing_count: 0,
+          missing_ingredients: [],
+          substitutions: [],
+        });
+        return;
+      }
+
+      const matchPercent = totalReq > 0 ? Math.round((matchedReq / totalReq) * 100) : 100;
+      const enriched = {
+        ...recipe,
+        match_percent: matchPercent,
+        matched_count: matchedReq,
+        required_count: totalReq,
+        missing_count: missing.length,
+        missing_ingredients: missing,
+        substitutions,
+      };
+
+      if (enriched.missing_count === 0) {
+        exactMatches.push(enriched);
+      } else if (enriched.missing_count <= 2 && matchedReq > 0) {
+        nearMatches.push(enriched);
+      }
+    });
+
+    const sortMode = ['match', 'time', 'calories'].includes(state.sort) ? state.sort : 'match';
+    sortRecipeMatches(exactMatches, sortMode);
+    sortRecipeMatches(nearMatches, sortMode);
+
+    return { exactMatches, nearMatches };
   }
 
   function scaleAmountText(amountText, baseServings, targetServings) {
@@ -327,21 +662,22 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Catalog Normalization (MySQL ingredients OR 22 Ready 3D Emojis)
+  // Catalog Normalization (MySQL ingredients OR 42 Ready 3D Emojis)
   // ---------------------------------------------------------------------------
 
-  function buildCatalog(ingredientsFromDb, iconsReady) {
-    const useDb = Array.isArray(ingredientsFromDb) && ingredientsFromDb.length > 0;
-    state.ingredientsSource = useDb ? 'db' : 'icons';
+  function buildCatalog(rawIngredients, iconsReady, source = 'db') {
+    const hasRaw = Array.isArray(rawIngredients) && rawIngredients.length > 0;
+    state.ingredientsSource = hasRaw ? source : 'icons';
 
-    const rawList = useDb
-      ? ingredientsFromDb
+    const rawList = hasRaw
+      ? rawIngredients
       : (Array.isArray(iconsReady) && iconsReady.length > 0 ? iconsReady : FALLBACK_ICONS_READY);
 
     state.catalog = rawList.map((item) => {
       const slug = String(item.slug || '').trim();
-      const id = useDb && item.id !== undefined && item.id !== null ? Number(item.id) : null;
-      const key = useDb && id !== null ? String(id) : slug;
+      const hasNumericId = item.id !== undefined && item.id !== null && Number.isFinite(Number(item.id));
+      const id = hasNumericId ? Number(item.id) : null;
+      const key = id !== null ? String(id) : slug;
       const nameTh = String(item.name_th || item.thai_name || slug);
       const categorySlug = String(item.category_slug || 'pantry');
       const iconPath = normalizeIconPath(item.icon_path, slug);
@@ -620,11 +956,13 @@
       if (exactCount > 0 && nearCount > 0) {
         subline = `และอีก ${nearCount} เมนูที่ขาดเพียง 1–2 อย่าง`;
       } else if (exactCount > 0) {
-        subline = `จับคู่จากวัตถุดิบที่คุณเลือก ${selected.length} อย่าง`;
+        subline = selected.length > 0
+          ? `จับคู่จากวัตถุดิบที่คุณเลือก ${selected.length} อย่าง`
+          : `พร้อมเลือกทำจากคลัง ${exactCount} สูตรอาหารไทย`;
       } else if (nearCount > 0) {
         subline = `พบ ${nearCount} เมนูใกล้เคียง (ขาด 1–2 อย่าง)`;
       } else if (selected.length > 0) {
-        subline = `เลือกแล้ว ${selected.length} อย่าง · พร้อมจับคู่เมื่อเพิ่มสูตรในฐานข้อมูล`;
+        subline = `เลือกแล้ว ${selected.length} อย่าง · ลองเลือกวัตถุดิบเพิ่มหรือปรับตัวกรอง`;
       }
 
       textBox.innerHTML = `
@@ -671,18 +1009,19 @@
     if (!featured) {
       const selectedCount = state.selectedKeys.size;
       const hasQuery = state.query.trim().length > 0;
+      const hasActiveFilters =
+        selectedCount > 0 ||
+        state.appliance !== 'all' ||
+        state.spice !== 'all' ||
+        state.maxTime !== 'all';
       const title = hasQuery
         ? `ไม่พบเมนูที่ค้นหา "${state.query.trim()}"`
-        : state.staticMode
-          ? 'โหมดพรีวิวพร้อมใช้งาน (0 เมนู)'
+        : hasActiveFilters
+          ? 'ไม่พบเมนูที่ตรงกับเงื่อนไขนี้ (0 เมนู)'
           : 'ยังไม่มีสูตรอาหารในฐานข้อมูล (0 เมนู)';
-      const desc = selectedCount > 0
-        ? state.staticMode
-          ? `คุณเลือกวัตถุดิบไว้แล้ว ${selectedCount} อย่าง · โหมดพรีวิวแบบ Static พร้อมทดลองเลือกวัตถุดิบและตัวกรองได้ครบทุกหน้า`
-          : `คุณเลือกวัตถุดิบไว้แล้ว ${selectedCount} อย่าง · เมื่อเพิ่มสูตรอาหารลง MySQL ระบบจะจับคู่เมนูแนะนำวันนี้ให้ทันที`
-        : state.staticMode
-          ? 'คลังวัตถุดิบ 3D ทั้ง 22 ชิ้นพร้อมแตะทดลองใช้งานแล้ว · เมื่อรันบนเซิร์ฟเวอร์ PHP + MySQL เมนูแนะนำจะแสดงที่นี่ทันที'
-          : 'คลังวัตถุดิบ 3D ทั้ง 22 ชิ้นพร้อมเลือกใช้งานแล้ว · เมื่อนำเข้าสูตรอาหารลง MySQL เมนูแนะนำจะแสดงที่นี่ทันที';
+      const desc = hasQuery || hasActiveFilters
+        ? 'ลองเพิ่มวัตถุดิบในตู้เย็น หรือปรับตัวกรองอุปกรณ์/ความเผ็ด/เวลา เพื่อดูเมนูเพิ่มเติมจากคลังสูตรอาหารไทย'
+        : 'คลังวัตถุดิบ 3D ทั้ง 42 ชิ้นพร้อมเลือกใช้งานแล้ว · เมื่อนำเข้าสูตรอาหารลง MySQL เมนูแนะนำจะแสดงที่นี่ทันที';
 
       slot.innerHTML = `
         <div class="hero-empty-card">
@@ -792,11 +1131,7 @@
           </div>
           <div class="carousel-empty-text">
             <strong>พร้อมทำทันที 0 เมนู</strong>
-            <span>${escapeHtml(
-              state.staticMode
-                ? 'แตะอีโมจิ 3D ด้านบนเพื่อทดลองเลือกวัตถุดิบในโหมดพรีวิวได้เลย'
-                : 'แตะอีโมจิ 3D ด้านบนเพื่อเลือกของในตู้เย็นไว้รอสูตรจาก MySQL ได้เลย'
-            )}</span>
+            <span>ลองปรับคำค้นหา ตัวกรอง หรือแตะเลือกวัตถุดิบ 3D ด้านบนเพื่อจับคู่สูตรอาหารไทย</span>
           </div>
         </div>
       `;
@@ -965,11 +1300,9 @@
       const heading = isNear
         ? 'ยังไม่มีเมนูแนะนำเพิ่มเติม (0 เมนู)'
         : 'ยังไม่มีสูตรที่ทำได้ทันที (0 เมนู)';
-      const desc = state.dbConnected
-        ? 'ลองปรับตัวกรอง หรือเพิ่มข้อมูลสูตรอาหารลงตาราง recipes ใน MySQL'
-        : state.staticMode
-          ? 'โหมดพรีวิวแบบ Static (ยังไม่ได้เชื่อม PHP + MySQL) · สามารถทดลองเลือกวัตถุดิบ 3D และตัวกรองได้ครบทุกหน้า'
-          : 'ฐานข้อมูลยังว่างอยู่ (0 สูตร) · เมื่อนำเข้าข้อมูลเมนูอาหารลง MySQL ผลลัพธ์จะแสดงที่นี่ทันที';
+      const desc = isNear
+        ? 'เลือกวัตถุดิบในหน้าตู้เย็นฉันเพื่อดูเมนูที่ขาดเพียง 1–2 อย่างพร้อมคำแนะนำของใช้แทน'
+        : 'ลองปรับตัวกรอง หรือเลือกวัตถุดิบเพิ่มเติมในหน้าตู้เย็นฉัน';
 
       container.innerHTML = `
         <div class="empty-state-card">
@@ -1041,9 +1374,23 @@
 
   async function openRecipeDetail(recipeId, fallbackRecipe = null) {
     let recipe = fallbackRecipe;
-    const data = await apiGet(`./api/recipes.php?id=${encodeURIComponent(recipeId)}`);
-    if (data && !data.static_mode && data.recipe) {
-      recipe = data.recipe;
+
+    if (state.dbConnected && !state.staticMode) {
+      const data = await apiGet(`./api/recipes.php?id=${encodeURIComponent(recipeId)}`);
+      if (data && !data.static_mode && data.recipe) {
+        recipe = data.recipe;
+      }
+    }
+
+    if (!state.dbConnected || state.staticMode || !recipe || !Array.isArray(recipe.ingredients) || !Array.isArray(recipe.steps)) {
+      const dataset = await loadStaticDataset();
+      const staticRecipe = dataset.recipes.find((r) => Number(r.id) === Number(recipeId));
+      if (staticRecipe) {
+        recipe = {
+          ...(recipe || {}),
+          ...staticRecipe,
+        };
+      }
     }
 
     if (!recipe) {
@@ -1075,6 +1422,12 @@
     if (state.selectedKeys.size === 0) return true;
     if (ing.id !== undefined && ing.id !== null && state.selectedKeys.has(String(ing.id))) return true;
     if (ing.slug && state.selectedKeys.has(String(ing.slug))) return true;
+    for (const key of state.selectedKeys) {
+      const item = state.catalogByKey.get(key);
+      if (!item) continue;
+      if (ing.id !== undefined && ing.id !== null && item.id === Number(ing.id)) return true;
+      if (ing.slug && item.slug === String(ing.slug)) return true;
+    }
     return false;
   }
 
@@ -1090,16 +1443,25 @@
     const steps = Array.isArray(recipe.steps) ? recipe.steps : [];
 
     let haveCount = 0;
+    let requiredCount = 0;
+    let matchedRequiredCount = 0;
+
     const ingsHtml = ingredients.map((ing) => {
       const have = isIngredientOwned(ing);
       if (have) haveCount += 1;
+      const isRequired = Number(ing.is_optional || 0) === 0 && Number(ing.is_pantry_staple || 0) === 0;
+      if (isRequired) {
+        requiredCount += 1;
+        if (have) matchedRequiredCount += 1;
+      }
+
       const iconPath = normalizeIconPath(ing.icon_path, ing.slug);
       const amount = scaleAmountText(ing.amount_text || '-', baseServings, targetServings);
       const subNote = !have && ing.substitute_note && String(ing.substitute_note).trim()
         ? String(ing.substitute_note).trim()
         : '';
       const subDisplay = subNote
-        ? (subNote.includes('แทน') ? subNote : `ใช้ ${subNote} แทนได้`)
+        ? (subNote.includes('แทน') || subNote.includes('งด') ? subNote : `ใช้ ${subNote} แทนได้`)
         : '';
 
       return `
@@ -1129,9 +1491,11 @@
           .join('')
       : `<li class="step-item"><span class="step-num">1</span><span class="step-text">ยังไม่ได้ระบุขั้นตอนการทำสำหรับเมนูนี้</span></li>`;
 
-    const matchPercent = ingredients.length > 0
-      ? Math.round((haveCount / ingredients.length) * 100)
-      : (recipe.match_percent ?? 100);
+    const matchPercent = state.selectedKeys.size === 0
+      ? 100
+      : requiredCount > 0
+        ? Math.round((matchedRequiredCount / requiredCount) * 100)
+        : (ingredients.length > 0 ? Math.round((haveCount / ingredients.length) * 100) : (recipe.match_percent ?? 100));
     const spiceLevel = recipe.spice_level || 'medium';
     const spicePillClass = spiceLevel === 'hot' || spiceLevel === 'medium' ? 'spicy' : 'mild';
     const spiceLabel = SPICE_LABELS[spiceLevel] || spiceLevel;
@@ -1166,10 +1530,12 @@
         <div class="detail-title-row">
           <div>
             <h1 class="detail-title">${escapeHtml(recipe.title_th)}</h1>
-            ${recipe.title_en || recipe.description_th ? `<p class="detail-subtitle">${escapeHtml(recipe.title_en || recipe.description_th)}</p>` : ''}
+            ${recipe.title_en ? `<p class="detail-subtitle">${escapeHtml(recipe.title_en)}</p>` : ''}
           </div>
           <span class="detail-match-pill">${matchPercent}% ตรงตู้เย็น</span>
         </div>
+
+        ${recipe.description_th ? `<p class="detail-desc">${escapeHtml(recipe.description_th)}</p>` : ''}
 
         <div class="detail-stats">
           <span class="stat-pill">⏱ ${Number(recipe.prep_minutes) || 0} นาที</span>
@@ -1363,17 +1729,25 @@
   async function loadIngredients() {
     const data = await apiGet('./api/ingredients.php');
 
-    if (data && !data.static_mode) {
-      state.dbConnected = Boolean(data.db_connected);
-      const iconsReady = Array.isArray(data.icons_ready) && data.icons_ready.length > 0
-        ? data.icons_ready
-        : await loadStaticIconsFromManifest();
-      buildCatalog(Array.isArray(data.ingredients) ? data.ingredients : [], iconsReady);
+    if (data && !data.static_mode && data.db_connected && Array.isArray(data.ingredients) && data.ingredients.length > 0) {
+      state.dbConnected = true;
+      buildCatalog(data.ingredients, data.icons_ready, 'db');
     } else {
-      state.staticMode = true;
-      state.dbConnected = false;
-      const iconsReady = await loadStaticIconsFromManifest();
-      buildCatalog([], iconsReady);
+      if (!data || data.static_mode) {
+        state.staticMode = true;
+      }
+      state.dbConnected = Boolean(data && !data.static_mode && data.db_connected);
+
+      const dataset = await loadStaticDataset();
+      if (dataset.ingredients.length > 0) {
+        buildCatalog(dataset.ingredients, null, 'static');
+      } else {
+        const iconsReady =
+          data && !data.static_mode && Array.isArray(data.icons_ready) && data.icons_ready.length > 0
+            ? data.icons_ready
+            : await loadStaticIconsFromManifest();
+        buildCatalog([], iconsReady, 'icons');
+      }
     }
 
     renderHomeQuickEmojis();
@@ -1384,38 +1758,49 @@
 
   async function loadRecipes() {
     const reqSeq = ++state.recipesRequestSeq;
-    const params = new URLSearchParams();
+    let loadedFromDb = false;
 
-    if (state.selectedKeys.size > 0) {
-      params.set('ingredients', Array.from(state.selectedKeys).join(','));
-    }
-    if (state.spice && state.spice !== 'all') {
-      params.set('spice', state.spice);
-    }
-    if (state.appliance && state.appliance !== 'all') {
-      params.set('appliance', state.appliance);
-    }
-    if (state.maxTime && state.maxTime !== 'all') {
-      params.set('max_time', state.maxTime);
-    }
-    if (state.sort) {
-      params.set('sort', state.sort);
-    }
-    if (state.query.trim()) {
-      params.set('q', state.query.trim());
+    if (state.dbConnected && !state.staticMode) {
+      const params = new URLSearchParams();
+
+      if (state.selectedKeys.size > 0) {
+        params.set('ingredients', Array.from(state.selectedKeys).join(','));
+      }
+      if (state.spice && state.spice !== 'all') {
+        params.set('spice', state.spice);
+      }
+      if (state.appliance && state.appliance !== 'all') {
+        params.set('appliance', state.appliance);
+      }
+      if (state.maxTime && state.maxTime !== 'all') {
+        params.set('max_time', state.maxTime);
+      }
+      if (state.sort) {
+        params.set('sort', state.sort);
+      }
+      if (state.query.trim()) {
+        params.set('q', state.query.trim());
+      }
+
+      const data = await apiGet(`./api/recipes.php?${params.toString()}`);
+      if (reqSeq !== state.recipesRequestSeq) return;
+
+      if (data && !data.static_mode && data.db_connected) {
+        state.dbConnected = true;
+        state.exactMatches = Array.isArray(data.exact_matches) ? data.exact_matches : [];
+        state.nearMatches = Array.isArray(data.near_matches) ? data.near_matches : [];
+        loadedFromDb = true;
+      } else {
+        state.dbConnected = false;
+      }
     }
 
-    const data = await apiGet(`./api/recipes.php?${params.toString()}`);
-    if (reqSeq !== state.recipesRequestSeq) return;
-
-    if (data && !data.static_mode) {
-      state.dbConnected = Boolean(data.db_connected);
-      state.exactMatches = Array.isArray(data.exact_matches) ? data.exact_matches : [];
-      state.nearMatches = Array.isArray(data.near_matches) ? data.near_matches : [];
-    } else {
-      state.dbConnected = false;
-      state.exactMatches = [];
-      state.nearMatches = [];
+    if (!loadedFromDb) {
+      const dataset = await loadStaticDataset();
+      if (reqSeq !== state.recipesRequestSeq) return;
+      const matched = matchStaticRecipes(dataset.recipes);
+      state.exactMatches = matched.exactMatches;
+      state.nearMatches = matched.nearMatches;
     }
 
     renderHomeRecipes();
@@ -1427,39 +1812,40 @@
 
   async function loadProfile(syncFilters = false) {
     const localProfile = readLocalProfile();
-    const data = await apiGet('./api/profile.php');
+    let loadedFromDb = false;
 
-    if (data && !data.static_mode) {
-      state.dbConnected = Boolean(data.db_connected);
+    if (state.dbConnected && !state.staticMode) {
+      const data = await apiGet('./api/profile.php');
 
-      if (data.db_connected && data.profile) {
-        state.profile = {
-          ...DEFAULT_PROFILE,
-          ...data.profile,
-          allergies: Array.isArray(data.profile.allergies) ? data.profile.allergies : [],
-          appliances: Array.isArray(data.profile.appliances) ? data.profile.appliances : [],
-        };
-        writeLocalProfile(state.profile);
-      } else if (localProfile) {
-        state.profile = localProfile;
-      } else if (data.profile) {
-        state.profile = {
-          ...DEFAULT_PROFILE,
-          ...data.profile,
-          allergies: Array.isArray(data.profile.allergies) ? data.profile.allergies : [],
-          appliances: Array.isArray(data.profile.appliances) ? data.profile.appliances : [],
-        };
+      if (data && !data.static_mode && data.db_connected) {
+        state.dbConnected = true;
+        loadedFromDb = true;
+
+        if (data.profile) {
+          state.profile = {
+            ...DEFAULT_PROFILE,
+            ...data.profile,
+            allergies: Array.isArray(data.profile.allergies) ? data.profile.allergies : [],
+            appliances: Array.isArray(data.profile.appliances) ? data.profile.appliances : [],
+          };
+          writeLocalProfile(state.profile);
+        }
+
+        state.savedRecipes = Array.isArray(data.saved_recipes) ? data.saved_recipes : [];
+        state.cookingHistory = Array.isArray(data.cooking_history) ? data.cooking_history : [];
+      } else {
+        state.dbConnected = false;
       }
+    }
 
-      state.savedRecipes = Array.isArray(data.saved_recipes) ? data.saved_recipes : [];
-      state.cookingHistory = Array.isArray(data.cooking_history) ? data.cooking_history : [];
-    } else {
-      state.dbConnected = false;
+    if (!loadedFromDb) {
       if (localProfile) {
         state.profile = localProfile;
       }
-      state.savedRecipes = [];
-      state.cookingHistory = [];
+      const dataset = await loadStaticDataset();
+      const hydrated = hydrateLocalSavedAndHistory(dataset);
+      state.savedRecipes = hydrated.savedRecipes;
+      state.cookingHistory = hydrated.cookingHistory;
     }
 
     state.savedRecipeIds = new Set(state.savedRecipes.map((r) => Number(r.id)));
@@ -1492,17 +1878,22 @@
     if (state.activeView === 'detail') renderRecipeDetail();
     renderProfileView();
 
-    const res = await apiPost('./api/profile.php', {
-      action: 'toggle_save',
-      recipe_id: recipeId,
-      saved: nextSaved,
-    });
-    if (res && !res.static_mode && res.persisted) {
-      await loadProfile(false);
-      renderHomeRecipes();
-      if (state.activeView === 'results') renderResultsView();
-      if (state.activeView === 'detail') renderRecipeDetail();
+    if (state.dbConnected && !state.staticMode) {
+      const res = await apiPost('./api/profile.php', {
+        action: 'toggle_save',
+        recipe_id: recipeId,
+        saved: nextSaved,
+      });
+      if (res && !res.static_mode && res.persisted) {
+        await loadProfile(false);
+        renderHomeRecipes();
+        if (state.activeView === 'results') renderResultsView();
+        if (state.activeView === 'detail') renderRecipeDetail();
+        return;
+      }
     }
+
+    writeLocalSavedIds(state.savedRecipes.map((r) => Number(r.id)));
   }
 
   async function logCookedRecipe(recipe) {
@@ -1514,60 +1905,115 @@
       ...recipe,
       cooked_at: new Date().toISOString(),
     });
+    if (state.cookingHistory.length > 50) {
+      state.cookingHistory = state.cookingHistory.slice(0, 50);
+    }
     renderRecipeDetail();
     renderProfileView();
 
-    const res = await apiPost('./api/profile.php', {
-      action: 'log_cooked',
-      recipe_id: recipeId,
-    });
-    if (res && !res.static_mode && res.persisted) {
-      await loadProfile(false);
+    if (state.dbConnected && !state.staticMode) {
+      const res = await apiPost('./api/profile.php', {
+        action: 'log_cooked',
+        recipe_id: recipeId,
+      });
+      if (res && !res.static_mode && res.persisted) {
+        await loadProfile(false);
+        return;
+      }
+    }
+
+    writeLocalHistoryEntries(
+      state.cookingHistory.map((item) => ({
+        recipe_id: Number(item.id),
+        cooked_at: item.cooked_at,
+        note: item.note || null,
+      }))
+    );
+  }
+
+  function showRandomRecipeModal(r) {
+    const spiceText = SPICE_LABELS[r.spice_level] || r.spice_level || 'เผ็ดกลาง';
+    openModal(`
+      <div class="modal-icon-circle" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="3.5" />
+          <circle cx="9" cy="9" r="1.2" fill="currentColor" />
+          <circle cx="15" cy="9" r="1.2" fill="currentColor" />
+          <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+          <circle cx="9" cy="15" r="1.2" fill="currentColor" />
+          <circle cx="15" cy="15" r="1.2" fill="currentColor" />
+        </svg>
+      </div>
+      <h3 class="modal-title">${escapeHtml(r.title_th)}</h3>
+      <p class="modal-desc">⏱ ${Number(r.prep_minutes) || 0} นาที · 🔥 ${Number(r.calories) || 0} kcal · 🌶 ${escapeHtml(spiceText)}</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary-pill" data-action="reroll-random">สุ่มใหม่</button>
+        <button type="button" class="btn-cta-green" data-action="open-random-detail">ดูสูตรนี้เลย →</button>
+      </div>
+    `);
+
+    const rerollBtn = $('[data-action="reroll-random"]', $('#app-modal-body'));
+    const openBtn = $('[data-action="open-random-detail"]', $('#app-modal-body'));
+    if (rerollBtn) rerollBtn.addEventListener('click', handleRandomPick);
+    if (openBtn) {
+      openBtn.addEventListener('click', () => {
+        closeModal();
+        openRecipeDetail(r.id, r);
+      });
     }
   }
 
   async function handleRandomPick() {
-    const data = await apiGet('./api/random.php');
+    let data = null;
 
-    if (data && !data.static_mode && data.recipe) {
-      const r = data.recipe;
-      const spiceText = SPICE_LABELS[r.spice_level] || r.spice_level || 'เผ็ดกลาง';
-      openModal(`
-        <div class="modal-icon-circle" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="3.5" />
-            <circle cx="9" cy="9" r="1.2" fill="currentColor" />
-            <circle cx="15" cy="9" r="1.2" fill="currentColor" />
-            <circle cx="12" cy="12" r="1.2" fill="currentColor" />
-            <circle cx="9" cy="15" r="1.2" fill="currentColor" />
-            <circle cx="15" cy="15" r="1.2" fill="currentColor" />
-          </svg>
-        </div>
-        <h3 class="modal-title">${escapeHtml(r.title_th)}</h3>
-        <p class="modal-desc">⏱ ${Number(r.prep_minutes) || 0} นาที · 🔥 ${Number(r.calories) || 0} kcal · 🌶 ${escapeHtml(spiceText)}</p>
-        <div class="modal-actions">
-          <button type="button" class="btn-secondary-pill" data-action="reroll-random">สุ่มใหม่</button>
-          <button type="button" class="btn-cta-green" data-action="open-random-detail">ดูสูตรนี้เลย →</button>
-        </div>
-      `);
-
-      const rerollBtn = $('[data-action="reroll-random"]', $('#app-modal-body'));
-      const openBtn = $('[data-action="open-random-detail"]', $('#app-modal-body'));
-      if (rerollBtn) rerollBtn.addEventListener('click', handleRandomPick);
-      if (openBtn) {
-        openBtn.addEventListener('click', () => {
-          closeModal();
-          openRecipeDetail(r.id, r);
-        });
+    if (state.dbConnected && !state.staticMode) {
+      data = await apiGet('./api/random.php');
+      if (data && !data.static_mode && data.recipe) {
+        state.lastRandomRecipeId = Number(data.recipe.id);
+        showRandomRecipeModal(data.recipe);
+        return;
       }
+      if (data && !data.static_mode && data.db_connected) {
+        const dbMessage = data.message || 'ยังไม่มีสูตรอาหารในฐานข้อมูล MySQL สำหรับสุ่ม เมื่อเพิ่มข้อมูลสูตรอาหารแล้ว ระบบจะสุ่มเมนูเด็ดให้ทันที';
+        openModal(`
+          <div class="modal-icon-circle" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="3.5" />
+              <circle cx="9" cy="9" r="1.2" fill="currentColor" />
+              <circle cx="15" cy="9" r="1.2" fill="currentColor" />
+              <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+              <circle cx="9" cy="15" r="1.2" fill="currentColor" />
+              <circle cx="15" cy="15" r="1.2" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 class="modal-title">ยังไม่มีเมนูให้สุ่มในตอนนี้</h3>
+          <p class="modal-desc">${escapeHtml(dbMessage)}</p>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary-pill" data-action="close-modal">ปิด</button>
+            <button type="button" class="btn-cta-green" data-action="modal-go-fridge">เปิดตู้เย็นฉัน</button>
+          </div>
+        `);
+        return;
+      }
+      state.dbConnected = false;
+    }
+
+    const dataset = await loadStaticDataset();
+    const pool = Array.isArray(dataset.recipes) ? dataset.recipes : [];
+    if (pool.length > 0) {
+      const candidates =
+        pool.length > 1 && state.lastRandomRecipeId !== null
+          ? pool.filter((r) => Number(r.id) !== state.lastRandomRecipeId)
+          : pool;
+      const picked = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
+      state.lastRandomRecipeId = Number(picked.id);
+      showRandomRecipeModal(picked);
       return;
     }
 
-    const message = (data && data.static_mode)
-      ? 'กำลังแสดงโหมดพรีวิวแบบ Static (ยังไม่ได้เชื่อมต่อ PHP + MySQL) · สามารถทดลองเลือกวัตถุดิบ 3D ทั้ง 22 ชิ้นในหน้าตู้เย็นฉันได้ทันที'
-      : (data && data.message)
-        ? data.message
-        : 'ยังไม่มีสูตรอาหารในฐานข้อมูล MySQL สำหรับสุ่ม เมื่อเพิ่มข้อมูลสูตรอาหารแล้ว ระบบจะสุ่มเมนูเด็ดให้ทันที';
+    const message = (data && data.message)
+      ? data.message
+      : 'ยังไม่มีสูตรอาหารสำหรับสุ่มในขณะนี้ สามารถเลือกวัตถุดิบ 3D ทั้ง 42 ชิ้นในหน้าตู้เย็นฉันได้ทันที';
 
     openModal(`
       <div class="modal-icon-circle" aria-hidden="true">
@@ -1599,7 +2045,7 @@
         </svg>
       </div>
       <h3 class="modal-title">สแกนตู้เย็นด้วยกล้อง</h3>
-      <p class="modal-desc">ฟีเจอร์สแกนวัตถุดิบจากภาพถ่ายเตรียมโครงสร้างไว้พร้อมเชื่อมต่อโมดูล AI ในเวอร์ชันถัดไป ระหว่างนี้สามารถแตะเลือกอีโมจิวัตถุดิบ 3D ทั้ง 22 ชิ้นได้ทันที</p>
+      <p class="modal-desc">ฟีเจอร์สแกนวัตถุดิบจากภาพถ่ายเตรียมโครงสร้างไว้พร้อมเชื่อมต่อโมดูล AI ในเวอร์ชันถัดไป ระหว่างนี้สามารถแตะเลือกอีโมจิวัตถุดิบ 3D ทั้ง 42 ชิ้นได้ทันที</p>
       <div class="modal-actions">
         <button type="button" class="btn-secondary-pill" data-action="close-modal">ปิด</button>
         <button type="button" class="btn-cta-green" data-action="modal-go-fridge">เลือกวัตถุดิบ 3D</button>
@@ -1877,7 +2323,7 @@
     syncCookingFilterPills();
     syncSortBar();
     await loadIngredients();
-    await loadProfile(true);
+    await loadProfile(false);
     await loadRecipes();
   }
 

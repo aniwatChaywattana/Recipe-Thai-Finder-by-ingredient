@@ -1,35 +1,38 @@
 # Recipe-Thai-Finder-by-ingredient
 
 > **เวอร์ชัน Lite — เวอร์ชันหลักสำหรับใช้งานจริง (Official Production Version)**  
-> เว็บแอปพลิเคชันค้นหาเมนูอาหารไทยจากวัตถุดิบที่มีอยู่ในตู้เย็น ออกแบบให้ใช้งานง่ายบนมือถือแบบ Mobile-First พร้อมคลังอีโมจิวัตถุดิบไทยสไตล์ 3D จำนวน 22 ชิ้น
+> เว็บแอปพลิเคชันค้นหาเมนูอาหารไทยจากวัตถุดิบที่มีอยู่ในตู้เย็น ออกแบบให้ใช้งานง่ายบนมือถือแบบ Mobile-First มาพร้อม **45 สูตรอาหารไทยประจำบ้าน** (คัดสรรจากตำราอาหารไทยสำนักพิมพ์แสงแดด 5 เล่ม) และ **คลังอีโมจิวัตถุดิบไทยสไตล์ 3D จำนวน 42 ชิ้น**
 
 ---
 
 ## ฟีเจอร์หลัก (Key Features)
 
-1. **ค้นเมนูจากวัตถุดิบในตู้เย็นด้วยอีโมจิ 3D**
-   - เลือกวัตถุดิบที่มีในตู้เย็นได้ทันทีผ่านไอคอน 3D ทั้ง 22 ชิ้น แบ่งเป็น 4 หมวดชัดเจน (`เนื้อสัตว์`, `ผักและสมุนไพร`, `ไข่ / เต้าหู้`, `เครื่องปรุงติดครัวไทย`)
+1. **ค้นเมนูจากวัตถุดิบในตู้เย็นด้วยอีโมจิ 3D ทั้ง 42 ชิ้น**
+   - เลือกวัตถุดิบที่มีในตู้เย็นได้ทันทีผ่านไอคอน 3D พื้นหลังโปร่งใสครบทั้ง 42 ชิ้น แบ่งเป็น 4 หมวดชัดเจน (`เนื้อสัตว์` 9 ชิ้น, `ผักและสมุนไพร` 18 ชิ้น, `ไข่ / เต้าหู้ / ข้าวและเส้น` 5 ชิ้น, `เครื่องปรุงติดครัวไทย` 10 ชิ้น)
    - แสดงแถบสรุปวัตถุดิบที่เลือกแบบเรียลไทม์ พร้อมปุ่มล้างทั้งหมดและค้นหาเมนูด้วยคำค้นหา
-2. **แนะนำเมนูแม้ขาดวัตถุดิบ 1–2 อย่าง (Exact Match & Near-Match)**
+2. **คลัง 45 สูตรอาหารไทยประจำบ้านคัดสรรพิเศษ (Easy & Medium)**
+   - คัดกรองและตรวจสอบความซ้ำซ้อนจากตำราอาหารไทยสำนักพิมพ์แสงแดด 5 เล่ม (208 เมนูต้นฉบับ) เหลือ **45 เมนูทำกินเองได้จริงที่บ้าน** (ระดับง่าย 37 เมนู, ระดับปานกลาง 8 เมนู) ครบทั้งเมนูไข่, ข้าวผัด/จานเดียว, ผัดและทอด, เมนูเส้น/มาม่า, ต้มยำ/แกงจืด/แกง และยำ/ลาบ/ส้มตำ
+   - ดูรายละเอียดเกณฑ์การคัดเลือกและบรรณานุกรมครบทั้ง 5 เล่มได้ใน [`database/CURATION_REPORT.md`](database/CURATION_REPORT.md)
+3. **แนะนำเมนูแม้ขาดวัตถุดิบ 1–2 อย่าง (Exact Match & Near-Match)**
    - แยกผลลัพธ์ชัดเจนระหว่าง **เมนูทำได้ทันที (ครบ 100%)** และ **เมนูที่ขาดเพียง 1–2 อย่าง**
-   - แสดงป้ายแจ้งวัตถุดิบที่ขาดพร้อม **คำแนะนำของใช้แทน (`substitute_note`)** และยกเว้นเครื่องปรุงติดครัวพื้นฐาน (`is_pantry_staple`) เพื่อไม่ให้หักคะแนนจับคู่
-3. **สุ่มเมนูเมื่อคิดไม่ออก ("คิดไม่ออก? สุ่มเมนูเลย!")**
-   - กดสุ่มเมนูไทยได้ใน 1 คลิกจากหน้าแรก เชื่อมต่อตรงกับ `api/random.php`
-4. **ฟิลเตอร์การทำอาหารครบครัน & การเรียงลำดับผลลัพธ์**
-   - กรองตาม **อุปกรณ์ครัว** (`กระทะ`, `หม้อทอดไร้น้ำมัน`, `ไมโครเวฟ`)
+   - แสดงป้ายแจ้งวัตถุดิบที่ขาดพร้อม **คำแนะนำของใช้แทนภาษาไทย (`substitute_note`)** และยกเว้นเครื่องปรุงติดครัวพื้นฐาน (`is_pantry_staple = 1` ได้แก่ `น้ำปลา`, `น้ำมันหอย / ซีอิ๊ว`, `น้ำมันพืช`, `น้ำตาลปี๊บ / น้ำตาล`, `น้ำมะขามเปียก`) เพื่อไม่ให้หักคะแนนจับคู่
+4. **สุ่มเมนูเมื่อคิดไม่ออก ("คิดไม่ออก? สุ่มเมนูเลย!")**
+   - กดสุ่มเมนูไทยได้ใน 1 คลิกจากหน้าแรก พร้อมปุ่ม *สุ่มใหม่* และ *ดูสูตรนี้เลย →* (เชื่อมต่อ `api/random.php` เมื่อใช้ MySQL หรือสุ่มจากคลัง 45 สูตรใน `assets/data/recipes.json` ในโหมด Static)
+5. **ฟิลเตอร์การทำอาหารครบครัน & การเรียงลำดับผลลัพธ์**
+   - กรองตาม **อุปกรณ์ครัว** (`กระทะ`, `หม้อต้ม`, `หม้อทอดไร้น้ำมัน`, `ไมโครเวฟ` และรองรับเมนู `ครก` ในฐานข้อมูล)
    - กรองตาม **ระดับความเผ็ด** (`ไม่เผ็ด`, `เผ็ดน้อย`, `เผ็ดกลาง`, `เผ็ดมาก`)
-   - กรองตาม **เวลาทำอาหาร** (`≤ 15 นาที`, `≤ 30 นาที`, `ทั้งหมด`)
+   - กรองตาม **เวลาทำอาหาร** (`≤ 15 นาที`, `≤ 30 นาที`, `ไม่จำกัด`)
    - เรียงผลลัพธ์ได้ตามความตรงวัตถุดิบ (`match`), เวลาทำอาหาร (`time`), หรือแคลอรี (`calories`)
-5. **หน้ารายละเอียดสูตรอาหารใช้งานจริง**
-   - แสดงภาพเมนู, เวลาเตรียม, แคลอรี, ระดับความเผ็ด, ตัวปรับจำนวนที่เสิร์ฟ (`-` / `+`)
+6. **หน้ารายละเอียดสูตรอาหารใช้งานจริง**
+   - แสดงภาพเมนู, คำอธิบายพร้อมอ้างอิงหนังสือต้นฉบับ, เวลาเตรียม, แคลอรี, ระดับความเผ็ด, อุปกรณ์ครัว และตัวปรับจำนวนที่เสิร์ฟ (`-` / `+`) ที่คำนวณปริมาณวัตถุดิบอัตโนมัติ
    - เช็กลิสต์วัตถุดิบแยกสถานะ **มีแล้ว / ขาด** พร้อมเคล็ดลับของใช้แทน และขั้นตอนการทำแบบลำดับเลข
-6. **หน้าโปรไฟล์ผู้ใช้ (3 แท็บครบจบในหน้าเดียว)**
+7. **หน้าโปรไฟล์ผู้ใช้ (3 แท็บครบจบในหน้าเดียว)**
    - **บันทึกไว้**: รวมสูตรอาหารไทยที่กดบุ๊กมาร์กไว้
    - **ประวัติที่เคยทำ**: บันทึกย้อนหลังเมื่อกด *"บันทึกว่าทำเมนูนี้แล้ว ✓"*
-   - **ตั้งค่า**: ปรับชื่อผู้ใช้, ระดับความเผ็ดเริ่มต้น, อาหารที่แพ้/ไม่ทาน และอุปกรณ์ครัวประจำบ้าน (บันทึกลง MySQL หรือสำรองลง `localStorage` อัตโนมัติ)
-7. **รองรับทั้งเซิร์ฟเวอร์ PHP + MySQL และ Static Hosting (GitHub Pages)**
-   - เมื่อรันบนเซิร์ฟเวอร์ PHP + MySQL จะดึง/บันทึกข้อมูลจากฐานข้อมูลจริง
-   - เมื่อเปิดผ่าน GitHub Pages แอปจะสลับเข้าสู่โหมด Static อัตโนมัติ โหลดอีโมจิ 3D จาก `assets/icons-3d/manifest.json` ให้กดทดลอง UI ได้ลื่นไหลไม่มี Error
+   - **ตั้งค่า**: ปรับชื่อผู้ใช้, ระดับความเผ็ดเริ่มต้น, อาหารที่แพ้/ไม่ทาน และอุปกรณ์ครัวประจำบ้าน (บันทึกลง MySQL เมื่อเชื่อมฐานข้อมูล หรือบันทึกถาวรใน `localStorage` อัตโนมัติในโหมด Static)
+8. **รองรับทั้งเซิร์ฟเวอร์ PHP + MySQL และโหมด Static เต็มรูปแบบ (GitHub Pages)**
+   - เมื่อรันบนเซิร์ฟเวอร์ PHP + MySQL (`db_connected: true`) จะดึงและบันทึกข้อมูลผ่าน REST API (`api/*.php`) กับ MySQL เป็นแหล่งข้อมูลหลัก
+   - เมื่อเปิดผ่าน **GitHub Pages** หรือพรีวิวแบบไม่มี MySQL แอปจะสลับเข้าสู่ **Static Fallback Mode** อัตโนมัติ โดยโหลดข้อมูลจาก `assets/data/recipes.json` (45 สูตร + 42 วัตถุดิบ) และ `assets/icons-3d/manifest.json` ใช้งานค้นหา จับคู่วัตถุดิบ สุ่มเมนู ดูวิธีทำ บันทึกสูตร และบันทึกประวัติการทำได้ครบทุกฟังก์ชันโดยไม่เกิด Error
 
 ---
 
@@ -37,9 +40,9 @@
 
 | ส่วนประกอบ | เทคโนโลยี | รายละเอียด |
 | :--- | :--- | :--- |
-| **Frontend** | `HTML5` + `CSS3` + `Vanilla JavaScript` | ไม่ต้องติดตั้ง Node/Build tool รองรับ PWA ผ่าน `manifest.webmanifest` |
+| **Frontend** | `HTML5` + `CSS3` + `Vanilla JavaScript` | Mobile-First ไม่ต้องใช้ Node/Build tool รองรับ PWA ผ่าน `manifest.webmanifest` และ Dual-Mode (PHP+MySQL / Static JSON) |
 | **Backend API** | `PHP 8` | REST JSON API ด้วย PDO Prepared Statements ป้องกัน SQL Injection |
-| **Database** | `MySQL` (`utf8mb4_unicode_ci`) | โครงสร้าง 7 ตารางรองรับภาษาไทยเต็มรูปแบบ พร้อมเก็บขั้นตอนเป็น `JSON` |
+| **Database** | `MySQL` (`utf8mb4_unicode_ci`) | โครงสร้าง 7 ตารางรองรับภาษาไทยเต็มรูปแบบ พร้อมชุดข้อมูลพร้อมใช้งาน `database/seed.sql` |
 
 ---
 
@@ -47,29 +50,33 @@
 
 ```text
 Recipe-Thai-Finder-by-ingredient/
-├── index.html                  # หน้าหลักของเว็บแอป (ครบทั้ง 5 หน้าจอ Mobile Lite)
-├── manifest.webmanifest        # ค่าตั้งค่า PWA สำหรับเพิ่มลงหน้าจอมือถือ
-├── .htaccess                   # กฎความปลอดภัย Apache (บล็อกการเข้าถึง database/ และ config)
-├── README.md                   # เอกสารคู่มือโปรเจกต์
+├── index.html                      # หน้าหลักของเว็บแอป (ครบทั้ง 5 หน้าจอ Mobile Lite)
+├── manifest.webmanifest            # ค่าตั้งค่า PWA สำหรับเพิ่มลงหน้าจอมือถือ
+├── .htaccess                       # กฎความปลอดภัย Apache (บล็อกการเข้าถึง database/ และ config)
+├── README.md                       # เอกสารคู่มือโปรเจกต์
 ├── api/
-│   ├── config.php              # ตั้งค่าการเชื่อมต่อ MySQL (Host, Port, DB, User, Pass)
-│   ├── db.php                  # ตัวเชื่อมต่อ PDO + ฟังก์ชันส่ง JSON Response
-│   ├── ingredients.php         # API ดึงวัตถุดิบและรายการอีโมจิ 3D พร้อมใช้ทั้ง 22 ชิ้น
-│   ├── recipes.php             # API ค้นหา จับคู่วัตถุดิบ (Exact/Near-Match) และดึงรายละเอียดสูตร
-│   ├── random.php              # API สุ่มเมนูอาหารไทย 1 รายการ
-│   └── profile.php             # API อ่าน/อัปเดตโปรไฟล์ สูตรที่บันทึก และประวัติที่เคยทำ
+│   ├── config.php                  # ตั้งค่าการเชื่อมต่อ MySQL (Host, Port, DB, User, Pass)
+│   ├── db.php                      # ตัวเชื่อมต่อ PDO + ฟังก์ชันส่ง JSON Response
+│   ├── ingredients.php             # API ดึงวัตถุดิบและรายการอีโมจิ 3D พร้อมใช้ทั้ง 42 ชิ้น
+│   ├── recipes.php                 # API ค้นหา จับคู่วัตถุดิบ (Exact/Near-Match) และดึงรายละเอียดสูตร
+│   ├── random.php                  # API สุ่มเมนูอาหารไทย 1 รายการ
+│   └── profile.php                 # API อ่าน/อัปเดตโปรไฟล์ สูตรที่บันทึก และประวัติที่เคยทำ
 ├── assets/
 │   ├── css/
-│   │   └── app.css             # สไตล์ชีตหลัก Mobile-First
+│   │   └── app.css                 # สไตล์ชีตหลัก Mobile-First (Figma Mobile Lite)
+│   ├── data/
+│   │   └── recipes.json            # ชุดข้อมูล Static JSON (4 หมวด, 42 วัตถุดิบ, 45 สูตรอาหารไทย)
 │   ├── js/
-│   │   └── app.js              # ลอจิกแอปพลิเคชัน (รองรับทั้งโหมด PHP+MySQL และ Static)
+│   │   └── app.js                  # ลอจิกแอปพลิเคชัน (Dual-Mode: PHP+MySQL และ Static JSON + localStorage)
 │   └── icons-3d/
-│       ├── manifest.json       # ดัชนีพาธไอคอน 3D ทั้ง 22 ชิ้น
-│       └── *.png               # ไฟล์รูปอีโมจิวัตถุดิบ 3D ทั้ง 22 ไฟล์
+│       ├── manifest.json           # ดัชนีพาธไอคอน 3D ทั้ง 42 ชิ้น
+│       └── *.png                   # ไฟล์รูปอีโมจิวัตถุดิบ 3D ทั้ง 42 ไฟล์ (128×128 px)
 ├── database/
-│   ├── schema.sql              # โครงสร้างฐานข้อมูล MySQL (7 ตารางเปล่า พร้อมใช้งาน)
-│   └── seed_template.sql       # เทมเพลต SQL สำหรับเพิ่มข้อมูลวัตถุดิบและสูตรจริงภายหลัง
-└── figma/                      # ไฟล์สเปกและต้นแบบงานออกแบบ UI (อ้างอิง)
+│   ├── schema.sql                  # [Import ลำดับที่ 1] โครงสร้างฐานข้อมูล MySQL (7 ตาราง)
+│   ├── seed.sql                    # [Import ลำดับที่ 2] ข้อมูลจริง 4 หมวด, 42 วัตถุดิบ, 45 สูตร และ 394 รายการจับคู่
+│   ├── CURATION_REPORT.md          # รายงานการคัดสรร 45 สูตรจากตำราแสงแดด 5 เล่ม และตารางวัตถุดิบทั้ง 42 ชิ้น
+│   └── seed_template.sql           # เทมเพลต SQL ตัวอย่างสำหรับการเพิ่มสูตรเพิ่มเติมในอนาคต
+└── figma/                          # ไฟล์สเปกและภาพอาหารประกอบสูตร (figma/assets/images/)
 ```
 
 ---
@@ -81,12 +88,15 @@ Recipe-Thai-Finder-by-ingredient/
 - **Laragon**: คัดลอกไปวางที่ `C:\laragon\www\Recipe-Thai-Finder-by-ingredient` แล้วกด **Start All**
 - **เซิร์ฟเวอร์ PHP + MySQL ของอาจารย์ / Hosting**: อัปโหลดไฟล์ทั้งหมดขึ้นโฟลเดอร์ `public_html/` หรือโฟลเดอร์ที่กำหนดผ่าน FTP/SFTP/Git
 
-### ขั้นตอนที่ 2: Import โครงสร้างฐานข้อมูล `database/schema.sql` ผ่าน phpMyAdmin
+### ขั้นตอนที่ 2: Import ฐานข้อมูลผ่าน phpMyAdmin (ตามลำดับ 2 ไฟล์)
 1. เปิด **phpMyAdmin** (เช่น `http://localhost/phpmyadmin`)
-2. ไปที่แท็บ **Import (นำเข้า)**
-3. เลือกไฟล์ `database/schema.sql` แล้วกด **Go / Import**
-4. ระบบจะสร้างฐานข้อมูลชื่อ `recipe_thai_finder` พร้อมตารางเปล่าทั้ง 7 ตาราง ได้แก่ `categories`, `ingredients`, `recipes`, `recipe_ingredients`, `user_profiles`, `saved_recipes`, และ `cooking_history`
-   > **หมายเหตุ:** ตาราง `ingredients` และ `recipes` จะยัง **ว่างเปล่า** เพื่อให้คุณนำเข้าข้อมูลจริงของทีมเองในภายหลัง (สามารถดูโครงสร้างคำสั่งตัวอย่างได้จากไฟล์ `database/seed_template.sql`)
+2. **Import ไฟล์ที่ 1 — `database/schema.sql`**:
+   - ไปที่แท็บ **Import (นำเข้า)** → เลือกไฟล์ `database/schema.sql` → กด **Go / Import**
+   - ระบบจะสร้างฐานข้อมูลชื่อ `recipe_thai_finder` พร้อมตารางทั้ง 7 ตาราง ได้แก่ `categories`, `ingredients`, `recipes`, `recipe_ingredients`, `user_profiles`, `saved_recipes`, และ `cooking_history`
+3. **Import ไฟล์ที่ 2 — `database/seed.sql`**:
+   - เลือกฐานข้อมูล `recipe_thai_finder` (หรือนำเข้าจากหน้าหลักได้เลยเพราะไฟล์มี `USE recipe_thai_finder;`)
+   - ไปที่แท็บ **Import (นำเข้า)** → เลือกไฟล์ `database/seed.sql` → กด **Go / Import**
+   - ระบบจะเติมข้อมูลจริงครบชุดทันที: **4 หมวดหมู่**, **42 วัตถุดิบ**, **45 สูตรอาหารไทย** และ **394 รายการจับคู่วัตถุดิบพร้อมคำแนะนำของใช้แทน** (รองรับการรันซ้ำอย่างปลอดภัยด้วย `ON DUPLICATE KEY UPDATE`)
 
 ### ขั้นตอนที่ 3: ตั้งค่าไฟล์ `api/config.php`
 เปิดไฟล์ `api/config.php` แล้วปรับค่าให้ตรงกับฐานข้อมูล MySQL บนเซิร์ฟเวอร์ของคุณ (หรือกำหนดผ่าน Environment Variables):
@@ -108,75 +118,92 @@ define('DB_CHARSET', 'utf8mb4');
   ```bash
   php -S 127.0.0.1:8080 -t .
   ```
-  แล้วเปิด `http://127.0.0.1:8080/`
-
-### ขั้นตอนที่ 5: เพิ่มข้อมูลวัตถุดิบและสูตรอาหารจริง (เมื่อพร้อม)
-1. เปิดไฟล์ `database/seed_template.sql` (คำสั่ง `INSERT` ทั้งหมดถูกคอมเมนต์ไว้เพื่อความปลอดภัย)
-2. คัดลอกโครงสร้างคำสั่งสำหรับ `categories`, `ingredients`, `recipes`, และ `recipe_ingredients` ไปสร้างไฟล์ข้อมูลจริงของโปรเจกต์
-3. นำเข้าผ่าน phpMyAdmin — หน้าเว็บจะแสดงเมนูอาหารจริง ผลลัพธ์ Exact/Near-Match และปุ่มสุ่มเมนูทันทีโดยไม่ต้องแก้โค้ด
+  แล้วเปิด `http://127.0.0.1:8080/` (หากเครื่องยังไม่มี MySQL แอปจะสลับไปใช้ข้อมูลจาก `assets/data/recipes.json` ให้อัตโนมัติ)
 
 ---
 
-## วิธีเปิด GitHub Pages (ให้เพื่อนลองจิ้มเล่น UI + อีโมจิ 3D บนมือถือได้ทันที)
+## วิธีเปิด GitHub Pages (ใช้งานจริงครบทั้ง 45 สูตร + 42 อีโมจิ 3D บนมือถือได้ทันที)
 
-โปรเจกต์นี้ออกแบบให้รองรับ **Static Mode** บน GitHub Pages โดยอัตโนมัติ (ไม่มี Error แม้ไม่มีเซิร์ฟเวอร์ PHP/MySQL):
+โปรเจกต์นี้ออกแบบให้รองรับ **Live Static Fallback Mode** บน GitHub Pages โดยอัตโนมัติ (ใช้งานได้ครบทุกหน้าจอแม้ไม่มีเซิร์ฟเวอร์ PHP/MySQL):
 
 1. เข้าไปที่หน้า Repository บน GitHub ของคุณ (`aniwatChaywattana/Recipe-Thai-Finder-by-ingredient`)
 2. ไปที่เมนู **Settings** → แถบซ้ายเลือก **Pages**
 3. ในหัวข้อ **Build and deployment**:
    - **Source**: เลือก `Deploy from a branch`
-   - **Branch**: เลือก `main` (หรือสาขาหลักที่ใช้งาน) และเลือกโฟลเดอร์ `/ (root)`
+   - **Branch**: เลือก `master` (หรือสาขาหลักที่ใช้งาน) และเลือกโฟลเดอร์ `/ (root)`
 4. กด **Save** และรอประมาณ 1–2 นาที
-5. ส่งลิงก์ให้เพื่อนเปิดลองใช้งานบนมือถือได้ทันทีที่:
+5. เปิดใช้งานบนมือถือได้ทันทีที่:
    ```text
    https://aniwatChaywattana.github.io/Recipe-Thai-Finder-by-ingredient/
    ```
 
-**สิ่งที่เพื่อนลองเล่นได้ทันทีบน GitHub Pages:**
-- จิ้มเลือก/ยกเลิกอีโมจิวัตถุดิบ 3D ทั้ง 22 ชิ้น ทั้งจากหน้าแรกและหน้า **ตู้เย็นฉัน**
-- ทดลองแถบ Selected Tray, ฟิลเตอร์อุปกรณ์ครัว / ระดับความเผ็ด / เวลาทำอาหาร
-- ทดลองเปลี่ยนหน้าจอทั้ง 5 หน้า, ป๊อปอัปสุ่มเมนู/สแกนตู้เย็น, และการตั้งค่าโปรไฟล์ (บันทึกใน `localStorage` ของมือถือ)
+**สิ่งที่ใช้งานได้จริงทันทีบน GitHub Pages (Static Fallback Mode):**
+- โหลดข้อมูล **45 สูตรอาหารไทย** และ **42 วัตถุดิบ 3D** จาก `assets/data/recipes.json` อัตโนมัติ
+- จิ้มเลือก/ยกเลิกอีโมจิวัตถุดิบ 3D ทั้ง 42 ชิ้น เพื่อจับคู่สูตรแบบ **Exact Match (100%)** และ **Near-Match (ขาด 1–2 อย่างพร้อมคำแนะนำของใช้แทน)**
+- ค้นหาด้วยคำค้นหา, กรองตามอุปกรณ์ครัว (`กระทะ`, `หม้อต้ม`, `หม้อทอดไร้น้ำมัน`, `ไมโครเวฟ`), ระดับความเผ็ด, เวลาทำอาหาร และเรียงลำดับผลลัพธ์
+- กดปุ่ม **สุ่มเมนูเลย!** เพื่อสุ่มเมนูจากคลัง 45 สูตร พร้อมกดดูรายละเอียดสูตร ปรับจำนวนที่เสิร์ฟ (`-` / `+`)
+- กด **บุ๊กมาร์กสูตรโปรด**, **บันทึกว่าทำเมนูนี้แล้ว ✓**, และ **บันทึกการตั้งค่าโปรไฟล์** โดยเก็บข้อมูลถาวรไว้ใน `localStorage` ของเบราว์เซอร์ (`rtf_mobile_lite_profile_v1`, `rtf_mobile_lite_saved_v1`, `rtf_mobile_lite_history_v1`)
 
 ---
 
-## คลังอีโมจิ 3D ทั้ง 22 ชิ้น (`assets/icons-3d/`)
+## คลังอีโมจิ 3D ทั้ง 42 ชิ้น (`assets/icons-3d/`)
 
-ไฟล์ภาพขนาด `128×128 px` (PNG พื้นหลังโปร่งใส) มีดัชนีอยู่ที่ `assets/icons-3d/manifest.json` และพร้อมเชื่อมกับคอลัมน์ `ingredients.icon_path` ใน MySQL ดังนี้:
+ไฟล์ภาพขนาด `128×128 px` (PNG พื้นหลังโปร่งใส) มีดัชนีอยู่ที่ `assets/icons-3d/manifest.json` และเชื่อมตรงกับ `database/seed.sql`, `assets/data/recipes.json`, และ `api/ingredients.php` ดังนี้:
 
-### 1. หมวดเนื้อสัตว์ (`meat` — 5 ชิ้น)
+### 1. หมวดเนื้อสัตว์ (`meat` — 9 ชิ้น)
 | ลำดับ | `slug` | ชื่อภาษาไทย | เส้นทางไฟล์ (`icon_path`) | เครื่องปรุงติดครัว (`is_pantry_staple`) |
 | :---: | :--- | :--- | :--- | :---: |
-| 1 | `minced_pork` | หมูสับ | `assets/icons-3d/minced_pork.png` | `0` |
-| 2 | `chicken` | ไก่ | `assets/icons-3d/chicken.png` | `0` |
-| 3 | `shrimp` | กุ้ง | `assets/icons-3d/shrimp.png` | `0` |
-| 4 | `fish` | ปลา | `assets/icons-3d/fish.png` | `0` |
-| 5 | `squid` | หมึก | `assets/icons-3d/squid.png` | `0` |
+| 1 | `minced_pork` | หมูสับ / เนื้อหมู | `assets/icons-3d/minced_pork.png` | `0` |
+| 2 | `pork_belly` | หมูสามชั้น / หมูกรอบ | `assets/icons-3d/pork_belly.png` | `0` |
+| 3 | `chicken` | เนื้อไก่ | `assets/icons-3d/chicken.png` | `0` |
+| 4 | `beef` | เนื้อวัว | `assets/icons-3d/beef.png` | `0` |
+| 5 | `shrimp` | กุ้งสด | `assets/icons-3d/shrimp.png` | `0` |
+| 6 | `fish` | เนื้อปลา / ปลาทู | `assets/icons-3d/fish.png` | `0` |
+| 7 | `squid` | ปลาหมึก | `assets/icons-3d/squid.png` | `0` |
+| 8 | `canned_fish` | ปลากระป๋อง | `assets/icons-3d/canned_fish.png` | `0` |
+| 9 | `pork_sausage` | หมูยอ / กุนเชียง / ไส้กรอก | `assets/icons-3d/pork_sausage.png` | `0` |
 
-### 2. หมวดผักและสมุนไพร (`veg` — 7 ชิ้น)
+### 2. หมวดผักและสมุนไพร (`veg` — 18 ชิ้น)
 | ลำดับ | `slug` | ชื่อภาษาไทย | เส้นทางไฟล์ (`icon_path`) | เครื่องปรุงติดครัว (`is_pantry_staple`) |
 | :---: | :--- | :--- | :--- | :---: |
-| 6 | `basil` | ใบกะเพรา | `assets/icons-3d/basil.png` | `0` |
-| 7 | `garlic` | กระเทียม | `assets/icons-3d/garlic.png` | `0` |
-| 8 | `chili` | พริกขี้หนู | `assets/icons-3d/chili.png` | `0` |
-| 9 | `kale` | คะน้า | `assets/icons-3d/kale.png` | `0` |
-| 10 | `lime` | มะนาว | `assets/icons-3d/lime.png` | `0` |
-| 11 | `shallot` | หอมแดง | `assets/icons-3d/shallot.png` | `0` |
-| 12 | `tomato` | มะเขือเทศ | `assets/icons-3d/tomato.png` | `0` |
+| 10 | `basil` | ใบกะเพรา / โหระพา | `assets/icons-3d/basil.png` | `0` |
+| 11 | `garlic` | กระเทียม | `assets/icons-3d/garlic.png` | `0` |
+| 12 | `chili` | พริกขี้หนู / พริกชี้ฟ้า | `assets/icons-3d/chili.png` | `0` |
+| 13 | `kale` | คะน้า | `assets/icons-3d/kale.png` | `0` |
+| 14 | `lime` | มะนาว | `assets/icons-3d/lime.png` | `0` |
+| 15 | `shallot` | หอมแดง | `assets/icons-3d/shallot.png` | `0` |
+| 16 | `tomato` | มะเขือเทศ | `assets/icons-3d/tomato.png` | `0` |
+| 17 | `mushroom` | เห็ดฟาง | `assets/icons-3d/mushroom.png` | `0` |
+| 18 | `onion` | หอมหัวใหญ่ | `assets/icons-3d/onion.png` | `0` |
+| 19 | `spring_onion` | ต้นหอม / ผักชี | `assets/icons-3d/spring_onion.png` | `0` |
+| 20 | `long_bean` | ถั่วฝักยาว | `assets/icons-3d/long_bean.png` | `0` |
+| 21 | `carrot` | แครอท | `assets/icons-3d/carrot.png` | `0` |
+| 22 | `cabbage` | กะหล่ำปลี / ผักกาดดอง | `assets/icons-3d/cabbage.png` | `0` |
+| 23 | `cucumber` | แตงกวา | `assets/icons-3d/cucumber.png` | `0` |
+| 24 | `ginger` | ขิงอ่อน | `assets/icons-3d/ginger.png` | `0` |
+| 25 | `baby_corn` | ข้าวโพดอ่อน | `assets/icons-3d/baby_corn.png` | `0` |
+| 26 | `papaya` | มะละกอดิบ | `assets/icons-3d/papaya.png` | `0` |
+| 27 | `kaffir_lime` | ใบมะกรูด | `assets/icons-3d/kaffir_lime.png` | `0` |
 
-### 3. หมวดไข่ / เต้าหู้ (`egg_tofu` — 3 ชิ้น)
+### 3. หมวดไข่ / เต้าหู้ / ข้าวและเส้น (`egg_tofu` — 5 ชิ้น)
 | ลำดับ | `slug` | ชื่อภาษาไทย | เส้นทางไฟล์ (`icon_path`) | เครื่องปรุงติดครัว (`is_pantry_staple`) |
 | :---: | :--- | :--- | :--- | :---: |
-| 13 | `egg` | ไข่ไก่ | `assets/icons-3d/egg.png` | `0` |
-| 14 | `tofu` | เต้าหู้ไข่ | `assets/icons-3d/tofu.png` | `0` |
-| 15 | `noodles` | เส้น/วุ้นเส้น | `assets/icons-3d/noodles.png` | `0` |
+| 28 | `egg` | ไข่ไก่ / ไข่เป็ด / ไข่เค็ม | `assets/icons-3d/egg.png` | `0` |
+| 29 | `tofu` | เต้าหู้ | `assets/icons-3d/tofu.png` | `0` |
+| 30 | `noodles` | เส้นใหญ่ / วุ้นเส้น / เส้นเล็ก | `assets/icons-3d/noodles.png` | `0` |
+| 31 | `cooked_rice` | ข้าวสวย | `assets/icons-3d/cooked_rice.png` | `0` |
+| 32 | `instant_noodles` | บะหมี่กึ่งสำเร็จรูป / มาม่า | `assets/icons-3d/instant_noodles.png` | `0` |
 
-### 4. หมวดเครื่องปรุงติดครัวไทย (`pantry` — 7 ชิ้น)
+### 4. หมวดเครื่องปรุงติดครัวไทย (`pantry` — 10 ชิ้น)
 | ลำดับ | `slug` | ชื่อภาษาไทย | เส้นทางไฟล์ (`icon_path`) | เครื่องปรุงติดครัว (`is_pantry_staple`) |
 | :---: | :--- | :--- | :--- | :---: |
-| 16 | `fish_sauce` | น้ำปลา | `assets/icons-3d/fish_sauce.png` | `1` |
-| 17 | `curry_paste` | พริกแกง | `assets/icons-3d/curry_paste.png` | `1` |
-| 18 | `coconut_milk` | กะทิ | `assets/icons-3d/coconut_milk.png` | `1` |
-| 19 | `oyster_sauce` | ซอสหอย | `assets/icons-3d/oyster_sauce.png` | `1` |
-| 20 | `oil` | น้ำมันพืช | `assets/icons-3d/oil.png` | `1` |
-| 21 | `palm_sugar` | น้ำตาลปี๊บ | `assets/icons-3d/palm_sugar.png` | `1` |
-| 22 | `lemongrass` | ข่า/ตะไคร้ | `assets/icons-3d/lemongrass.png` | `0` |
+| 33 | `fish_sauce` | น้ำปลา | `assets/icons-3d/fish_sauce.png` | `1` |
+| 34 | `curry_paste` | พริกแกง | `assets/icons-3d/curry_paste.png` | `0` |
+| 35 | `coconut_milk` | กะทิ | `assets/icons-3d/coconut_milk.png` | `0` |
+| 36 | `oyster_sauce` | น้ำมันหอย / ซีอิ๊ว | `assets/icons-3d/oyster_sauce.png` | `1` |
+| 37 | `oil` | น้ำมันพืช | `assets/icons-3d/oil.png` | `1` |
+| 38 | `palm_sugar` | น้ำตาลปี๊บ / น้ำตาล | `assets/icons-3d/palm_sugar.png` | `1` |
+| 39 | `lemongrass` | ข่า / ตะไคร้ | `assets/icons-3d/lemongrass.png` | `0` |
+| 40 | `chili_paste` | น้ำพริกเผา / กะปิ | `assets/icons-3d/chili_paste.png` | `0` |
+| 41 | `tamarind` | น้ำมะขามเปียก | `assets/icons-3d/tamarind.png` | `1` |
+| 42 | `peanut` | ถั่วลิสงคั่ว / ข้าวคั่ว | `assets/icons-3d/peanut.png` | `0` |
