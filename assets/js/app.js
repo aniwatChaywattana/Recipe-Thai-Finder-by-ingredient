@@ -47,6 +47,22 @@
     all: 'ไม่จำกัด',
   };
 
+  const ALLERGY_EXCLUDED_SLUGS = {
+    'ไม่ทานเนื้อวัว': ['beef'],
+    beef: ['beef'],
+    'แพ้กุ้ง / อาหารทะเล': ['shrimp', 'fish', 'squid', 'canned_fish', 'crab_stick'],
+    'แพ้กุ้ง/อาหารทะเล': ['shrimp', 'fish', 'squid', 'canned_fish', 'crab_stick'],
+    'แพ้อาหารทะเล': ['shrimp', 'fish', 'squid', 'canned_fish', 'crab_stick'],
+    seafood: ['shrimp', 'fish', 'squid', 'canned_fish', 'crab_stick'],
+    'แพ้ถั่วลิสง': ['peanut'],
+    peanut: ['peanut'],
+    'ไม่ทานนม / เนย': ['butter', 'milk'],
+    'ไม่ทานนม/เนย': ['butter', 'milk'],
+    dairy: ['butter', 'milk'],
+    'ไม่ทานหมู': ['minced_pork', 'pork_belly', 'pork_sausage', 'bacon', 'naem'],
+    pork: ['minced_pork', 'pork_belly', 'pork_sausage', 'bacon', 'naem'],
+  };
+
   // Fallback catalog of all 48 Figma Mobile Lite 3D icons in exact category order (meat 12 / veg 19 / egg_tofu 5 / pantry 12)
   const FALLBACK_ICONS_READY = [
     // meat (12)
@@ -479,6 +495,77 @@
     });
   }
 
+  function getActiveAllergies() {
+    if (!state.profile || !Array.isArray(state.profile.allergies)) return [];
+    return state.profile.allergies
+      .map((item) => String(item || '').trim())
+      .filter(Boolean);
+  }
+
+  function getExcludedAllergenSlugs(allergies) {
+    const excluded = new Set();
+    if (!Array.isArray(allergies)) return excluded;
+    allergies.forEach((raw) => {
+      const label = String(raw || '').trim();
+      if (!label) return;
+      const mapped = ALLERGY_EXCLUDED_SLUGS[label] || ALLERGY_EXCLUDED_SLUGS[label.toLowerCase()];
+      if (Array.isArray(mapped)) {
+        mapped.forEach((slug) => excluded.add(String(slug).toLowerCase()));
+      }
+    });
+    return excluded;
+  }
+
+  function recipeHasExcludedAllergen(recipe, excludedSlugs) {
+    if (!excludedSlugs || excludedSlugs.size === 0) return false;
+    const ings = Array.isArray(recipe && recipe.ingredients) ? recipe.ingredients : [];
+    return ings.some((item) => {
+      const slug = String((item && item.slug) || '').trim().toLowerCase();
+      return slug !== '' && excludedSlugs.has(slug);
+    });
+  }
+
+  function buildRecipeFilterParams(options = {}) {
+    const params = new URLSearchParams();
+
+    if (state.selectedKeys.size > 0) {
+      params.set('ingredients', Array.from(state.selectedKeys).join(','));
+    }
+    if (state.spice && state.spice !== 'all') {
+      params.set('spice', state.spice);
+    }
+    if (state.appliance && state.appliance !== 'all') {
+      params.set('appliance', state.appliance);
+    }
+    if (state.maxTime && state.maxTime !== 'all') {
+      params.set('max_time', state.maxTime);
+    }
+    if (options.includeSort && state.sort) {
+      params.set('sort', state.sort);
+    }
+    if (state.query.trim()) {
+      params.set('q', state.query.trim());
+    }
+    const activeAllergies = getActiveAllergies();
+    if (activeAllergies.length > 0) {
+      params.set('allergies', activeAllergies.join(','));
+    }
+    if (options.excludeId !== undefined && options.excludeId !== null && Number(options.excludeId) > 0) {
+      params.set('exclude_id', String(Number(options.excludeId)));
+    }
+    return params;
+  }
+
+  function pickRandomFromPool(pool, excludeId) {
+    if (!Array.isArray(pool) || pool.length === 0) return null;
+    const filtered =
+      pool.length > 1 && excludeId !== null && excludeId !== undefined
+        ? pool.filter((r) => Number(r.id) !== Number(excludeId))
+        : pool;
+    const candidates = filtered.length > 0 ? filtered : pool;
+    return candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
+  }
+
   function matchStaticRecipes(recipes) {
     const selectedIds = new Set();
     const selectedSlugs = new Set();
@@ -511,11 +598,15 @@
       maxTimeRaw !== '' && maxTimeRaw !== 'all' && /^\d+$/.test(maxTimeRaw) && Number(maxTimeRaw) > 0
         ? Number(maxTimeRaw)
         : null;
+    const excludedAllergenSlugs = getExcludedAllergenSlugs(state.profile.allergies);
 
     const exactMatches = [];
     const nearMatches = [];
 
     (Array.isArray(recipes) ? recipes : []).forEach((recipe) => {
+      if (recipeHasExcludedAllergen(recipe, excludedAllergenSlugs)) {
+        return;
+      }
       if (spiceFilter !== '' && spiceFilter !== 'all' && recipe.spice_level !== spiceFilter) {
         return;
       }
@@ -1019,7 +1110,8 @@
         selectedCount > 0 ||
         state.appliance !== 'all' ||
         state.spice !== 'all' ||
-        state.maxTime !== 'all';
+        state.maxTime !== 'all' ||
+        getActiveAllergies().length > 0;
       const title = hasQuery
         ? `ไม่พบเมนูที่ค้นหา "${state.query.trim()}"`
         : hasActiveFilters
@@ -1260,12 +1352,30 @@
       });
     }
 
+    getActiveAllergies().forEach((allergyLabel) => {
+      chips.push({
+        label: allergyLabel,
+        allergy: true,
+        onRemove: () => {
+          switchView('profile');
+          switchProfileSubtab('settings');
+        },
+      });
+    });
+
     chips.forEach((chip) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'active-chip' + (chip.neutral ? ' neutral' : '');
-      btn.setAttribute('aria-label', `ลบตัวกรอง ${chip.label}`);
-      btn.textContent = `${chip.label} ×`;
+      if (chip.allergy) {
+        btn.className = 'active-chip allergy';
+        btn.setAttribute('aria-label', `จัดการตัวกรองอาหารที่แพ้ ${chip.label} ในตั้งค่าโปรไฟล์`);
+        btn.title = 'แตะเพื่อแก้ไขในตั้งค่าโปรไฟล์';
+        btn.textContent = `🚫 ${chip.label}`;
+      } else {
+        btn.className = 'active-chip' + (chip.neutral ? ' neutral' : '');
+        btn.setAttribute('aria-label', `ลบตัวกรอง ${chip.label}`);
+        btn.textContent = `${chip.label} ×`;
+      }
       btn.addEventListener('click', chip.onRemove);
       row.appendChild(btn);
     });
@@ -1767,28 +1877,9 @@
     let loadedFromDb = false;
 
     if (state.dbConnected && !state.staticMode) {
-      const params = new URLSearchParams();
-
-      if (state.selectedKeys.size > 0) {
-        params.set('ingredients', Array.from(state.selectedKeys).join(','));
-      }
-      if (state.spice && state.spice !== 'all') {
-        params.set('spice', state.spice);
-      }
-      if (state.appliance && state.appliance !== 'all') {
-        params.set('appliance', state.appliance);
-      }
-      if (state.maxTime && state.maxTime !== 'all') {
-        params.set('max_time', state.maxTime);
-      }
-      if (state.sort) {
-        params.set('sort', state.sort);
-      }
-      if (state.query.trim()) {
-        params.set('q', state.query.trim());
-      }
-
-      const data = await apiGet(`./api/recipes.php?${params.toString()}`);
+      const params = buildRecipeFilterParams({ includeSort: true });
+      const qs = params.toString();
+      const data = await apiGet(qs ? `./api/recipes.php?${qs}` : './api/recipes.php');
       if (reqSeq !== state.recipesRequestSeq) return;
 
       if (data && !data.static_mode && data.db_connected) {
@@ -1937,8 +2028,45 @@
     );
   }
 
-  function showRandomRecipeModal(r) {
+  function showRandomRecipeModal(r, meta = {}) {
     const spiceText = SPICE_LABELS[r.spice_level] || r.spice_level || 'เผ็ดกลาง';
+    const matchTier = meta.matchTier || 'all';
+    const poolSize = Number(meta.poolSize || 0);
+    const hasFridgeSelection = state.selectedKeys.size > 0;
+    const activeAllergies = getActiveAllergies();
+
+    let badgeClass = 'neutral';
+    let badgeText = '';
+    let subHintText = '';
+
+    if (hasFridgeSelection && matchTier === 'exact') {
+      badgeClass = 'exact';
+      badgeText = '🎯 ตรงวัตถุดิบในตู้เย็น 100%';
+    } else if (hasFridgeSelection && matchTier === 'near') {
+      badgeClass = 'near';
+      const missingCount = Math.max(
+        1,
+        Number(r.missing_count) || (Array.isArray(r.missing_ingredients) ? r.missing_ingredients.length : 1)
+      );
+      badgeText = `💡 ใกล้เคียงตู้เย็น · ขาด ${missingCount} อย่าง`;
+      subHintText = buildMissingHintText(r);
+    } else {
+      badgeClass = 'neutral';
+      const fallbackPoolSize =
+        poolSize > 0
+          ? poolSize
+          : (state.exactMatches.length ||
+              (state.staticDataset && Array.isArray(state.staticDataset.recipes)
+                ? state.staticDataset.recipes.length
+                : 0));
+      const basePoolLabel = fallbackPoolSize > 0
+        ? `🎲 สุ่มจาก ${fallbackPoolSize} เมนูที่พร้อมทำ`
+        : '🎲 สุ่มเมนูที่พร้อมทำ';
+      badgeText = activeAllergies.length > 0
+        ? `${basePoolLabel} · ปลอดอาหารแพ้`
+        : basePoolLabel;
+    }
+
     openModal(`
       <div class="modal-icon-circle" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1950,8 +2078,10 @@
           <circle cx="15" cy="15" r="1.2" fill="currentColor" />
         </svg>
       </div>
+      <div class="modal-context-badge ${badgeClass}">${escapeHtml(badgeText)}</div>
       <h3 class="modal-title">${escapeHtml(r.title_th)}</h3>
       <p class="modal-desc">⏱ ${Number(r.prep_minutes) || 0} นาที · 🔥 ${Number(r.calories) || 0} kcal · 🌶 ${escapeHtml(spiceText)}</p>
+      ${subHintText ? `<p class="modal-sub-hint">💡 ${escapeHtml(subHintText)}</p>` : ''}
       <div class="modal-actions">
         <button type="button" class="btn-secondary-pill" data-action="reroll-random">สุ่มใหม่</button>
         <button type="button" class="btn-cta-green" data-action="open-random-detail">ดูสูตรนี้เลย →</button>
@@ -1973,10 +2103,15 @@
     let data = null;
 
     if (state.dbConnected && !state.staticMode) {
-      data = await apiGet('./api/random.php');
+      const params = buildRecipeFilterParams({ excludeId: state.lastRandomRecipeId });
+      const qs = params.toString();
+      data = await apiGet(qs ? `./api/random.php?${qs}` : './api/random.php');
       if (data && !data.static_mode && data.recipe) {
         state.lastRandomRecipeId = Number(data.recipe.id);
-        showRandomRecipeModal(data.recipe);
+        showRandomRecipeModal(data.recipe, {
+          matchTier: data.match_tier || 'all',
+          poolSize: Number(data.pool_size || 0),
+        });
         return;
       }
       if (data && !data.static_mode && data.db_connected) {
@@ -2005,21 +2140,49 @@
     }
 
     const dataset = await loadStaticDataset();
-    const pool = Array.isArray(dataset.recipes) ? dataset.recipes : [];
+    const allRecipes = Array.isArray(dataset.recipes) ? dataset.recipes : [];
+    const excludedSlugs = getExcludedAllergenSlugs(state.profile.allergies);
+    const allergySafeRecipes = allRecipes.filter((r) => !recipeHasExcludedAllergen(r, excludedSlugs));
+
+    const hasFridgeOrFilters =
+      state.selectedKeys.size > 0 ||
+      state.spice !== 'all' ||
+      state.appliance !== 'all' ||
+      state.maxTime !== 'all' ||
+      state.query.trim() !== '';
+
+    const matched = matchStaticRecipes(allRecipes);
+    const exactPool = matched.exactMatches;
+    const nearPool = matched.nearMatches;
+
+    let pool = [];
+    let matchTier = 'all';
+
+    if (hasFridgeOrFilters && exactPool.length > 0) {
+      pool = exactPool;
+      matchTier = 'exact';
+    } else if (nearPool.length > 0) {
+      pool = nearPool;
+      matchTier = 'near';
+    } else {
+      pool = allergySafeRecipes;
+      matchTier = 'all';
+    }
+
     if (pool.length > 0) {
-      const candidates =
-        pool.length > 1 && state.lastRandomRecipeId !== null
-          ? pool.filter((r) => Number(r.id) !== state.lastRandomRecipeId)
-          : pool;
-      const picked = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
-      state.lastRandomRecipeId = Number(picked.id);
-      showRandomRecipeModal(picked);
-      return;
+      const picked = pickRandomFromPool(pool, state.lastRandomRecipeId);
+      if (picked) {
+        state.lastRandomRecipeId = Number(picked.id);
+        showRandomRecipeModal(picked, { matchTier, poolSize: pool.length });
+        return;
+      }
     }
 
     const message = (data && data.message)
       ? data.message
-      : 'ยังไม่มีสูตรอาหารสำหรับสุ่มในขณะนี้ สามารถเลือกวัตถุดิบ 3D ทั้ง 48 ชิ้นในหน้าตู้เย็นฉันได้ทันที';
+      : getActiveAllergies().length > 0
+        ? 'ไม่พบเมนูที่ตรงตามเงื่อนไขอาหารที่แพ้ ลองปรับรายการอาหารที่แพ้ในหน้าโปรไฟล์ › ตั้งค่า'
+        : 'ยังไม่มีสูตรอาหารสำหรับสุ่มในขณะนี้ สามารถเลือกวัตถุดิบ 3D ทั้ง 48 ชิ้นในหน้าตู้เย็นฉันได้ทันที';
 
     openModal(`
       <div class="modal-icon-circle" aria-hidden="true">
@@ -2275,11 +2438,12 @@
         }
 
         state.profile = nextProfile;
+        state.lastRandomRecipeId = null;
         writeLocalProfile(nextProfile);
         applyProfileDefaultsToFilters(nextProfile);
         renderProfileView();
         renderResultsActiveFilters();
-        loadRecipes();
+        await loadRecipes();
 
         if (feedback) {
           feedback.textContent = message;

@@ -1,0 +1,8 @@
+# Local database credentials override (never commit)
+api/config.local.php
+
+# Local environment & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db

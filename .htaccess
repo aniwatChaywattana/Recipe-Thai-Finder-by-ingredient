@@ -17,10 +17,10 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^database(/.*)?$ - [F,L,NC]
-  RewriteRule ^api/(config|db)\.php$ - [F,L,NC]
+  RewriteRule ^api/(config(\.local)?|db|recipe_matcher)\.php$ - [F,L,NC]
 </IfModule>
 
-<FilesMatch "^(config|db)\.php$">
+<FilesMatch "^(config(\.local)?|db|recipe_matcher)\.php$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
