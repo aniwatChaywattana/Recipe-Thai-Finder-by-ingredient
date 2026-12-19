@@ -24,7 +24,7 @@ INSERT INTO `categories` (`id`, `slug`, `name_th`, `sort_order`) VALUES
   (1, 'meat', 'เนื้อสัตว์', 1),
   (2, 'veg', 'ผักและสมุนไพร', 2),
   (3, 'egg_tofu', 'ไข่ / เต้าหู้ / ข้าวและเส้น', 3),
-  (4, 'pantry', 'เครื่องปรุงติดครัวไทย', 4)
+  (4, 'pantry', 'เครื่องปรุง', 4)
 ON DUPLICATE KEY UPDATE `name_th` = VALUES(`name_th`), `sort_order` = VALUES(`sort_order`);
 
 -- -----------------------------------------------------------------------------

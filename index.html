@@ -136,13 +136,16 @@
         <!-- Cooking Filters Card -->
         <div class="filters-card">
           <div class="filter-section">
-            <div class="filter-label">อุปกรณ์ครัว</div>
+            <div class="filter-label-group">
+              <div class="filter-label">อุปกรณ์ครัว</div>
+              <div class="filter-hint">(เลือกได้หลายอัน · ไม่เลือก = แสดงทุกอุปกรณ์)</div>
+            </div>
             <div id="filter-appliance" class="filter-pills">
-              <button type="button" class="filter-pill" data-appliance="pan">กระทะ</button>
-              <button type="button" class="filter-pill" data-appliance="pot">หม้อต้ม</button>
-              <button type="button" class="filter-pill" data-appliance="airfryer">หม้อทอดไร้น้ำมัน</button>
-              <button type="button" class="filter-pill" data-appliance="microwave">ไมโครเวฟ</button>
-              <button type="button" class="filter-pill" data-appliance="mortar">ครก</button>
+              <button type="button" class="filter-pill" data-appliance="pan" aria-pressed="false">กระทะ</button>
+              <button type="button" class="filter-pill" data-appliance="pot" aria-pressed="false">หม้อต้ม</button>
+              <button type="button" class="filter-pill" data-appliance="airfryer" aria-pressed="false">หม้อทอดไร้น้ำมัน</button>
+              <button type="button" class="filter-pill" data-appliance="microwave" aria-pressed="false">ไมโครเวฟ</button>
+              <button type="button" class="filter-pill" data-appliance="mortar" aria-pressed="false">ครก</button>
             </div>
           </div>
 
@@ -272,6 +275,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Profile Auth Card (Guest-Friendly Login / Register / Logout) -->
+        <div id="profile-auth-card" class="profile-auth-card" aria-live="polite"></div>
 
         <!-- 3 Pill Sub-tabs -->
         <div id="profile-subtabs" class="segmented-tabs" role="tablist">

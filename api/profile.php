@@ -1,8 +1,6 @@
 <?php
 require_once __DIR__ . '/db.php';
-
-$pdo = get_db();
-$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+require_once __DIR__ . '/auth.php';
 
 $defaultProfile = [
     'id' => 1,
@@ -33,8 +31,9 @@ function sanitize_string_list($raw, array $fallback = []): array
     return array_values(array_unique($clean));
 }
 
-function sanitize_profile_payload(array $input, array $defaultProfile): array
+function sanitize_profile_payload(array $input, array $defaultProfile, int $userId = 1): array
 {
+    $resolvedUserId = $userId > 0 ? $userId : 1;
     $allowedSpices = ['all', 'none', 'mild', 'medium', 'hot'];
     $displayName = trim((string) ($input['display_name'] ?? $defaultProfile['display_name']));
     if ($displayName === '') {
@@ -58,7 +57,7 @@ function sanitize_profile_payload(array $input, array $defaultProfile): array
         : $defaultProfile['appliances'];
 
     return [
-        'id' => 1,
+        'id' => $resolvedUserId,
         'display_name' => $displayName,
         'default_spice' => $defaultSpice,
         'allergies' => $allergies,
@@ -118,12 +117,89 @@ function apply_toggle_save(PDO $pdo, int $userId, int $recipeId, array $input): 
     return true;
 }
 
+function load_user_profile_row(PDO $pdo, int $userId): ?array
+{
+    if ($userId <= 0) {
+        return null;
+    }
+
+    $stmt = $pdo->prepare('SELECT * FROM user_profiles WHERE id = ? LIMIT 1');
+    $stmt->execute([$userId]);
+    $row = $stmt->fetch();
+
+    return is_array($row) ? $row : null;
+}
+
+function format_profile_from_row(array $profileRow, array $defaultProfile, bool $includeEmail = false): array
+{
+    $allergiesDecoded = json_decode((string) ($profileRow['allergies_json'] ?? '[]'), true);
+    $appliancesDecoded = json_decode((string) ($profileRow['appliances_json'] ?? '[]'), true);
+    $profile = [
+        'id' => (int) $profileRow['id'],
+        'display_name' => (string) ($profileRow['display_name'] ?? $defaultProfile['display_name']),
+        'default_spice' => (string) ($profileRow['default_spice'] ?? $defaultProfile['default_spice']),
+        'allergies' => is_array($allergiesDecoded) ? array_values($allergiesDecoded) : [],
+        'appliances' => is_array($appliancesDecoded) ? array_values($appliancesDecoded) : [],
+    ];
+    if ($includeEmail && isset($profileRow['email']) && trim((string) $profileRow['email']) !== '') {
+        $profile['email'] = (string) $profileRow['email'];
+    }
+    if (isset($profileRow['updated_at'])) {
+        $profile['updated_at'] = $profileRow['updated_at'];
+    }
+    return $profile;
+}
+
+function save_user_profile_settings(PDO $pdo, int $userId, array $sanitized): void
+{
+    $allergiesJson = json_encode($sanitized['allergies'], JSON_UNESCAPED_UNICODE);
+    $appliancesJson = json_encode($sanitized['appliances'], JSON_UNESCAPED_UNICODE);
+
+    if ($userId === 1) {
+        $stmt = $pdo->prepare(
+            'INSERT INTO user_profiles (id, display_name, default_spice, allergies_json, appliances_json)
+             VALUES (?, ?, ?, ?, ?)
+             ON DUPLICATE KEY UPDATE
+               display_name = VALUES(display_name),
+               default_spice = VALUES(default_spice),
+               allergies_json = VALUES(allergies_json),
+               appliances_json = VALUES(appliances_json)'
+        );
+        $stmt->execute([
+            1,
+            $sanitized['display_name'],
+            $sanitized['default_spice'],
+            $allergiesJson,
+            $appliancesJson,
+        ]);
+        return;
+    }
+
+    $stmt = $pdo->prepare(
+        'UPDATE user_profiles
+         SET display_name = ?, default_spice = ?, allergies_json = ?, appliances_json = ?
+         WHERE id = ?'
+    );
+    $stmt->execute([
+        $sanitized['display_name'],
+        $sanitized['default_spice'],
+        $allergiesJson,
+        $appliancesJson,
+        $userId,
+    ]);
+}
+
 if (
     PHP_SAPI === 'cli'
-    && (!isset($_SERVER['SCRIPT_FILENAME']) || realpath((string) $_SERVER['SCRIPT_FILENAME']) !== __FILE__)
+    && (!isset($_SERVER['SCRIPT_FILENAME']) || realpath((string) $_SERVER['SCRIPT_FILENAME']) !== realpath(__FILE__))
 ) {
     return;
 }
+
+start_app_session();
+
+$pdo = get_db();
+$method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 
 if (!$pdo) {
     if ($method === 'POST') {
@@ -142,11 +218,13 @@ if (!$pdo) {
                 || array_key_exists('appliances', $input)
             ))
         ) {
-            $sanitized = sanitize_profile_payload($input, $defaultProfile);
+            $sanitized = sanitize_profile_payload($input, $defaultProfile, 1);
             json_response([
                 'ok' => true,
                 'db_connected' => false,
                 'persisted' => false,
+                'authenticated' => false,
+                'email' => null,
                 'profile' => $sanitized,
                 'message' => 'บันทึกการตั้งค่าแล้ว (โหมดออฟไลน์ ยังไม่เชื่อมต่อ MySQL)',
             ]);
@@ -158,6 +236,8 @@ if (!$pdo) {
                 'ok' => true,
                 'db_connected' => false,
                 'persisted' => false,
+                'authenticated' => false,
+                'email' => null,
                 'recipe_id' => (int) $input['recipe_id'],
                 'saved' => $desiredSaved !== null ? $desiredSaved : true,
                 'message' => 'อัปเดตรายการบันทึกในโหมดออฟไลน์แล้ว',
@@ -169,17 +249,21 @@ if (!$pdo) {
                 'ok' => true,
                 'db_connected' => false,
                 'persisted' => false,
+                'authenticated' => false,
+                'email' => null,
                 'recipe_id' => (int) $input['recipe_id'],
                 'message' => 'บันทึกประวัติการทำอาหารในโหมดออฟไลน์แล้ว',
             ]);
         }
 
-        json_response(['ok' => false, 'db_connected' => false, 'error' => 'คำสั่งไม่ถูกต้อง'], 400);
+        json_response(['ok' => false, 'db_connected' => false, 'authenticated' => false, 'error' => 'คำสั่งไม่ถูกต้อง'], 400);
     }
 
     json_response([
         'ok' => true,
         'db_connected' => false,
+        'authenticated' => false,
+        'email' => null,
         'profile' => $defaultProfile,
         'saved_recipes' => [],
         'cooking_history' => [],
@@ -187,7 +271,20 @@ if (!$pdo) {
 }
 
 try {
-    $userId = 1;
+    $authenticated = isset($_SESSION['user_id']) && (int) $_SESSION['user_id'] > 0;
+    $userId = $authenticated ? (int) $_SESSION['user_id'] : 1;
+
+    $profileRow = load_user_profile_row($pdo, $userId);
+    if ($authenticated && !$profileRow) {
+        unset($_SESSION['user_id']);
+        $authenticated = false;
+        $userId = 1;
+        $profileRow = load_user_profile_row($pdo, $userId);
+    }
+
+    $userEmail = ($authenticated && $profileRow && isset($profileRow['email']) && trim((string) $profileRow['email']) !== '')
+        ? (string) $profileRow['email']
+        : null;
 
     if ($method === 'POST') {
         $input = json_decode((string) file_get_contents('php://input'), true);
@@ -205,31 +302,22 @@ try {
                 || array_key_exists('appliances', $input)
             ))
         ) {
-            $sanitized = sanitize_profile_payload($input, $defaultProfile);
-            $allergiesJson = json_encode($sanitized['allergies'], JSON_UNESCAPED_UNICODE);
-            $appliancesJson = json_encode($sanitized['appliances'], JSON_UNESCAPED_UNICODE);
+            $baseProfile = $profileRow
+                ? format_profile_from_row($profileRow, $defaultProfile, $authenticated)
+                : $defaultProfile;
+            $sanitized = sanitize_profile_payload($input, $baseProfile, $userId);
+            save_user_profile_settings($pdo, $userId, $sanitized);
 
-            $stmt = $pdo->prepare(
-                'INSERT INTO user_profiles (id, display_name, default_spice, allergies_json, appliances_json)
-                 VALUES (?, ?, ?, ?, ?)
-                 ON DUPLICATE KEY UPDATE
-                   display_name = VALUES(display_name),
-                   default_spice = VALUES(default_spice),
-                   allergies_json = VALUES(allergies_json),
-                   appliances_json = VALUES(appliances_json)'
-            );
-            $stmt->execute([
-                $userId,
-                $sanitized['display_name'],
-                $sanitized['default_spice'],
-                $allergiesJson,
-                $appliancesJson,
-            ]);
+            if ($authenticated && $userEmail !== null) {
+                $sanitized['email'] = $userEmail;
+            }
 
             json_response([
                 'ok' => true,
                 'db_connected' => true,
                 'persisted' => true,
+                'authenticated' => $authenticated,
+                'email' => $userEmail,
                 'profile' => $sanitized,
                 'message' => 'บันทึกการตั้งค่าแล้ว',
             ]);
@@ -242,6 +330,8 @@ try {
                 'ok' => true,
                 'db_connected' => true,
                 'persisted' => true,
+                'authenticated' => $authenticated,
+                'email' => $userEmail,
                 'recipe_id' => $recipeId,
                 'saved' => $saved,
             ]);
@@ -259,33 +349,27 @@ try {
                 'ok' => true,
                 'db_connected' => true,
                 'persisted' => true,
+                'authenticated' => $authenticated,
+                'email' => $userEmail,
                 'recipe_id' => $recipeId,
                 'message' => 'บันทึกลงประวัติที่เคยทำแล้ว',
             ]);
         }
 
-        json_response(['ok' => false, 'db_connected' => true, 'error' => 'คำสั่งไม่ถูกต้อง'], 400);
+        json_response([
+            'ok' => false,
+            'db_connected' => true,
+            'authenticated' => $authenticated,
+            'email' => $userEmail,
+            'error' => 'คำสั่งไม่ถูกต้อง',
+        ], 400);
     }
 
-    $profStmt = $pdo->prepare('SELECT * FROM user_profiles WHERE id = ? LIMIT 1');
-    $profStmt->execute([$userId]);
-    $profileRow = $profStmt->fetch();
-
     if ($profileRow) {
-        $allergiesDecoded = json_decode((string) ($profileRow['allergies_json'] ?? '[]'), true);
-        $appliancesDecoded = json_decode((string) ($profileRow['appliances_json'] ?? '[]'), true);
-        $profile = [
-            'id' => (int) $profileRow['id'],
-            'display_name' => (string) ($profileRow['display_name'] ?? $defaultProfile['display_name']),
-            'default_spice' => (string) ($profileRow['default_spice'] ?? $defaultProfile['default_spice']),
-            'allergies' => is_array($allergiesDecoded) ? array_values($allergiesDecoded) : [],
-            'appliances' => is_array($appliancesDecoded) ? array_values($appliancesDecoded) : [],
-        ];
-        if (isset($profileRow['updated_at'])) {
-            $profile['updated_at'] = $profileRow['updated_at'];
-        }
+        $profile = format_profile_from_row($profileRow, $defaultProfile, $authenticated);
     } else {
         $profile = $defaultProfile;
+        $profile['id'] = $userId;
     }
 
     $savedStmt = $pdo->prepare(
@@ -324,6 +408,8 @@ try {
     json_response([
         'ok' => true,
         'db_connected' => true,
+        'authenticated' => $authenticated,
+        'email' => $userEmail,
         'profile' => $profile,
         'saved_recipes' => $saved,
         'cooking_history' => $history,

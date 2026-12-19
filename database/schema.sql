@@ -76,12 +76,16 @@ CREATE TABLE IF NOT EXISTS `recipe_ingredients` (
 -- 5. โปรไฟล์และการตั้งค่าผู้ใช้
 CREATE TABLE IF NOT EXISTS `user_profiles` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `email` VARCHAR(190) DEFAULT NULL,
+  `password_hash` VARCHAR(255) DEFAULT NULL,
   `display_name` VARCHAR(120) NOT NULL DEFAULT 'คุณอนิวัฒน์ · เชฟประจำบ้าน',
   `default_spice` ENUM('all', 'none', 'mild', 'medium', 'hot') NOT NULL DEFAULT 'medium',
   `allergies_json` JSON DEFAULT NULL,
   `appliances_json` JSON DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_user_profiles_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 6. สูตรอาหารที่บันทึกไว้

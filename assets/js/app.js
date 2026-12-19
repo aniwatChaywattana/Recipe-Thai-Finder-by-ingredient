@@ -13,8 +13,11 @@
     meat: 'เนื้อสัตว์',
     veg: 'ผักและสมุนไพร',
     egg_tofu: 'ไข่ / เต้าหู้ / ข้าวและเส้น',
-    pantry: 'เครื่องปรุงติดครัวไทย',
+    pantry: 'เครื่องปรุง',
   };
+
+  const OFFLINE_AUTH_NOTICE =
+    'โหมดทดลองเล่น (ไม่ได้เชื่อมต่อ MySQL) · บันทึกข้อมูลไว้ในเครื่องนี้ให้แล้ว ระบบบัญชีสมาชิกจะซิงก์อัตโนมัติเมื่อเปิดบนเซิร์ฟเวอร์ PHP + MySQL';
 
   const SPICE_LABELS = {
     none: 'ไม่เผ็ด',
@@ -141,7 +144,8 @@
     catalog: [],
     catalogByKey: new Map(),
     selectedKeys: new Set(),
-    appliance: 'all',
+    appliances: new Set(),
+    strictPantry: false,
     spice: 'all',
     maxTime: 'all',
     sort: 'match',
@@ -152,6 +156,10 @@
     currentServings: 2,
     detailCookedJustNow: false,
     lastRandomRecipeId: null,
+    authenticated: false,
+    authUser: null,
+    authMode: 'login',
+    authFeedback: '',
     profile: { ...DEFAULT_PROFILE },
     savedRecipes: [],
     cookingHistory: [],
@@ -224,7 +232,10 @@
       return { ok: false, static_mode: true };
     }
     try {
-      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      const res = await fetch(url, {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+      });
       const data = await parseSafeJsonResponse(res);
       if (data && data.static_mode) {
         state.staticMode = true;
@@ -243,6 +254,7 @@
     try {
       const res = await fetch(url, {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -538,8 +550,11 @@
     if (state.spice && state.spice !== 'all') {
       params.set('spice', state.spice);
     }
-    if (state.appliance && state.appliance !== 'all') {
-      params.set('appliance', state.appliance);
+    if (state.appliances && state.appliances.size > 0) {
+      params.set('appliance', Array.from(state.appliances).join(','));
+    }
+    if (state.strictPantry) {
+      params.set('strict_pantry', '1');
     }
     if (state.maxTime && state.maxTime !== 'all') {
       params.set('max_time', state.maxTime);
@@ -596,7 +611,8 @@
     const hasSelectedIngredients = selectedIds.size > 0 || selectedSlugs.size > 0;
     const queryLower = state.query.trim().toLowerCase();
     const spiceFilter = String(state.spice || 'all').trim();
-    const applianceFilter = String(state.appliance || 'all').trim();
+    const applianceFilterSet = state.appliances instanceof Set ? state.appliances : new Set();
+    const strictPantry = Boolean(state.strictPantry);
     const maxTimeRaw = String(state.maxTime || 'all').trim();
     const maxTimeMinutes =
       maxTimeRaw !== '' && maxTimeRaw !== 'all' && /^\d+$/.test(maxTimeRaw) && Number(maxTimeRaw) > 0
@@ -614,7 +630,7 @@
       if (spiceFilter !== '' && spiceFilter !== 'all' && recipe.spice_level !== spiceFilter) {
         return;
       }
-      if (applianceFilter !== '' && applianceFilter !== 'all' && recipe.appliance !== applianceFilter) {
+      if (applianceFilterSet.size > 0 && !applianceFilterSet.has(String(recipe.appliance || '').trim())) {
         return;
       }
       if (maxTimeMinutes !== null && Number(recipe.prep_minutes || 0) > maxTimeMinutes) {
@@ -637,10 +653,13 @@
         }
       }
 
-      // Pantry staples (is_pantry_staple = 1) and optional ingredients do not count as missing
-      let required = ings.filter(
-        (item) => Number(item.is_optional || 0) === 0 && Number(item.is_pantry_staple || 0) === 0
-      );
+      // Default (strictPantry=false): pantry staples (is_pantry_staple = 1) and optional ingredients do not count as missing.
+      // Strict mode (strictPantry=true): required pantry staples (is_optional = 0) count as required ingredients.
+      let required = ings.filter((item) => {
+        if (Number(item.is_optional || 0) !== 0) return false;
+        if (!strictPantry && Number(item.is_pantry_staple || 0) === 1) return false;
+        return true;
+      });
       if (required.length === 0) {
         required = ings;
       }
@@ -958,6 +977,13 @@
     });
   }
 
+  function syncStrictPantryToggle() {
+    const toggleBtn = $('#btn-strict-pantry');
+    if (!toggleBtn) return;
+    toggleBtn.classList.toggle('active', Boolean(state.strictPantry));
+    toggleBtn.setAttribute('aria-pressed', state.strictPantry ? 'true' : 'false');
+  }
+
   function renderFridgeCategories() {
     const container = $('#fridge-categories');
     if (!container) return;
@@ -978,10 +1004,42 @@
       const block = document.createElement('div');
       block.className = 'category-block';
 
-      const heading = document.createElement('h3');
-      heading.className = 'category-title';
-      heading.textContent = CATEGORY_LABELS[catSlug] || catSlug;
-      block.appendChild(heading);
+      if (catSlug === 'pantry') {
+        const header = document.createElement('div');
+        header.className = 'category-header';
+
+        const heading = document.createElement('h3');
+        heading.className = 'category-title';
+        heading.textContent = CATEGORY_LABELS[catSlug] || catSlug;
+        header.appendChild(heading);
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.id = 'btn-strict-pantry';
+        toggleBtn.className = 'strict-pantry-toggle' + (state.strictPantry ? ' active' : '');
+        toggleBtn.setAttribute('aria-pressed', state.strictPantry ? 'true' : 'false');
+        toggleBtn.title = 'ถ้าเปิดไว้ เครื่องปรุงพื้นฐานจะไม่ถูกติ๊กให้อัตโนมัติ';
+        toggleBtn.innerHTML =
+          '<span class="strict-pantry-dot" aria-hidden="true"></span><span>ไม่มีเครื่องปรุงเลย</span>';
+        toggleBtn.addEventListener('click', () => {
+          state.strictPantry = !state.strictPantry;
+          syncStrictPantryToggle();
+          renderResultsActiveFilters();
+          loadRecipes();
+        });
+        header.appendChild(toggleBtn);
+        block.appendChild(header);
+
+        const hint = document.createElement('p');
+        hint.className = 'category-hint';
+        hint.textContent = 'ถ้าเปิดไว้ เครื่องปรุงพื้นฐานจะไม่ถูกติ๊กให้อัตโนมัติ';
+        block.appendChild(hint);
+      } else {
+        const heading = document.createElement('h3');
+        heading.className = 'category-title';
+        heading.textContent = CATEGORY_LABELS[catSlug] || catSlug;
+        block.appendChild(heading);
+      }
 
       const grid = document.createElement('div');
       grid.className = 'emoji-grid';
@@ -1092,7 +1150,10 @@
 
   function syncCookingFilterPills() {
     $$('#filter-appliance .filter-pill').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.appliance === state.appliance);
+      const slug = btn.dataset.appliance || '';
+      const isActive = slug !== '' && state.appliances.has(slug);
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     $$('#filter-spice .filter-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.spice === state.spice);
@@ -1121,7 +1182,8 @@
       const hasQuery = state.query.trim().length > 0;
       const hasActiveFilters =
         selectedCount > 0 ||
-        state.appliance !== 'all' ||
+        state.appliances.size > 0 ||
+        state.strictPantry ||
         state.spice !== 'all' ||
         state.maxTime !== 'all' ||
         getActiveAllergies().length > 0;
@@ -1326,13 +1388,26 @@
       });
     }
 
-    if (state.appliance !== 'all') {
+    Array.from(state.appliances).forEach((applianceSlug) => {
       chips.push({
-        label: APPLIANCE_LABELS[state.appliance] || state.appliance,
+        label: APPLIANCE_LABELS[applianceSlug] || applianceSlug,
         neutral: true,
         onRemove: () => {
-          state.appliance = 'all';
+          state.appliances.delete(applianceSlug);
           syncCookingFilterPills();
+          renderResultsActiveFilters();
+          loadRecipes();
+        },
+      });
+    });
+
+    if (state.strictPantry) {
+      chips.push({
+        label: '🧂 ไม่มีเครื่องปรุงติดครัว',
+        strictPantry: true,
+        onRemove: () => {
+          state.strictPantry = false;
+          syncStrictPantryToggle();
           renderResultsActiveFilters();
           loadRecipes();
         },
@@ -1384,6 +1459,10 @@
         btn.setAttribute('aria-label', `จัดการตัวกรองอาหารที่แพ้ ${chip.label} ในตั้งค่าโปรไฟล์`);
         btn.title = 'แตะเพื่อแก้ไขในตั้งค่าโปรไฟล์';
         btn.textContent = `🚫 ${chip.label}`;
+      } else if (chip.strictPantry) {
+        btn.className = 'active-chip strict-pantry';
+        btn.setAttribute('aria-label', 'ปิดโหมดไม่มีเครื่องปรุงติดครัว');
+        btn.textContent = `${chip.label} ×`;
       } else {
         btn.className = 'active-chip' + (chip.neutral ? ' neutral' : '');
         btn.setAttribute('aria-label', `ลบตัวกรอง ${chip.label}`);
@@ -1546,9 +1625,8 @@
     switchView('detail');
   }
 
-  function isIngredientOwned(ing) {
-    if (Number(ing.is_pantry_staple || 0) === 1) return true;
-    if (state.selectedKeys.size === 0) return true;
+  function isIngredientExplicitlySelected(ing) {
+    if (state.selectedKeys.size === 0) return false;
     if (ing.id !== undefined && ing.id !== null && state.selectedKeys.has(String(ing.id))) return true;
     if (ing.slug && state.selectedKeys.has(String(ing.slug))) return true;
     for (const key of state.selectedKeys) {
@@ -1558,6 +1636,18 @@
       if (ing.slug && item.slug === String(ing.slug)) return true;
     }
     return false;
+  }
+
+  function isIngredientOwned(ing) {
+    const isStaple = Number(ing.is_pantry_staple || 0) === 1;
+    if (isStaple) {
+      if (state.strictPantry) {
+        return isIngredientExplicitlySelected(ing);
+      }
+      return true;
+    }
+    if (state.selectedKeys.size === 0) return true;
+    return isIngredientExplicitlySelected(ing);
   }
 
   function renderRecipeDetail() {
@@ -1576,9 +1666,12 @@
     let matchedRequiredCount = 0;
 
     const ingsHtml = ingredients.map((ing) => {
+      const isStaple = Number(ing.is_pantry_staple || 0) === 1;
+      const isExplicitlySelected = isIngredientExplicitlySelected(ing);
       const have = isIngredientOwned(ing);
+      const isAutoPantry = !state.strictPantry && isStaple && !isExplicitlySelected;
       if (have) haveCount += 1;
-      const isRequired = Number(ing.is_optional || 0) === 0 && Number(ing.is_pantry_staple || 0) === 0;
+      const isRequired = Number(ing.is_optional || 0) === 0 && (state.strictPantry || !isStaple);
       if (isRequired) {
         requiredCount += 1;
         if (have) matchedRequiredCount += 1;
@@ -1598,7 +1691,7 @@
           <div class="ingredient-main">
             <span class="ing-check ${have ? 'have' : 'missing'}" aria-label="${have ? 'มีแล้ว' : 'ขาด'}">${have ? '✓' : '!'}</span>
             <img class="ing-emoji" src="${escapeHtml(iconPath)}" alt="${escapeHtml(ing.name_th)}" loading="eager" decoding="async" />
-            <span class="ing-name">${escapeHtml(ing.name_th)}</span>
+            <span class="ing-name">${escapeHtml(ing.name_th)}${isAutoPantry ? ' <span class="ing-pantry-hint">(ติดครัว)</span>' : ''}</span>
             ${have ? '' : '<span class="ing-missing-tag">ขาด</span>'}
             <span class="ing-qty">${escapeHtml(amount)}</span>
           </div>
@@ -1776,6 +1869,223 @@
     return card;
   }
 
+  function renderProfileAuthCard() {
+    const card = $('#profile-auth-card');
+    if (!card) return;
+
+    const isOffline = state.staticMode || !state.dbConnected;
+    const isSignedIn = Boolean(state.authenticated && state.authUser && !isOffline);
+    const feedbackHtml = state.authFeedback
+      ? `<p class="auth-card-feedback" role="status">${escapeHtml(state.authFeedback)}</p>`
+      : '';
+
+    if (isSignedIn) {
+      const email = String(state.authUser.email || state.profile.email || '').trim();
+      card.innerHTML = `
+        <div class="auth-card-signed-in">
+          <div class="auth-email-group">
+            <span class="auth-email-pill" title="${escapeHtml(email)}">
+              <span class="auth-email-pill-dot" aria-hidden="true"></span>
+              <span class="auth-email-text">${escapeHtml(email || 'สมาชิกเข้าสู่ระบบแล้ว')}</span>
+            </span>
+          </div>
+          <button type="button" id="btn-auth-logout" class="btn-auth-logout">ออกจากระบบ</button>
+        </div>
+        ${feedbackHtml}
+      `;
+
+      const logoutBtn = $('#btn-auth-logout', card);
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', handleLogout);
+      }
+      return;
+    }
+
+    card.innerHTML = `
+      <p class="auth-card-guest-copy">เข้าสู่ระบบเพื่อซิงก์สูตรโปรดและประวัติข้ามเครื่อง</p>
+      <div class="auth-card-actions">
+        <button type="button" class="btn-auth-soft-green" data-auth-open="login">เข้าสู่ระบบ</button>
+        <button type="button" class="btn-auth-outline" data-auth-open="register">สมัครสมาชิก</button>
+      </div>
+      ${isOffline ? `<div class="auth-offline-notice">${escapeHtml(OFFLINE_AUTH_NOTICE)}</div>` : ''}
+      ${feedbackHtml}
+    `;
+
+    $$('[data-auth-open]', card).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openAuthModal(btn.dataset.authOpen === 'register' ? 'register' : 'login');
+      });
+    });
+  }
+
+  function openAuthModal(mode = 'login', preservedEmail = '') {
+    const activeMode = mode === 'register' ? 'register' : 'login';
+    state.authMode = activeMode;
+    const isRegister = activeMode === 'register';
+    const isOffline = state.staticMode || !state.dbConnected;
+
+    openModal(`
+      <div class="auth-modal">
+        <div class="auth-modal-head">
+          <div class="modal-icon-circle green" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.5" r="3.8" />
+              <path d="M5 19.5C6.2 15.6 8.8 14 12 14C15.2 14 17.8 15.6 19 19.5" />
+            </svg>
+          </div>
+          <h3 class="modal-title">${isRegister ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ'}</h3>
+          <p class="auth-modal-sub">ซิงก์สูตรที่บันทึก ประวัติการทำ และความชอบส่วนตัวข้ามอุปกรณ์</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="สลับโหมดบัญชีสมาชิก">
+          <button type="button" class="auth-tab ${!isRegister ? 'active' : ''}" data-auth-tab="login" role="tab" aria-selected="${!isRegister ? 'true' : 'false'}">เข้าสู่ระบบ</button>
+          <button type="button" class="auth-tab ${isRegister ? 'active' : ''}" data-auth-tab="register" role="tab" aria-selected="${isRegister ? 'true' : 'false'}">สมัครสมาชิก</button>
+        </div>
+
+        ${isOffline ? `<div class="auth-offline-notice">${escapeHtml(OFFLINE_AUTH_NOTICE)}</div>` : ''}
+
+        <form id="auth-modal-form" class="auth-form" novalidate>
+          ${isRegister ? `
+            <label class="form-field">
+              <span class="field-label">ชื่อแสดงผล</span>
+              <input type="text" id="auth-display-name" class="field-input" maxlength="120" autocomplete="name" placeholder="เช่น คุณมินนี่ · เชฟประจำบ้าน" />
+            </label>
+          ` : ''}
+
+          <label class="form-field">
+            <span class="field-label">อีเมล</span>
+            <input type="email" id="auth-email" class="field-input" maxlength="190" autocomplete="email" placeholder="name@example.com" value="${escapeHtml(preservedEmail)}" />
+          </label>
+
+          <label class="form-field">
+            <span class="field-label">รหัสผ่าน</span>
+            <input type="password" id="auth-password" class="field-input" minlength="6" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="อย่างน้อย 6 ตัวอักษร" />
+          </label>
+
+          <div id="auth-form-error" class="auth-error-box" role="alert" hidden></div>
+
+          <button type="submit" id="btn-auth-submit" class="btn-cta-green" ${isOffline ? 'disabled' : ''}>
+            ${isRegister ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ'}
+          </button>
+        </form>
+      </div>
+    `);
+
+    const modalBody = $('#app-modal-body');
+    if (!modalBody) return;
+
+    $$('[data-auth-tab]', modalBody).forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        const nextMode = tabBtn.dataset.authTab === 'register' ? 'register' : 'login';
+        if (nextMode === state.authMode) return;
+        const currentEmail = ($('#auth-email', modalBody)?.value || '').trim();
+        openAuthModal(nextMode, currentEmail);
+      });
+    });
+
+    const form = $('#auth-modal-form', modalBody);
+    if (form) {
+      form.addEventListener('submit', handleAuthSubmit);
+    }
+  }
+
+  async function handleAuthSubmit(e) {
+    e.preventDefault();
+    const modalBody = $('#app-modal-body');
+    if (!modalBody) return;
+
+    const mode = state.authMode === 'register' ? 'register' : 'login';
+    const isRegister = mode === 'register';
+    const errorBox = $('#auth-form-error', modalBody);
+    const submitBtn = $('#btn-auth-submit', modalBody);
+
+    const setError = (msg) => {
+      if (!errorBox) return;
+      errorBox.textContent = msg;
+      errorBox.hidden = !msg;
+    };
+
+    setError('');
+
+    if (state.staticMode || !state.dbConnected) {
+      setError(OFFLINE_AUTH_NOTICE);
+      return;
+    }
+
+    const displayName = isRegister ? ($('#auth-display-name', modalBody)?.value || '').trim() : '';
+    const email = ($('#auth-email', modalBody)?.value || '').trim().toLowerCase();
+    const password = $('#auth-password', modalBody)?.value || '';
+
+    if (isRegister && !displayName) {
+      setError('กรุณาระบุชื่อแสดงผล');
+      return;
+    }
+    if (isRegister && displayName.length > 120) {
+      setError('ชื่อแสดงผลต้องไม่เกิน 120 ตัวอักษร');
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('กรุณาระบุอีเมลให้ถูกต้อง');
+      return;
+    }
+    if (password.length < 6) {
+      setError('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');
+      return;
+    }
+
+    const originalLabel = isRegister ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = isRegister ? 'กำลังสมัครสมาชิก...' : 'กำลังเข้าสู่ระบบ...';
+    }
+
+    const payload = isRegister
+      ? { action: 'register', display_name: displayName, email, password }
+      : { action: 'login', email, password };
+
+    const res = await apiPost('./api/auth.php', payload);
+
+    if (!res || res.static_mode || res.db_connected === false) {
+      state.dbConnected = false;
+      renderProfileAuthCard();
+      openAuthModal(mode, email);
+      return;
+    }
+
+    if (!res.ok || !res.authenticated) {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+      setError(res.error || res.message || 'ไม่สามารถดำเนินการได้ กรุณาตรวจสอบข้อมูลอีกครั้ง');
+      return;
+    }
+
+    state.dbConnected = true;
+    state.authenticated = true;
+    state.authUser = res.user || { email, display_name: displayName || state.profile.display_name };
+    state.authFeedback = isRegister
+      ? 'สมัครสมาชิกเรียบร้อยแล้ว · ซิงก์ข้อมูลบัญชีของคุณแล้ว'
+      : 'เข้าสู่ระบบเรียบร้อยแล้ว · ซิงก์ข้อมูลจากบัญชีของคุณแล้ว';
+
+    closeModal();
+    await loadProfile(false);
+    await loadRecipes();
+  }
+
+  async function handleLogout() {
+    if (state.dbConnected && !state.staticMode) {
+      await apiPost('./api/auth.php', { action: 'logout' });
+    }
+    state.authenticated = false;
+    state.authUser = null;
+    state.authFeedback = 'ออกจากระบบแล้ว · ใช้งานต่อในโหมดบุคคลทั่วไปได้ทันที';
+    state.lastRandomRecipeId = null;
+
+    await loadProfile(false);
+    await loadRecipes();
+  }
+
   function renderProfileView() {
     const nameEl = $('#profile-display-name');
     const savedPill = $('#profile-saved-pill');
@@ -1786,6 +2096,8 @@
     if (savedPill) savedPill.textContent = `บันทึก ${state.savedRecipes.length} สูตร`;
     if (historyPill) historyPill.textContent = `เคยทำแล้ว ${state.cookingHistory.length} เมนู`;
     if (summaryEl) summaryEl.textContent = buildSettingsSummaryText(state.profile);
+
+    renderProfileAuthCard();
 
     // Saved list
     const savedBox = $('#profile-saved-list');
@@ -1905,7 +2217,25 @@
     }
   }
 
-  async function loadProfile() {
+  async function loadAuthSession() {
+    if (!state.dbConnected || state.staticMode) {
+      state.authenticated = false;
+      state.authUser = null;
+      return;
+    }
+
+    const data = await apiGet('./api/auth.php?action=me');
+    if (data && !data.static_mode && data.db_connected) {
+      state.authenticated = Boolean(data.authenticated && data.user);
+      state.authUser = state.authenticated ? data.user : null;
+    } else if (data && data.db_connected === false) {
+      state.dbConnected = false;
+      state.authenticated = false;
+      state.authUser = null;
+    }
+  }
+
+  async function loadProfile(_preserveFilters = false) {
     const localProfile = readLocalProfile();
     let loadedFromDb = false;
 
@@ -1916,6 +2246,10 @@
         state.dbConnected = true;
         loadedFromDb = true;
 
+        if (typeof data.authenticated === 'boolean') {
+          state.authenticated = data.authenticated;
+        }
+
         if (data.profile) {
           state.profile = {
             ...DEFAULT_PROFILE,
@@ -1923,7 +2257,19 @@
             allergies: Array.isArray(data.profile.allergies) ? data.profile.allergies : [],
             appliances: Array.isArray(data.profile.appliances) ? data.profile.appliances : [],
           };
-          writeLocalProfile(state.profile);
+          if (state.authenticated) {
+            const email = data.email || data.profile.email || (state.authUser && state.authUser.email) || '';
+            state.authUser = {
+              ...(state.authUser || {}),
+              ...state.profile,
+              email,
+            };
+          } else {
+            state.authUser = null;
+            writeLocalProfile(state.profile);
+          }
+        } else if (!state.authenticated) {
+          state.authUser = null;
         }
 
         state.savedRecipes = Array.isArray(data.saved_recipes) ? data.saved_recipes : [];
@@ -1934,9 +2280,9 @@
     }
 
     if (!loadedFromDb) {
-      if (localProfile) {
-        state.profile = localProfile;
-      }
+      state.authenticated = false;
+      state.authUser = null;
+      state.profile = localProfile || { ...DEFAULT_PROFILE };
       const dataset = await loadStaticDataset();
       const hydrated = hydrateLocalSavedAndHistory(dataset);
       state.savedRecipes = hydrated.savedRecipes;
@@ -2142,7 +2488,8 @@
     const hasFridgeOrFilters =
       state.selectedKeys.size > 0 ||
       state.spice !== 'all' ||
-      state.appliance !== 'all' ||
+      state.appliances.size > 0 ||
+      state.strictPantry ||
       state.maxTime !== 'all' ||
       state.query.trim() !== '';
 
@@ -2284,8 +2631,13 @@
 
     $$('#filter-appliance .filter-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const val = btn.dataset.appliance || 'all';
-        state.appliance = state.appliance === val ? 'all' : val;
+        const val = btn.dataset.appliance || '';
+        if (!val || val === 'all') return;
+        if (state.appliances.has(val)) {
+          state.appliances.delete(val);
+        } else {
+          state.appliances.add(val);
+        }
         syncCookingFilterPills();
         renderResultsActiveFilters();
         loadRecipes();
@@ -2407,7 +2759,8 @@
         };
 
         let nextProfile = {
-          id: 1,
+          id: state.profile.id || 1,
+          email: state.profile.email || (state.authUser && state.authUser.email) || undefined,
           display_name: displayName,
           default_spice: defaultSpice,
           allergies,
@@ -2435,8 +2788,15 @@
         }
 
         state.profile = nextProfile;
+        if (state.authenticated && state.authUser) {
+          state.authUser = {
+            ...state.authUser,
+            display_name: nextProfile.display_name,
+          };
+        } else {
+          writeLocalProfile(nextProfile);
+        }
         state.lastRandomRecipeId = null;
-        writeLocalProfile(nextProfile);
         syncSettingsFormFromProfile();
         renderProfileView();
         renderResultsActiveFilters();
@@ -2490,7 +2850,8 @@
     syncCookingFilterPills();
     syncSortBar();
     await loadIngredients();
-    await loadProfile();
+    await loadAuthSession();
+    await loadProfile(false);
     await loadRecipes();
   }
 

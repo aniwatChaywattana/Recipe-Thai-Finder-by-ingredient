@@ -14,6 +14,9 @@ if (!$pdo) {
         'recipe' => null,
         'excluded_by_allergy_count' => 0,
         'filters' => [
+            'appliance' => $params['appliance'],
+            'appliances' => $params['appliances'],
+            'strict_pantry' => $params['strict_pantry'],
             'max_time' => $params['max_time'] ?? 'all',
             'sort' => $params['sort'],
             'allergies' => $params['allergies'],
@@ -67,6 +70,9 @@ try {
         'near_matches' => $result['near_matches'],
         'excluded_by_allergy_count' => $result['excluded_by_allergy_count'],
         'filters' => [
+            'appliance' => $params['appliance'],
+            'appliances' => $params['appliances'],
+            'strict_pantry' => $params['strict_pantry'],
             'max_time' => $params['max_time'] ?? 'all',
             'sort' => $params['sort'],
             'allergies' => $params['allergies'],

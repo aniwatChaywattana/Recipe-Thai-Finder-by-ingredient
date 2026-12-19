@@ -5,6 +5,14 @@ require_once __DIR__ . '/recipe_matcher.php';
 $pdo = get_db();
 $params = parse_recipe_search_params($_GET);
 
+$filtersPayload = [
+    'appliance' => $params['appliance'],
+    'appliances' => $params['appliances'],
+    'strict_pantry' => $params['strict_pantry'],
+    'max_time' => $params['max_time'] ?? 'all',
+    'allergies' => $params['allergies'],
+];
+
 if (!$pdo) {
     json_response([
         'ok' => true,
@@ -12,6 +20,7 @@ if (!$pdo) {
         'recipe' => null,
         'match_tier' => null,
         'pool_size' => 0,
+        'filters' => $filtersPayload,
         'message' => 'ยังไม่เชื่อมต่อ MySQL หรือยังไม่มีเมนูอาหารในฐานข้อมูล',
     ]);
 }
@@ -27,6 +36,7 @@ try {
             'match_tier' => $picked['match_tier'],
             'pool_size' => 0,
             'excluded_by_allergy_count' => $picked['excluded_by_allergy_count'],
+            'filters' => $filtersPayload,
             'message' => 'ยังไม่มีสูตรอาหารในฐานข้อมูลที่ตรงเงื่อนไขสำหรับสุ่ม',
         ]);
     }
@@ -38,6 +48,7 @@ try {
         'match_tier' => $picked['match_tier'],
         'pool_size' => $picked['pool_size'],
         'excluded_by_allergy_count' => $picked['excluded_by_allergy_count'],
+        'filters' => $filtersPayload,
     ]);
 } catch (Throwable $e) {
     json_response([

@@ -93,6 +93,59 @@ function resolve_excluded_allergen_slugs(array $allergies): array
     return array_keys($slugs);
 }
 
+function get_allowed_appliances(): array
+{
+    return ['pan', 'pot', 'airfryer', 'microwave', 'mortar'];
+}
+
+function parse_appliance_list($raw): array
+{
+    if (is_array($raw)) {
+        $tokens = $raw;
+    } else {
+        $str = trim((string) $raw);
+        if ($str === '') {
+            return [];
+        }
+        $tokens = explode(',', $str);
+    }
+
+    $allowed = array_flip(get_allowed_appliances());
+    $result = [];
+    $seen = [];
+
+    foreach ($tokens as $item) {
+        if (!is_scalar($item)) {
+            continue;
+        }
+        $slug = strtolower(trim((string) $item));
+        if ($slug === '') {
+            continue;
+        }
+        if ($slug === 'all') {
+            return [];
+        }
+        if (isset($allowed[$slug]) && !isset($seen[$slug])) {
+            $seen[$slug] = true;
+            $result[] = $slug;
+        }
+    }
+
+    return $result;
+}
+
+function parse_bool_flag($raw): bool
+{
+    if (is_bool($raw)) {
+        return $raw;
+    }
+    if (is_int($raw)) {
+        return $raw === 1;
+    }
+    $val = strtolower(trim((string) $raw));
+    return in_array($val, ['1', 'true', 'yes', 'on'], true);
+}
+
 function parse_recipe_search_params(array $query): array
 {
     $maxTimeRaw = trim((string) ($query['max_time'] ?? 'all'));
@@ -128,6 +181,10 @@ function parse_recipe_search_params(array $query): array
         $selectedSlugs = array_values(array_unique($selectedSlugs));
     }
 
+    $appliances = parse_appliance_list($query['appliance'] ?? ($query['appliances'] ?? 'all'));
+    $applianceString = count($appliances) > 0 ? implode(',', $appliances) : 'all';
+    $strictPantry = parse_bool_flag($query['strict_pantry'] ?? false);
+
     $allergies = parse_allergy_list($query['allergies'] ?? '');
     $excludedSlugs = resolve_excluded_allergen_slugs($allergies);
 
@@ -141,7 +198,9 @@ function parse_recipe_search_params(array $query): array
         'selected_slugs' => $selectedSlugs,
         'has_selected_ingredients' => (count($selectedIds) > 0 || count($selectedSlugs) > 0),
         'spice' => trim((string) ($query['spice'] ?? 'all')),
-        'appliance' => trim((string) ($query['appliance'] ?? 'all')),
+        'appliance' => $applianceString,
+        'appliances' => $appliances,
+        'strict_pantry' => $strictPantry,
         'max_time' => $maxTimeMinutes,
         'q' => trim((string) ($query['q'] ?? '')),
         'sort' => $sort,
@@ -265,6 +324,7 @@ function match_recipes_in_memory(array $recipeRows, array $ingredientsByRecipeId
     $selectedIds = $params['selected_ids'] ?? [];
     $selectedSlugs = $params['selected_slugs'] ?? [];
     $hasSelectedIngredients = (bool) ($params['has_selected_ingredients'] ?? false);
+    $strictPantry = (bool) ($params['strict_pantry'] ?? false);
     $sort = (string) ($params['sort'] ?? 'match');
     $excludedSlugs = $params['excluded_allergen_slugs'] ?? [];
     $excludedSlugLookup = count($excludedSlugs) > 0 ? array_fill_keys($excludedSlugs, true) : [];
@@ -285,11 +345,19 @@ function match_recipes_in_memory(array $recipeRows, array $ingredientsByRecipeId
             continue;
         }
 
-        // Pantry staples (is_pantry_staple = 1) and optional ingredients do not count as missing
-        $required = array_values(array_filter(
-            $ings,
-            static fn (array $item): bool => ((int) ($item['is_optional'] ?? 0) === 0) && ((int) ($item['is_pantry_staple'] ?? 0) === 0)
-        ));
+        if ($strictPantry) {
+            // Strict pantry mode: pantry staples (is_pantry_staple = 1, is_optional = 0) count as required
+            $required = array_values(array_filter(
+                $ings,
+                static fn (array $item): bool => ((int) ($item['is_optional'] ?? 0) === 0)
+            ));
+        } else {
+            // Default mode: pantry staples (is_pantry_staple = 1) and optional ingredients do not count as missing
+            $required = array_values(array_filter(
+                $ings,
+                static fn (array $item): bool => ((int) ($item['is_optional'] ?? 0) === 0) && ((int) ($item['is_pantry_staple'] ?? 0) === 0)
+            ));
+        }
 
         if (count($required) === 0) {
             $required = $ings;
@@ -368,7 +436,7 @@ function fetch_filtered_recipe_rows(PDO $pdo, array $params): array
     $bind = [];
 
     $spice = (string) ($params['spice'] ?? 'all');
-    $appliance = (string) ($params['appliance'] ?? 'all');
+    $appliances = parse_appliance_list($params['appliances'] ?? ($params['appliance'] ?? 'all'));
     $maxTime = $params['max_time'] ?? null;
     $query = (string) ($params['q'] ?? '');
 
@@ -376,9 +444,12 @@ function fetch_filtered_recipe_rows(PDO $pdo, array $params): array
         $sql .= ' AND spice_level = ?';
         $bind[] = $spice;
     }
-    if ($appliance !== '' && $appliance !== 'all') {
-        $sql .= ' AND appliance = ?';
-        $bind[] = $appliance;
+    if (count($appliances) > 0) {
+        $placeholders = implode(', ', array_fill(0, count($appliances), '?'));
+        $sql .= " AND appliance IN ($placeholders)";
+        foreach ($appliances as $appSlug) {
+            $bind[] = $appSlug;
+        }
     }
     if ($maxTime !== null) {
         $sql .= ' AND prep_minutes <= ?';
@@ -457,8 +528,9 @@ function pick_smart_random_recipe(PDO $pdo, array $params): array
         $matchTier = 'near';
         $excludedCount = $search['excluded_by_allergy_count'];
     } else {
+        $appliances = parse_appliance_list($params['appliances'] ?? ($params['appliance'] ?? 'all'));
         $hasSqlFilters = (($params['spice'] ?? 'all') !== '' && ($params['spice'] ?? 'all') !== 'all')
-            || (($params['appliance'] ?? 'all') !== '' && ($params['appliance'] ?? 'all') !== 'all')
+            || (count($appliances) > 0)
             || (($params['max_time'] ?? null) !== null)
             || (($params['q'] ?? '') !== '');
 
@@ -466,6 +538,7 @@ function pick_smart_random_recipe(PDO $pdo, array $params): array
             $relaxedParams = $params;
             $relaxedParams['spice'] = 'all';
             $relaxedParams['appliance'] = 'all';
+            $relaxedParams['appliances'] = [];
             $relaxedParams['max_time'] = null;
             $relaxedParams['q'] = '';
             $fallback = search_recipes($pdo, $relaxedParams);
