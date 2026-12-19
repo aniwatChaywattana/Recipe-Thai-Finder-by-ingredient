@@ -11,6 +11,9 @@
     "squid": "assets/icons-3d/squid.png",
     "canned_fish": "assets/icons-3d/canned_fish.png",
     "pork_sausage": "assets/icons-3d/pork_sausage.png",
+    "bacon": "assets/icons-3d/bacon.png",
+    "naem": "assets/icons-3d/naem.png",
+    "crab_stick": "assets/icons-3d/crab_stick.png",
     "basil": "assets/icons-3d/basil.png",
     "garlic": "assets/icons-3d/garlic.png",
     "chili": "assets/icons-3d/chili.png",
@@ -29,6 +32,7 @@
     "baby_corn": "assets/icons-3d/baby_corn.png",
     "papaya": "assets/icons-3d/papaya.png",
     "kaffir_lime": "assets/icons-3d/kaffir_lime.png",
+    "ivy_gourd": "assets/icons-3d/ivy_gourd.png",
     "egg": "assets/icons-3d/egg.png",
     "tofu": "assets/icons-3d/tofu.png",
     "noodles": "assets/icons-3d/noodles.png",
@@ -43,6 +47,8 @@
     "lemongrass": "assets/icons-3d/lemongrass.png",
     "chili_paste": "assets/icons-3d/chili_paste.png",
     "tamarind": "assets/icons-3d/tamarind.png",
-    "peanut": "assets/icons-3d/peanut.png"
+    "peanut": "assets/icons-3d/peanut.png",
+    "butter": "assets/icons-3d/butter.png",
+    "milk": "assets/icons-3d/milk.png"
   }
 }

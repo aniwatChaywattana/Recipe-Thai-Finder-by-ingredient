@@ -47,9 +47,9 @@
     all: 'ไม่จำกัด',
   };
 
-  // Fallback catalog of all 42 Figma Mobile Lite 3D icons in exact category order (meat 9 / veg 18 / egg_tofu 5 / pantry 10)
+  // Fallback catalog of all 48 Figma Mobile Lite 3D icons in exact category order (meat 12 / veg 19 / egg_tofu 5 / pantry 12)
   const FALLBACK_ICONS_READY = [
-    // meat (9)
+    // meat (12)
     { id: 1, slug: 'minced_pork', thai_name: 'หมูสับ / เนื้อหมู', category_slug: 'meat', icon_path: 'assets/icons-3d/minced_pork.png', is_pantry_staple: 0 },
     { id: 2, slug: 'pork_belly', thai_name: 'หมูสามชั้น / หมูกรอบ', category_slug: 'meat', icon_path: 'assets/icons-3d/pork_belly.png', is_pantry_staple: 0 },
     { id: 3, slug: 'chicken', thai_name: 'เนื้อไก่', category_slug: 'meat', icon_path: 'assets/icons-3d/chicken.png', is_pantry_staple: 0 },
@@ -59,7 +59,10 @@
     { id: 7, slug: 'squid', thai_name: 'ปลาหมึก', category_slug: 'meat', icon_path: 'assets/icons-3d/squid.png', is_pantry_staple: 0 },
     { id: 8, slug: 'canned_fish', thai_name: 'ปลากระป๋อง', category_slug: 'meat', icon_path: 'assets/icons-3d/canned_fish.png', is_pantry_staple: 0 },
     { id: 9, slug: 'pork_sausage', thai_name: 'หมูยอ / กุนเชียง / ไส้กรอก', category_slug: 'meat', icon_path: 'assets/icons-3d/pork_sausage.png', is_pantry_staple: 0 },
-    // veg (18)
+    { id: 43, slug: 'bacon', thai_name: 'เบคอน', category_slug: 'meat', icon_path: 'assets/icons-3d/bacon.png', is_pantry_staple: 0 },
+    { id: 44, slug: 'naem', thai_name: 'แหนม', category_slug: 'meat', icon_path: 'assets/icons-3d/naem.png', is_pantry_staple: 0 },
+    { id: 45, slug: 'crab_stick', thai_name: 'ปูอัด', category_slug: 'meat', icon_path: 'assets/icons-3d/crab_stick.png', is_pantry_staple: 0 },
+    // veg (19)
     { id: 10, slug: 'basil', thai_name: 'ใบกะเพรา / โหระพา', category_slug: 'veg', icon_path: 'assets/icons-3d/basil.png', is_pantry_staple: 0 },
     { id: 11, slug: 'garlic', thai_name: 'กระเทียม', category_slug: 'veg', icon_path: 'assets/icons-3d/garlic.png', is_pantry_staple: 0 },
     { id: 12, slug: 'chili', thai_name: 'พริกขี้หนู / พริกชี้ฟ้า', category_slug: 'veg', icon_path: 'assets/icons-3d/chili.png', is_pantry_staple: 0 },
@@ -78,13 +81,14 @@
     { id: 25, slug: 'baby_corn', thai_name: 'ข้าวโพดอ่อน', category_slug: 'veg', icon_path: 'assets/icons-3d/baby_corn.png', is_pantry_staple: 0 },
     { id: 26, slug: 'papaya', thai_name: 'มะละกอดิบ', category_slug: 'veg', icon_path: 'assets/icons-3d/papaya.png', is_pantry_staple: 0 },
     { id: 27, slug: 'kaffir_lime', thai_name: 'ใบมะกรูด', category_slug: 'veg', icon_path: 'assets/icons-3d/kaffir_lime.png', is_pantry_staple: 0 },
+    { id: 46, slug: 'ivy_gourd', thai_name: 'ใบตำลึง', category_slug: 'veg', icon_path: 'assets/icons-3d/ivy_gourd.png', is_pantry_staple: 0 },
     // egg_tofu (5)
     { id: 28, slug: 'egg', thai_name: 'ไข่ไก่ / ไข่เป็ด / ไข่เค็ม', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/egg.png', is_pantry_staple: 0 },
     { id: 29, slug: 'tofu', thai_name: 'เต้าหู้', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/tofu.png', is_pantry_staple: 0 },
     { id: 30, slug: 'noodles', thai_name: 'เส้นใหญ่ / วุ้นเส้น / เส้นเล็ก', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/noodles.png', is_pantry_staple: 0 },
     { id: 31, slug: 'cooked_rice', thai_name: 'ข้าวสวย', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/cooked_rice.png', is_pantry_staple: 0 },
     { id: 32, slug: 'instant_noodles', thai_name: 'บะหมี่กึ่งสำเร็จรูป / มาม่า', category_slug: 'egg_tofu', icon_path: 'assets/icons-3d/instant_noodles.png', is_pantry_staple: 0 },
-    // pantry (10)
+    // pantry (12)
     { id: 33, slug: 'fish_sauce', thai_name: 'น้ำปลา', category_slug: 'pantry', icon_path: 'assets/icons-3d/fish_sauce.png', is_pantry_staple: 1 },
     { id: 34, slug: 'curry_paste', thai_name: 'พริกแกง', category_slug: 'pantry', icon_path: 'assets/icons-3d/curry_paste.png', is_pantry_staple: 0 },
     { id: 35, slug: 'coconut_milk', thai_name: 'กะทิ', category_slug: 'pantry', icon_path: 'assets/icons-3d/coconut_milk.png', is_pantry_staple: 0 },
@@ -95,6 +99,8 @@
     { id: 40, slug: 'chili_paste', thai_name: 'น้ำพริกเผา / กะปิ', category_slug: 'pantry', icon_path: 'assets/icons-3d/chili_paste.png', is_pantry_staple: 0 },
     { id: 41, slug: 'tamarind', thai_name: 'น้ำมะขามเปียก', category_slug: 'pantry', icon_path: 'assets/icons-3d/tamarind.png', is_pantry_staple: 1 },
     { id: 42, slug: 'peanut', thai_name: 'ถั่วลิสงคั่ว / ข้าวคั่ว', category_slug: 'pantry', icon_path: 'assets/icons-3d/peanut.png', is_pantry_staple: 0 },
+    { id: 47, slug: 'butter', thai_name: 'เนยสด', category_slug: 'pantry', icon_path: 'assets/icons-3d/butter.png', is_pantry_staple: 0 },
+    { id: 48, slug: 'milk', thai_name: 'นมสด', category_slug: 'pantry', icon_path: 'assets/icons-3d/milk.png', is_pantry_staple: 0 },
   ];
 
   const DEFAULT_PREVIEW_SLUGS = ['minced_pork', 'basil', 'egg', 'chili'];
@@ -662,7 +668,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Catalog Normalization (MySQL ingredients OR 42 Ready 3D Emojis)
+  // Catalog Normalization (MySQL ingredients OR 48 Ready 3D Emojis)
   // ---------------------------------------------------------------------------
 
   function buildCatalog(rawIngredients, iconsReady, source = 'db') {
@@ -1021,7 +1027,7 @@
           : 'ยังไม่มีสูตรอาหารในฐานข้อมูล (0 เมนู)';
       const desc = hasQuery || hasActiveFilters
         ? 'ลองเพิ่มวัตถุดิบในตู้เย็น หรือปรับตัวกรองอุปกรณ์/ความเผ็ด/เวลา เพื่อดูเมนูเพิ่มเติมจากคลังสูตรอาหารไทย'
-        : 'คลังวัตถุดิบ 3D ทั้ง 42 ชิ้นพร้อมเลือกใช้งานแล้ว · เมื่อนำเข้าสูตรอาหารลง MySQL เมนูแนะนำจะแสดงที่นี่ทันที';
+        : 'คลังวัตถุดิบ 3D ทั้ง 48 ชิ้นพร้อมเลือกใช้งานแล้ว · เมื่อนำเข้าสูตรอาหารลง MySQL เมนูแนะนำจะแสดงที่นี่ทันที';
 
       slot.innerHTML = `
         <div class="hero-empty-card">
@@ -2013,7 +2019,7 @@
 
     const message = (data && data.message)
       ? data.message
-      : 'ยังไม่มีสูตรอาหารสำหรับสุ่มในขณะนี้ สามารถเลือกวัตถุดิบ 3D ทั้ง 42 ชิ้นในหน้าตู้เย็นฉันได้ทันที';
+      : 'ยังไม่มีสูตรอาหารสำหรับสุ่มในขณะนี้ สามารถเลือกวัตถุดิบ 3D ทั้ง 48 ชิ้นในหน้าตู้เย็นฉันได้ทันที';
 
     openModal(`
       <div class="modal-icon-circle" aria-hidden="true">
@@ -2045,7 +2051,7 @@
         </svg>
       </div>
       <h3 class="modal-title">สแกนตู้เย็นด้วยกล้อง</h3>
-      <p class="modal-desc">ฟีเจอร์สแกนวัตถุดิบจากภาพถ่ายเตรียมโครงสร้างไว้พร้อมเชื่อมต่อโมดูล AI ในเวอร์ชันถัดไป ระหว่างนี้สามารถแตะเลือกอีโมจิวัตถุดิบ 3D ทั้ง 42 ชิ้นได้ทันที</p>
+      <p class="modal-desc">ฟีเจอร์สแกนวัตถุดิบจากภาพถ่ายเตรียมโครงสร้างไว้พร้อมเชื่อมต่อโมดูล AI ในเวอร์ชันถัดไป ระหว่างนี้สามารถแตะเลือกอีโมจิวัตถุดิบ 3D ทั้ง 48 ชิ้นได้ทันที</p>
       <div class="modal-actions">
         <button type="button" class="btn-secondary-pill" data-action="close-modal">ปิด</button>
         <button type="button" class="btn-cta-green" data-action="modal-go-fridge">เลือกวัตถุดิบ 3D</button>
