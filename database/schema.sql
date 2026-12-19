@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS `user_profiles` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `email` VARCHAR(190) DEFAULT NULL,
   `password_hash` VARCHAR(255) DEFAULT NULL,
-  `display_name` VARCHAR(120) NOT NULL DEFAULT 'คุณอนิวัฒน์ · เชฟประจำบ้าน',
+  `display_name` VARCHAR(120) NOT NULL DEFAULT 'เชฟประจำบ้าน',
   `default_spice` ENUM('all', 'none', 'mild', 'medium', 'hot') NOT NULL DEFAULT 'medium',
   `allergies_json` JSON DEFAULT NULL,
   `appliances_json` JSON DEFAULT NULL,
@@ -115,4 +115,4 @@ CREATE TABLE IF NOT EXISTS `cooking_history` (
 
 -- โปรไฟล์เริ่มต้น (ไม่เพิ่มเมนูอาหารและวัตถุดิบ — ตาราง ingredients และ recipes ว่าง 100%)
 INSERT IGNORE INTO `user_profiles` (`id`, `display_name`, `default_spice`, `allergies_json`, `appliances_json`)
-VALUES (1, 'คุณอนิวัฒน์ · เชฟประจำบ้าน', 'medium', '["ไม่ทานเนื้อวัว"]', '["pan", "airfryer"]');
+VALUES (1, 'เชฟประจำบ้าน', 'medium', '["ไม่ทานเนื้อวัว"]', '["pan", "airfryer"]');

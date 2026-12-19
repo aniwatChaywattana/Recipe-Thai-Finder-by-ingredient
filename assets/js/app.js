@@ -126,7 +126,7 @@
 
   const DEFAULT_PROFILE = {
     id: 1,
-    display_name: 'คุณอนิวัฒน์ · เชฟประจำบ้าน',
+    display_name: 'เชฟประจำบ้าน',
     default_spice: 'medium',
     allergies: ['ไม่ทานเนื้อวัว'],
     appliances: ['pan', 'airfryer'],
@@ -346,7 +346,9 @@
       if (!parsed || typeof parsed !== 'object') return null;
       return {
         id: 1,
-        display_name: typeof parsed.display_name === 'string' && parsed.display_name.trim()
+        display_name: typeof parsed.display_name === 'string'
+          && parsed.display_name.trim()
+          && parsed.display_name.trim() !== 'คุณอนิวัฒน์ · เชฟประจำบ้าน'
           ? parsed.display_name.trim()
           : DEFAULT_PROFILE.display_name,
         default_spice: typeof parsed.default_spice === 'string'
