@@ -7197,6 +7197,1629 @@
           "substitute_note": "ใช้ผักชีซอยแทนได้ หรือไม่ใส่ก็ได้"
         }
       ]
+    },
+    {
+      "id": 60,
+      "slug": "pad-kaprao-moo-sab",
+      "title_th": "ผัดกะเพราหมูสับ",
+      "title_en": "Stir-Fried Minced Pork with Holy Basil",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · เมนูตามสั่งอันดับหนึ่งตลอดกาล หมูสับผัดพริกกระเทียมไฟแรงคลุกซอสเข้มข้นและใบกะเพราหอมฟุ้ง กินคู่ข้าวสวยร้อนๆ และไข่ดาวกรอบ",
+      "image_url": "./assets/images/recipes/pad-kaprao-moo-sab.jpg",
+      "prep_minutes": 10,
+      "calories": 480,
+      "spice_level": "hot",
+      "appliance": "pan",
+      "servings": 2,
+      "steps": [
+        "โขลกกระเทียมไทย 10 กลีบกับพริกขี้หนูแดง 8–10 เม็ดพอหยาบ เตรียมไว้ และเด็ดใบกะเพราล้างสะเด็ดน้ำ",
+        "ตั้งกระทะใส่น้ำมันพืช 2 ช้อนโต๊ะไฟกลาง ผัดพริกกระเทียมจนเหลืองหอมฟุ้ง",
+        "ใส่หมูสับ 250 กรัมลงรวนด้วยไฟแรงให้กระจายตัวและสุกทั่ว เติมน้ำเปล่า 2 ช้อนโต๊ะไม่ให้แห้งติดกระทะ",
+        "ปรุงรสด้วยน้ำมันหอย 1½ ช้อนโต๊ะ น้ำปลา 1 ช้อนโต๊ะ ซีอิ๊วขาว 1 ช้อนชา และน้ำตาลทราย 1 ช้อนชา ผัดคลุกเคล้าให้เข้ากัน",
+        "ใส่ใบกะเพรา 1 ถ้วยลงผัดเร็วๆ พอใบสลด ปิดไฟ ตักราดข้าวสวยร้อนๆ โปะไข่ดาวตามชอบ"
+      ],
+      "ingredients": [
+        {
+          "id": 1,
+          "slug": "minced_pork",
+          "name_th": "หมูสับ / เนื้อหมู",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/minced_pork.png",
+          "is_pantry_staple": 0,
+          "amount_text": "หมูสับ 250 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้หมูชิ้น ไก่สับ หรือเนื้อวัวสับแทนได้"
+        },
+        {
+          "id": 10,
+          "slug": "basil",
+          "name_th": "ใบกะเพรา / โหระพา",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/basil.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ใบกะเพราเด็ด 1 ถ้วย",
+          "is_optional": 0,
+          "substitute_note": "ใช้ใบโหระพาหรือใบยี่หร่าแทนได้หากไม่มีใบกะเพรา"
+        },
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมไทยโขลกหยาบ 10 กลีบ",
+          "is_optional": 0,
+          "substitute_note": "ใช้กระเทียมจีนสับหยาบ 4–5 กลีบแทนได้"
+        },
+        {
+          "id": 12,
+          "slug": "chili",
+          "name_th": "พริกขี้หนู / พริกชี้ฟ้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/chili.png",
+          "is_pantry_staple": 0,
+          "amount_text": "พริกขี้หนูแดงโขลก 8–10 เม็ด",
+          "is_optional": 0,
+          "substitute_note": "ปรับลดจำนวนพริกหรือใช้พริกแห้งคั่วแทนได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 36,
+          "slug": "oyster_sauce",
+          "name_th": "น้ำมันหอย / ซีอิ๊ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oyster_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันหอย 1½ ช้อนโต๊ะ และซีอิ๊วขาว 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืช 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทรายหรือน้ำตาลปี๊บ 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 28,
+          "slug": "egg",
+          "name_th": "ไข่ไก่ / ไข่เป็ด / ไข่เค็ม",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/egg.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ไข่ดาวทอดกรอบ 1–2 ฟอง (สำหรับโปะหน้า)",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ก็ได้ หรือใช้ไข่เจียวแทนได้"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "slug": "pad-kaprao-kai",
+      "title_th": "ผัดกะเพราไก่",
+      "title_en": "Stir-Fried Chicken with Holy Basil",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · เนื้อไก่สับหรือหั่นชิ้นผัดพริกขี้หนูกระเทียมไฟแรง หอมกลิ่นใบกะเพราสดและซอสกลมกล่อม อร่อยไวใน 10 นาที",
+      "image_url": "./assets/images/recipes/pad-kaprao-kai.jpg",
+      "prep_minutes": 10,
+      "calories": 420,
+      "spice_level": "hot",
+      "appliance": "pan",
+      "servings": 2,
+      "steps": [
+        "หั่นเนื้ออกไก่หรือสะโพกไก่ 250 กรัมเป็นชิ้นพอคำหรือสับหยาบ และโขลกพริกขี้หนูกับกระเทียมเตรียมไว้",
+        "ตั้งกระทะใส่น้ำมันพืช 2 ช้อนโต๊ะไฟกลาง เจียวพริกกระเทียมโขลกจนหอม",
+        "ใส่เนื้อไก่ลงผัดด้วยไฟแรงจนเนื้อไก่สุกขาวทั่ว เติมน้ำเปล่า 2–3 ช้อนโต๊ะให้พอขลุกขลิก",
+        "ปรุงรสด้วยน้ำมันหอย 1½ ช้อนโต๊ะ น้ำปลา 1 ช้อนโต๊ะ และน้ำตาลทราย 1 ช้อนชา (แต่งสีด้วยซีอิ๊วดำเล็กน้อยได้) ผัดจนซอสเคลือบไก่",
+        "ใส่ใบกะเพรา 1 ถ้วยผัดคลุกเร็วๆ ปิดไฟ ตักราดข้าวสวยร้อนๆ เสิร์ฟพร้อมไข่ดาวตามชอบ"
+      ],
+      "ingredients": [
+        {
+          "id": 3,
+          "slug": "chicken",
+          "name_th": "เนื้อไก่",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/chicken.png",
+          "is_pantry_staple": 0,
+          "amount_text": "เนื้ออกไก่หรือสะโพกไก่หั่นชิ้น/สับ 250 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้หมูสับ หมูชิ้น หรือเต้าหู้แข็งหั่นเต๋าแทนได้"
+        },
+        {
+          "id": 10,
+          "slug": "basil",
+          "name_th": "ใบกะเพรา / โหระพา",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/basil.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ใบกะเพราเด็ด 1 ถ้วย",
+          "is_optional": 0,
+          "substitute_note": "ใช้ใบโหระพาแทนได้หากไม่มีใบกะเพรา"
+        },
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมไทยโขลกหยาบ 10 กลีบ",
+          "is_optional": 0,
+          "substitute_note": "ใช้กระเทียมจีนสับหยาบ 4–5 กลีบแทนได้"
+        },
+        {
+          "id": 12,
+          "slug": "chili",
+          "name_th": "พริกขี้หนู / พริกชี้ฟ้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/chili.png",
+          "is_pantry_staple": 0,
+          "amount_text": "พริกขี้หนูแดงโขลก 8–10 เม็ด",
+          "is_optional": 0,
+          "substitute_note": "ปรับลดจำนวนพริกตามความเผ็ดที่ชอบ"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 36,
+          "slug": "oyster_sauce",
+          "name_th": "น้ำมันหอย / ซีอิ๊ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oyster_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันหอย 1½ ช้อนโต๊ะ และซีอิ๊วขาว 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืช 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทราย 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 28,
+          "slug": "egg",
+          "name_th": "ไข่ไก่ / ไข่เป็ด / ไข่เค็ม",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/egg.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ไข่ดาวทอดกรอบ 1–2 ฟอง (สำหรับโปะหน้า)",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ก็ได้ หรือใช้ไข่ต้มยางมะตูมเสิร์ฟคู่แทนได้"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "slug": "khao-pad-kai",
+      "title_th": "ข้าวผัดไข่",
+      "title_en": "Thai Egg Fried Rice",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · ข้าวผัดไข่หอมกลิ่นกระทะ เม็ดข้าวร่วนเคลือบไข่สีทอง โรยต้นหอมซอย เสิร์ฟคู่แตงกวาและมะนาวสดบีบเพิ่มความสดชื่น",
+      "image_url": "./assets/images/recipes/khao-pad-kai.jpg",
+      "prep_minutes": 10,
+      "calories": 380,
+      "spice_level": "none",
+      "appliance": "pan",
+      "servings": 2,
+      "steps": [
+        "ใช้ข้าวสวยหุงเรียงเม็ดหรือข้าวเย็นแช่ตู้เย็น 2 ถ้วย บี้เม็ดข้าวให้ร่วนไม่จับเป็นก้อน",
+        "ตั้งกระทะใส่น้ำมันพืช 2 ช้อนโต๊ะไฟกลาง เจียวกระเทียมสับ 1 ช้อนโต๊ะพอหอม แล้วตอกไข่ไก่ 2 ฟองลงยีให้กระจาย",
+        "พอไข่เริ่มเซ็ตตัว ใส่ข้าวสวยลงผัดด้วยไฟแรง คั่วให้เม็ดข้าวร่วนเคลือบไข่ทั่วกัน",
+        "ปรุงรสด้วยซีอิ๊วขาว 1 ช้อนโต๊ะ น้ำมันหอย 1 ช้อนชา น้ำปลา 1 ช้อนชา และน้ำตาลทราย 1 ช้อนชา ผัดจนข้าวหอมกลิ่นกระทะ",
+        "ใส่ต้นหอมซอย 2 ต้นคลุกเร็วๆ ปิดไฟ ตักใส่จานเสิร์ฟคู่แตงกวาหั่นแว่น มะนาวซีก และพริกน้ำปลา"
+      ],
+      "ingredients": [
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมสับหยาบ 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": "ใช้หอมแดงซอยเจียวแทนได้หากไม่มีกระเทียม"
+        },
+        {
+          "id": 19,
+          "slug": "spring_onion",
+          "name_th": "ต้นหอม / ผักชี",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/spring_onion.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ต้นหอมซอย 2 ต้น",
+          "is_optional": 0,
+          "substitute_note": "ใช้ผักชีซอยหรือหอมหัวใหญ่หั่นเต๋าแทนได้"
+        },
+        {
+          "id": 28,
+          "slug": "egg",
+          "name_th": "ไข่ไก่ / ไข่เป็ด / ไข่เค็ม",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/egg.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ไข่ไก่ 2 ฟอง",
+          "is_optional": 0,
+          "substitute_note": "ใช้ไข่เป็ดแทนได้จะให้สีไข่เหลืองเข้มสวย"
+        },
+        {
+          "id": 31,
+          "slug": "cooked_rice",
+          "name_th": "ข้าวสวย",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/cooked_rice.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ข้าวสวยเย็น 2 ถ้วย",
+          "is_optional": 0,
+          "substitute_note": "ใช้ข้าวกล้องหุงสุกหรือข้าวสวยผึ่งลมให้แห้งแทนได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 36,
+          "slug": "oyster_sauce",
+          "name_th": "น้ำมันหอย / ซีอิ๊ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oyster_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "ซีอิ๊วขาว 1 ช้อนโต๊ะ และน้ำมันหอย 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืช 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทราย 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 14,
+          "slug": "lime",
+          "name_th": "มะนาว",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/lime.png",
+          "is_pantry_staple": 0,
+          "amount_text": "มะนาวหั่นซีก 1–2 ซีก (สำหรับบีบ)",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ก็ได้ หรือใช้พริกน้ำส้มแทนได้"
+        },
+        {
+          "id": 23,
+          "slug": "cucumber",
+          "name_th": "แตงกวา",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/cucumber.png",
+          "is_pantry_staple": 0,
+          "amount_text": "แตงกวาหั่นแว่น 1 ลูก (สำหรับเคียง)",
+          "is_optional": 1,
+          "substitute_note": "ใช้มะเขือเทศหรือต้นหอมสดกินแนมแทนได้"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "slug": "khao-pad-moo-kai",
+      "title_th": "ข้าวผัดหมู / ไก่",
+      "title_en": "Thai Fried Rice with Pork or Chicken",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · ข้าวผัดสูตรร้านตามสั่งใส่เนื้อหมูหรือไก่ ไข่ไก่ หอมหัวใหญ่ และมะเขือเทศ ผัดไฟแรงจนเม็ดข้าวร่วนหอม เสิร์ฟพร้อมแตงกวาและมะนาว",
+      "image_url": "./assets/images/recipes/khao-pad-moo-kai.jpg",
+      "prep_minutes": 12,
+      "calories": 460,
+      "spice_level": "none",
+      "appliance": "pan",
+      "servings": 2,
+      "steps": [
+        "หั่นเนื้อหมูหรือเนื้อไก่ 150 กรัมเป็นชิ้นพอคำ หั่นหอมหัวใหญ่ 1/2 หัวและมะเขือเทศ 1 ลูกเตรียมไว้",
+        "ตั้งกระทะใส่น้ำมันพืช 2 ช้อนโต๊ะไฟกลาง เจียวกระเทียมสับ 1 ช้อนโต๊ะจนหอม ใส่เนื้อหมูหรือไก่ลงผัดจนสุก",
+        "กันเนื้อไว้ข้างกระทะ ตอกไข่ไก่ 2 ฟองลงยีพอเกือบสุก แล้วใส่ข้าวสวยเย็น 2 ถ้วยกับหอมหัวใหญ่ลงผัดด้วยไฟแรง",
+        "ปรุงรสด้วยซีอิ๊วขาว 1 ช้อนโต๊ะ น้ำมันหอย 1 ช้อนโต๊ะ น้ำปลา 1 ช้อนชา และน้ำตาลทราย 1 ช้อนชา ผัดคั่วให้เม็ดข้าวร่วนแห้งหอม",
+        "ใส่มะเขือเทศและต้นหอมซอยผัดคลุกเร็วๆ ปิดไฟ ตักใส่จานโรยพริกไทยป่น เสิร์ฟคู่แตงกวาและมะนาวซีก"
+      ],
+      "ingredients": [
+        {
+          "id": 1,
+          "slug": "minced_pork",
+          "name_th": "หมูสับ / เนื้อหมู",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/minced_pork.png",
+          "is_pantry_staple": 0,
+          "amount_text": "เนื้อหมูหั่นชิ้นบาง (หรือเนื้อไก่) 150 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้เนื้อไก่ กุ้งสด กุนเชียง หรือไส้กรอกแทนได้"
+        },
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมสับ 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": "ใช้หอมแดงสับแทนได้หากไม่มีกระเทียม"
+        },
+        {
+          "id": 16,
+          "slug": "tomato",
+          "name_th": "มะเขือเทศ",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/tomato.png",
+          "is_pantry_staple": 0,
+          "amount_text": "มะเขือเทศหั่นเสี้ยว 1 ลูก",
+          "is_optional": 0,
+          "substitute_note": "ใช้มะเขือเทศราชินีหรือแครอทหั่นเต๋าแทนได้"
+        },
+        {
+          "id": 18,
+          "slug": "onion",
+          "name_th": "หอมหัวใหญ่",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/onion.png",
+          "is_pantry_staple": 0,
+          "amount_text": "หอมหัวใหญ่หั่นเต๋า 1/2 หัว",
+          "is_optional": 0,
+          "substitute_note": "ใช้หอมแดงหรือคะน้าหั่นชิ้นแทนได้"
+        },
+        {
+          "id": 19,
+          "slug": "spring_onion",
+          "name_th": "ต้นหอม / ผักชี",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/spring_onion.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ต้นหอมซอย 2 ต้น",
+          "is_optional": 0,
+          "substitute_note": "ใช้ผักชีซอยแทนได้"
+        },
+        {
+          "id": 28,
+          "slug": "egg",
+          "name_th": "ไข่ไก่ / ไข่เป็ด / ไข่เค็ม",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/egg.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ไข่ไก่ 2 ฟอง",
+          "is_optional": 0,
+          "substitute_note": "ใช้ไข่เป็ดแทนได้ หรือลดเหลือ 1 ฟองตามชอบ"
+        },
+        {
+          "id": 31,
+          "slug": "cooked_rice",
+          "name_th": "ข้าวสวย",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/cooked_rice.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ข้าวสวยเย็น 2 ถ้วย",
+          "is_optional": 0,
+          "substitute_note": "ใช้ข้าวสวยผึ่งเย็นหรือข้าวกล้องหุงร่วนแทนได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 36,
+          "slug": "oyster_sauce",
+          "name_th": "น้ำมันหอย / ซีอิ๊ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oyster_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันหอย 1 ช้อนโต๊ะ และซีอิ๊วขาว 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืช 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทราย 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 14,
+          "slug": "lime",
+          "name_th": "มะนาว",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/lime.png",
+          "is_pantry_staple": 0,
+          "amount_text": "มะนาวหั่นซีก 1–2 ซีก (สำหรับบีบ)",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ก็ได้ หรือใช้พริกน้ำปลาบีบมะนาวแทน"
+        },
+        {
+          "id": 23,
+          "slug": "cucumber",
+          "name_th": "แตงกวา",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/cucumber.png",
+          "is_pantry_staple": 0,
+          "amount_text": "แตงกวาหั่นแว่น 1 ลูก (สำหรับเคียง)",
+          "is_optional": 1,
+          "substitute_note": "ใช้ผักกาดหอมหรือต้นหอมสดเคียงแทนได้"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "slug": "tom-yum-kung",
+      "title_th": "ต้มยำกุ้งน้ำใส / น้ำข้น",
+      "title_en": "Spicy Shrimp Soup (Tom Yum Kung)",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับปานกลาง · ซุปต้มยำกุ้งรสแซ่บหอมสมุนไพรข่าตะไคร้ใบมะกรูดและเห็ดฟาง ทำได้ทั้งสูตรน้ำใสหรือเติมน้ำพริกเผากับนมสดทำน้ำข้นหอมมัน",
+      "image_url": "./assets/images/recipes/tom-yum-kung.jpg",
+      "prep_minutes": 15,
+      "calories": 220,
+      "spice_level": "hot",
+      "appliance": "pot",
+      "servings": 2,
+      "steps": [
+        "ล้างกุ้งสด 200 กรัม แกะเปลือกผ่าหลังดึงเส้นดำออก (เก็บหัวกุ้งไว้ต้มน้ำซุปให้หวานหอมได้) และผ่าครึ่งเห็ดฟาง",
+        "ต้มน้ำเปล่า 3 ถ้วยให้เดือด ใส่ข่าหั่นแว่น 5 แว่น ตะไคร้บุบหั่นท่อน 2 ต้น หอมแดงบุบ 3 หัว และใบมะกรูดฉีก 4 ใบ ต้มจนหอมสมุนไพร",
+        "ใส่เห็ดฟาง 100 กรัมลงต้มพอสุก ตามด้วยกุ้งสด (หากทำน้ำข้นให้เติมน้ำพริกเผา 1½ ช้อนโต๊ะและนมสดหรือนมข้นจืด 1/3 ถ้วยในขั้นตอนนี้)",
+        "พอกุ้งสุกเปลี่ยนสีส้มเด้ง ปิดไฟทันทีเพื่อไม่ให้กุ้งเหนียวและไม่ให้น้ำมะนาวขม",
+        "ปรุงรสด้วยน้ำปลา 2 ช้อนโต๊ะ น้ำมะนาว 2½ ช้อนโต๊ะ พริกขี้หนูบุบ 6–8 เม็ด และน้ำตาลทราย 1/2 ช้อนชา โรยต้นหอมผักชีพร้อมเสิร์ฟร้อนๆ"
+      ],
+      "ingredients": [
+        {
+          "id": 5,
+          "slug": "shrimp",
+          "name_th": "กุ้งสด",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/shrimp.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กุ้งสดแกะเปลือกผ่าหลัง 200 กรัม (8–10 ตัว)",
+          "is_optional": 0,
+          "substitute_note": "ใช้เนื้อปลา ปลาหมึก หรือเนื้อไก่แทนได้"
+        },
+        {
+          "id": 12,
+          "slug": "chili",
+          "name_th": "พริกขี้หนู / พริกชี้ฟ้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/chili.png",
+          "is_pantry_staple": 0,
+          "amount_text": "พริกขี้หนูสวนบุบ 6–8 เม็ด",
+          "is_optional": 0,
+          "substitute_note": "ใช้พริกแห้งทอดหรือพริกชี้ฟ้าแดงแทนได้ ปรับตามเผ็ดที่ชอบ"
+        },
+        {
+          "id": 14,
+          "slug": "lime",
+          "name_th": "มะนาว",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/lime.png",
+          "is_pantry_staple": 0,
+          "amount_text": "น้ำมะนาวสด 2½ ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": "ใช้มะนาวแป้นสดจะหอมที่สุด หรือใช้น้ำมะขามเปียกช่วยเพิ่มเปรี้ยว"
+        },
+        {
+          "id": 15,
+          "slug": "shallot",
+          "name_th": "หอมแดง",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/shallot.png",
+          "is_pantry_staple": 0,
+          "amount_text": "หอมแดงบุบ 3 หัว",
+          "is_optional": 0,
+          "substitute_note": "ใช้หอมแขกหรือหอมหัวใหญ่ผ่าเสี้ยวแทนได้"
+        },
+        {
+          "id": 17,
+          "slug": "mushroom",
+          "name_th": "เห็ดฟาง",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/mushroom.png",
+          "is_pantry_staple": 0,
+          "amount_text": "เห็ดฟางผ่าครึ่ง 100 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้เห็ดนางฟ้า เห็ดชิเมจิ หรือเห็ดออรินจิแทนได้"
+        },
+        {
+          "id": 27,
+          "slug": "kaffir_lime",
+          "name_th": "ใบมะกรูด",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/kaffir_lime.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ใบมะกรูดฉีก 4–5 ใบ",
+          "is_optional": 0,
+          "substitute_note": "ใช้ผิวส้มซ่าหรือเพิ่มตะไคร้แทนหากไม่มีใบมะกรูด"
+        },
+        {
+          "id": 39,
+          "slug": "lemongrass",
+          "name_th": "ข่า / ตะไคร้",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/lemongrass.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ตะไคร้บุบ 2 ต้น และข่าหั่นแว่น 5 แว่น",
+          "is_optional": 0,
+          "substitute_note": "ใช้เครื่องต้มยำชุดสำเร็จรูปแทนได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทรายหรือน้ำตาลปี๊บ 1/2 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 19,
+          "slug": "spring_onion",
+          "name_th": "ต้นหอม / ผักชี",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/spring_onion.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ผักชีฝรั่งและต้นหอมผักชีหั่นท่อน 2 ช้อนโต๊ะ",
+          "is_optional": 1,
+          "substitute_note": "ใช้ใบโหระพาหรือผักชีอย่างเดียวโรยหน้าแทนได้"
+        },
+        {
+          "id": 40,
+          "slug": "chili_paste",
+          "name_th": "น้ำพริกเผา / กะปิ",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/chili_paste.png",
+          "is_pantry_staple": 0,
+          "amount_text": "น้ำพริกเผา 1½ ช้อนโต๊ะ (สำหรับทำสูตรน้ำข้น)",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ได้หากต้องการทำสูตรต้มยำน้ำใส"
+        },
+        {
+          "id": 48,
+          "slug": "milk",
+          "name_th": "นมสด",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/milk.png",
+          "is_pantry_staple": 0,
+          "amount_text": "นมสดรสจืดหรือนมข้นจืด 1/3 ถ้วย (สำหรับทำน้ำข้น)",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ได้สำหรับสูตรน้ำใส หรือใช้กะทิแทนได้"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "slug": "pad-see-ew-moo",
+      "title_th": "ผัดซีอิ๊วหมู",
+      "title_en": "Stir-Fried Flat Noodles with Pork in Soy Sauce",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · เส้นใหญ่ผัดซีอิ๊วดำไฟแรงหอมกลิ่นกระทะ ใส่เนื้อหมูนุ่ม ยอดคะน้ากรอบ และไข่ไก่คั่วหอม ปรุงรสเค็มหวานกลมกล่อม",
+      "image_url": "./assets/images/recipes/pad-see-ew-moo.jpg",
+      "prep_minutes": 12,
+      "calories": 510,
+      "spice_level": "none",
+      "appliance": "pan",
+      "servings": 2,
+      "steps": [
+        "คลี่เส้นใหญ่ 250 กรัมคลุกกับซีอิ๊วดำหวาน 1 ช้อนโต๊ะเตรียมไว้ หั่นเนื้อหมูเป็นชิ้นบาง และหั่นคะน้าแยกก้านกับใบ",
+        "ตั้งกระทะใส่น้ำมันพืช 2 ช้อนโต๊ะไฟกลาง เจียวกระเทียมสับ 1 ช้อนโต๊ะจนหอม ใส่เนื้อหมู 150 กรัมลงผัดจนสุก",
+        "กันหมูไว้ข้างกระทะ ตอกไข่ไก่ 2 ฟองลงยีพอเริ่มสุกเป็นชิ้นสวย แล้วใส่เส้นใหญ่ที่คลุกซีอิ๊วดำลงผัดด้วยไฟแรง",
+        "ใส่ก้านคะน้าลงผัดตามด้วยใบคะน้า ปรุงรสด้วยน้ำมันหอย 1½ ช้อนโต๊ะ ซีอิ๊วขาว 1 ช้อนโต๊ะ น้ำปลา 1 ช้อนชา และน้ำตาลทราย 1½ ช้อนชา",
+        "ผัดคั่วด้วยไฟแรงให้เส้นหอมกลิ่นกระทะและผักสุกกรอบ ตักใส่จานโรยพริกไทยป่น เสิร์ฟคู่เครื่องปรุงพริกน้ำส้ม"
+      ],
+      "ingredients": [
+        {
+          "id": 1,
+          "slug": "minced_pork",
+          "name_th": "หมูสับ / เนื้อหมู",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/minced_pork.png",
+          "is_pantry_staple": 0,
+          "amount_text": "เนื้อหมูหั่นชิ้นบาง (หรือหมูหมัก) 150 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้เนื้อไก่ กุ้งสด ปลาหมึก หรือเต้าหู้แข็งแทนได้"
+        },
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมสับ 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": "ใช้กระเทียมทุบหยาบแทนได้"
+        },
+        {
+          "id": 13,
+          "slug": "kale",
+          "name_th": "คะน้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/kale.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ยอดคะน้าหั่นท่อน 150 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้กวางตุ้ง ผักบุ้ง หรือบรอกโคลีแทนได้"
+        },
+        {
+          "id": 28,
+          "slug": "egg",
+          "name_th": "ไข่ไก่ / ไข่เป็ด / ไข่เค็ม",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/egg.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ไข่ไก่ 2 ฟอง",
+          "is_optional": 0,
+          "substitute_note": "ใช้ไข่เป็ดแทนได้ หรือไม่ใส่หากต้องการสูตรไม่ใส่ไข่"
+        },
+        {
+          "id": 30,
+          "slug": "noodles",
+          "name_th": "เส้นใหญ่ / วุ้นเส้น / เส้นเล็ก",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/noodles.png",
+          "is_pantry_staple": 0,
+          "amount_text": "เส้นใหญ่คลี่แยกเส้น 250 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้เส้นหมี่ขาว เส้นเล็ก หรือวุ้นเส้นแทนได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 36,
+          "slug": "oyster_sauce",
+          "name_th": "น้ำมันหอย / ซีอิ๊ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oyster_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันหอย 1½ ช้อนโต๊ะ ซีอิ๊วขาว 1 ช้อนโต๊ะ และซีอิ๊วดำ 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืช 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทราย 1½ ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "slug": "rad-na-moo",
+      "title_th": "ราดหน้าหมู",
+      "title_en": "Flat Noodles in Savory Pork Gravy (Rad Na)",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับปานกลาง · เส้นใหญ่คั่วซีอิ๊วดำหอมกระทะ ราดน้ำซอสหมูหมักนุ่มข้นกำลังดี ใส่ยอดคะน้าและแครอทหวานกรอบ ซดร้อนคล่องคอ",
+      "image_url": "./assets/images/recipes/rad-na-moo.jpg",
+      "prep_minutes": 15,
+      "calories": 450,
+      "spice_level": "none",
+      "appliance": "pan",
+      "servings": 2,
+      "steps": [
+        "หมักเนื้อหมูหั่นบาง 150 กรัมกับซีอิ๊วขาว 1 ช้อนชา น้ำมันหอย 1 ช้อนชา น้ำตาล 1/2 ช้อนชา และแป้งมัน 1 ช้อนชา พักไว้ 10 นาที",
+        "ตั้งกระทะน้ำมัน 1 ช้อนโต๊ะไฟแรง คั่วเส้นใหญ่ 250 กรัมกับซีอิ๊วดำ 1 ช้อนโต๊ะจนเส้นนุ่มหอมกลิ่นกระทะ ตักใส่จานพักไว้",
+        "ตั้งกระทะใส่น้ำมัน 1 ช้อนโต๊ะ เจียวกระเทียมสับ 1 ช้อนโต๊ะ (ใส่เต้าเจี้ยว 1 ช้อนโต๊ะหากมี) จนหอม ใส่หมูหมักลงผัดพอตึงแล้วเติมน้ำซุปหรือน้ำเปล่า 2½ ถ้วย",
+        "พอน้ำเดือด ใส่แครอทหั่นแว่นและยอดคะน้า ปรุงรสด้วยน้ำมันหอย 1½ ช้อนโต๊ะ ซีอิ๊วขาว 1½ ช้อนโต๊ะ และน้ำตาลทราย 1½ ช้อนชา",
+        "ค่อยๆ เทแป้งมันละลายน้ำ (แป้งมัน 2 ช้อนโต๊ะ + น้ำ 4 ช้อนโต๊ะ) คนจนน้ำราดหน้าข้นใสกำลังดี ตักราดบนเส้นใหญ่ โรยพริกไทยป่นเสิร์ฟร้อนๆ"
+      ],
+      "ingredients": [
+        {
+          "id": 1,
+          "slug": "minced_pork",
+          "name_th": "หมูสับ / เนื้อหมู",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/minced_pork.png",
+          "is_pantry_staple": 0,
+          "amount_text": "เนื้อหมูสันนอกหั่นชิ้นบาง 150 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้เนื้อไก่ กุ้งสด ปลาหมึก หรือเต้าหู้ทอดแทนได้"
+        },
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมสับ 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": "ใช้กระเทียมทุบหยาบแทนได้"
+        },
+        {
+          "id": 13,
+          "slug": "kale",
+          "name_th": "คะน้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/kale.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ยอดคะน้าปอกเปลือกหั่นท่อน 150 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้ผักกาดขาว กวางตุ้ง หรือข้าวโพดอ่อนแทนได้"
+        },
+        {
+          "id": 21,
+          "slug": "carrot",
+          "name_th": "แครอท",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/carrot.png",
+          "is_pantry_staple": 0,
+          "amount_text": "แครอทหั่นแว่นบาง 1/3 ถ้วย",
+          "is_optional": 0,
+          "substitute_note": "ใช้ข้าวโพดอ่อนหรือเห็ดฟางแทนได้"
+        },
+        {
+          "id": 30,
+          "slug": "noodles",
+          "name_th": "เส้นใหญ่ / วุ้นเส้น / เส้นเล็ก",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/noodles.png",
+          "is_pantry_staple": 0,
+          "amount_text": "เส้นใหญ่คลี่แยกเส้น 250 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้เส้นหมี่ขาว เส้นหมี่กรอบ หรือบะหมี่เหลืองทอดกรอบแทนได้"
+        },
+        {
+          "id": 36,
+          "slug": "oyster_sauce",
+          "name_th": "น้ำมันหอย / ซีอิ๊ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oyster_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันหอย 2 ช้อนโต๊ะ ซีอิ๊วขาว 2 ช้อนโต๊ะ และซีอิ๊วดำ 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืช 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทราย 2 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "slug": "kana-moo-krob",
+      "title_th": "คะน้าหมูกรอบ",
+      "title_en": "Stir-Fried Chinese Kale with Crispy Pork",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · ยอดคะน้าเขียวกรอบผัดไฟแรงกับหมูกรอบชิ้นโต พริกกระเทียมทุบ และซอสน้ำมันหอยรสกลมกล่อมสไตล์ร้านตามสั่ง",
+      "image_url": "./assets/images/recipes/kana-moo-krob.jpg",
+      "prep_minutes": 12,
+      "calories": 520,
+      "spice_level": "medium",
+      "appliance": "pan",
+      "servings": 2,
+      "steps": [
+        "หั่นหมูกรอบ 180 กรัมเป็นชิ้นพอคำ ปอกเปลือกก้านคะน้าแล้วหั่นแฉลบ วางรวมกับน้ำมันหอย ซีอิ๊วขาว น้ำปลา และน้ำตาลในชามเดียวกันเพื่อให้ผัดไว",
+        "ตั้งกระทะใส่น้ำมันพืช 2 ช้อนโต๊ะไฟกลาง เจียวกระเทียมทุบ 6 กลีบกับพริกขี้หนูทุบ 5–6 เม็ดจนหอม",
+        "เทคะน้าพร้อมซอสปรุงรสลงกระทะ เร่งเป็นไฟแรง เติมน้ำเปล่า 3 ช้อนโต๊ะ ผัดเร็วๆ ประมาณ 1 นาทีจนคะน้าสุกเขียวกรอบ",
+        "ใส่หมูกรอบลงคลุกเคล้าเร็วๆ แค่พอซอสเคลือบทั่ว (ไม่ผัดนานเพื่อให้หนังหมูยังกรอบ) ปิดไฟ ตักเสิร์ฟคู่ข้าวสวยร้อนๆ"
+      ],
+      "ingredients": [
+        {
+          "id": 2,
+          "slug": "pork_belly",
+          "name_th": "หมูสามชั้น / หมูกรอบ",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/pork_belly.png",
+          "is_pantry_staple": 0,
+          "amount_text": "หมูกรอบหั่นชิ้นพอคำ 180 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้หมูสามชั้นทอดกรอบหรือเบคอนกรอบแทนได้"
+        },
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมไทยทุบหยาบ 6 กลีบ",
+          "is_optional": 0,
+          "substitute_note": "ใช้กระเทียมจีนสับหยาบแทนได้"
+        },
+        {
+          "id": 12,
+          "slug": "chili",
+          "name_th": "พริกขี้หนู / พริกชี้ฟ้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/chili.png",
+          "is_pantry_staple": 0,
+          "amount_text": "พริกขี้หนูแดงทุบ 5–6 เม็ด",
+          "is_optional": 0,
+          "substitute_note": "ปรับลดจำนวนพริกหรือใช้พริกชี้ฟ้าหั่นแฉลบแทนได้"
+        },
+        {
+          "id": 13,
+          "slug": "kale",
+          "name_th": "คะน้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/kale.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ยอดคะน้าหั่นแฉลบ 200 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้แขนงคะน้า ผักบุ้ง หรือผักกวางตุ้งแทนได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 36,
+          "slug": "oyster_sauce",
+          "name_th": "น้ำมันหอย / ซีอิ๊ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oyster_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันหอย 2 ช้อนโต๊ะ และซีอิ๊วขาว 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืช 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทราย 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "slug": "larb-moo",
+      "title_th": "ลาบหมู",
+      "title_en": "Spicy Minced Pork Salad (Larb Moo)",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · ลาบหมูสับรวนสุกคลุกข้าวคั่วหอมๆ พริกป่น น้ำมะนาวสด หอมแดงซอย และต้นหอมผักชี แซ่บกลมกล่อมสไตล์อีสาน",
+      "image_url": "./assets/images/recipes/larb-moo.jpg",
+      "prep_minutes": 12,
+      "calories": 290,
+      "spice_level": "medium",
+      "appliance": "pot",
+      "servings": 2,
+      "steps": [
+        "ใส่น้ำเปล่า 3–4 ช้อนโต๊ะลงหม้อตั้งไฟกลาง พอน้ำเดือดใส่หมูสับ 250 กรัมลงรวนคนให้กระจายจนหมูสุกทั่ว (เก็บน้ำรวนหมูไว้เล็กน้อยให้ลาบชุ่มฉ่ำ) แล้วปิดไฟ",
+        "ปล่อยให้หมูรวนคลายร้อนเล็กน้อย ปรุงรสด้วยน้ำปลา 2 ช้อนโต๊ะ น้ำมะนาวสด 2½ ช้อนโต๊ะ น้ำตาลทราย 1/2 ช้อนชา และพริกป่น 1–1½ ช้อนชา คนให้เข้ากัน",
+        "ใส่ข้าวคั่ว 1½ ช้อนโต๊ะ หอมแดงซอย 4 หัว และต้นหอมผักชีฝรั่งซอย คลุกเคล้าเบาๆ ให้ข้าวคั่วเคลือบทั่วหมูสับ",
+        "ชิมรสเปรี้ยวเค็มเผ็ดหอมข้าวคั่ว ตักใส่จานโรยใบสะระแหน่ เสิร์ฟคู่ผักสดและข้าวเหนียวร้อนๆ"
+      ],
+      "ingredients": [
+        {
+          "id": 1,
+          "slug": "minced_pork",
+          "name_th": "หมูสับ / เนื้อหมู",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/minced_pork.png",
+          "is_pantry_staple": 0,
+          "amount_text": "หมูสับ 250 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้ไก่สับ เนื้อวัวสับ หรือเต้าหู้ขาวบดรวนแทนได้"
+        },
+        {
+          "id": 12,
+          "slug": "chili",
+          "name_th": "พริกขี้หนู / พริกชี้ฟ้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/chili.png",
+          "is_pantry_staple": 0,
+          "amount_text": "พริกป่น 1–1½ ช้อนชา (และพริกทอดโรยหน้า)",
+          "is_optional": 0,
+          "substitute_note": "ปรับเพิ่มลดพริกป่นตามระดับความเผ็ดที่ชอบ"
+        },
+        {
+          "id": 14,
+          "slug": "lime",
+          "name_th": "มะนาว",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/lime.png",
+          "is_pantry_staple": 0,
+          "amount_text": "น้ำมะนาวสด 2½ ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": "ใช้มะนาวสดคั้นจะหอมแซ่บที่สุด"
+        },
+        {
+          "id": 15,
+          "slug": "shallot",
+          "name_th": "หอมแดง",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/shallot.png",
+          "is_pantry_staple": 0,
+          "amount_text": "หอมแดงซอยบาง 4 หัว",
+          "is_optional": 0,
+          "substitute_note": "ใช้หอมแขกซอยบางแทนได้"
+        },
+        {
+          "id": 19,
+          "slug": "spring_onion",
+          "name_th": "ต้นหอม / ผักชี",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/spring_onion.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ต้นหอม ผักชีฝรั่งซอย 3 ช้อนโต๊ะ และใบสะระแหน่",
+          "is_optional": 0,
+          "substitute_note": "ใช้ต้นหอมกับผักชีไทยแทนได้หากไม่มีผักชีฝรั่ง"
+        },
+        {
+          "id": 42,
+          "slug": "peanut",
+          "name_th": "ถั่วลิสงคั่ว / ข้าวคั่ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/peanut.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ข้าวคั่วป่นหอม 1½ ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": "คั่วข้าวสารเหนียวหรือข้าวสารเจ้าจนเหลืองแล้วโขลกเองได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทราย 1/2 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "slug": "gaeng-jued-tofu-moo-sab",
+      "title_th": "แกงจืดเต้าหู้หมูสับ",
+      "title_en": "Clear Soup with Egg Tofu & Minced Pork",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · แกงจืดน้ำใสซดคล่องคอ หมูสับปั้นก้อนนุ่ม เต้าหู้ไข่เนียนเด้ง ผักกาดขาวหรือกะหล่ำปลี และแครอทหวานธรรมชาติ",
+      "image_url": "./assets/images/recipes/gaeng-jued-tofu-moo-sab.jpg",
+      "prep_minutes": 15,
+      "calories": 210,
+      "spice_level": "none",
+      "appliance": "pot",
+      "servings": 2,
+      "steps": [
+        "หมักหมูสับ 150 กรัมกับกระเทียมสับ 1 ช้อนชา ซีอิ๊วขาว 1 ช้อนชา และพริกไทยป่น 1/4 ช้อนชา นวดพอเหนียวแล้วปั้นเป็นก้อนพอคำ",
+        "ต้มน้ำเปล่า 3½ ถ้วยกับกระเทียมทุบ 3 กลีบจนเดือด ใส่แครอทหั่นแว่น 1/3 ถ้วยและค่อยๆ หย่อนหมูสับปั้นก้อนลงไป ช้อนฟองออกให้น้ำซุปใส",
+        "พอหมูสุกลอย ปรุงรสด้วยซีอิ๊วขาว 1½ ช้อนโต๊ะและน้ำปลา 1/2 ช้อนโต๊ะ ใส่กะหล่ำปลีหรือผักกาดขาวหั่นชิ้น 1½ ถ้วยต้มพอนุ่ม",
+        "ใส่เต้าหู้ไข่หั่นแว่น 1 หลอด ต้มต่อด้วยไฟเบาอีก 1–2 นาทีระวังอย่าคนแรงจนเต้าหู้แตก ปิดไฟ โรยต้นหอมผักชีและพริกไทยป่นพร้อมเสิร์ฟ"
+      ],
+      "ingredients": [
+        {
+          "id": 1,
+          "slug": "minced_pork",
+          "name_th": "หมูสับ / เนื้อหมู",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/minced_pork.png",
+          "is_pantry_staple": 0,
+          "amount_text": "หมูสับ 150 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้ไก่สับหรือลูกชิ้นปลาแทนได้"
+        },
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมทุบ 3 กลีบ และกระเทียมสับ 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": "ใช้สามเกลอหรือรากผักชีเพิ่มความหอมน้ำซุปแทนได้"
+        },
+        {
+          "id": 19,
+          "slug": "spring_onion",
+          "name_th": "ต้นหอม / ผักชี",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/spring_onion.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ต้นหอมผักชีหั่นท่อน 2 ต้น",
+          "is_optional": 0,
+          "substitute_note": "ใช้ขึ้นฉ่ายหั่นท่อนแทนได้"
+        },
+        {
+          "id": 21,
+          "slug": "carrot",
+          "name_th": "แครอท",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/carrot.png",
+          "is_pantry_staple": 0,
+          "amount_text": "แครอทหั่นแว่น 1/3 ถ้วย",
+          "is_optional": 0,
+          "substitute_note": "ใช้หัวไชเท้าหรือข้าวโพดอ่อนแทนได้"
+        },
+        {
+          "id": 22,
+          "slug": "cabbage",
+          "name_th": "กะหล่ำปลี / ผักกาดดอง",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/cabbage.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กะหล่ำปลีหรือผักกาดขาวหั่นชิ้น 1½ ถ้วย",
+          "is_optional": 0,
+          "substitute_note": "ใช้ใบตำลึง ผักกาดหอม หรือสาหร่ายวากาเมะแทนได้"
+        },
+        {
+          "id": 29,
+          "slug": "tofu",
+          "name_th": "เต้าหู้",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/tofu.png",
+          "is_pantry_staple": 0,
+          "amount_text": "เต้าหู้ไข่หั่นแว่น 1 หลอด",
+          "is_optional": 0,
+          "substitute_note": "ใช้เต้าหู้ขาวอ่อนหรือเต้าหู้คินุแทนได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1/2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 36,
+          "slug": "oyster_sauce",
+          "name_th": "น้ำมันหอย / ซีอิ๊ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oyster_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "ซีอิ๊วขาว 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "slug": "kai-dao",
+      "title_th": "ไข่ดาว",
+      "title_en": "Thai Crispy Fried Egg",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · ไข่ดาวกรอบนอกไข่แดงเยิ้มสไตล์ไทย ทอดน้ำมันร้อนจัดขอบฟูเหลืองกรอบใน 5 นาที กินคู่ข้าวสวยและพริกน้ำปลา",
+      "image_url": "./assets/images/recipes/kai-dao.jpg",
+      "prep_minutes": 5,
+      "calories": 180,
+      "spice_level": "none",
+      "appliance": "pan",
+      "servings": 1,
+      "steps": [
+        "ตอกไข่ไก่ 1 ฟองใส่ถ้วยเล็กเตรียมไว้เพื่อให้ลงกระทะง่ายและไข่แดงไม่แตก",
+        "ตั้งกระทะใส่น้ำมันพืช 3–4 ช้อนโต๊ะด้วยไฟกลางค่อนข้างแรง รอจนน้ำมันร้อนจัด",
+        "เทไข่ลงกระทะอย่างนุ่มนวล ทอดจนขอบไข่ขาวฟูเหลืองกรอบ ตักน้ำมันร้อนวักราดบนไข่ขาวเบาๆ ตามระดับความสุกไข่แดงที่ชอบ",
+        "ช้อนขึ้นพักสะเด็ดน้ำมัน จัดใส่จานเสิร์ฟร้อนๆ คู่ข้าวสวย ซอสปรุงรส หรือพริกน้ำปลา"
+      ],
+      "ingredients": [
+        {
+          "id": 28,
+          "slug": "egg",
+          "name_th": "ไข่ไก่ / ไข่เป็ด / ไข่เค็ม",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/egg.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ไข่ไก่สด 1–2 ฟอง",
+          "is_optional": 0,
+          "substitute_note": "ใช้ไข่เป็ดแทนได้จะให้ไข่แดงสีส้มมันเยิ้มสวย"
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืชสำหรับทอด 3–4 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 12,
+          "slug": "chili",
+          "name_th": "พริกขี้หนู / พริกชี้ฟ้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/chili.png",
+          "is_pantry_staple": 0,
+          "amount_text": "พริกขี้หนูซอย 2–3 เม็ด (สำหรับทำพริกน้ำปลา)",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ก็ได้ หรือใช้ซอสพริก/ซอสแม็กกี้แทนได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1 ช้อนชา (สำหรับเหยาะหรือทำพริกน้ำปลา)",
+          "is_optional": 1,
+          "substitute_note": null
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "slug": "kai-jiao-plain",
+      "title_th": "ไข่เจียวเปล่า",
+      "title_en": "Classic Thai Fluffy Omelet",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · ไข่เจียวเปล่าทอดฟูกรอบนอกนุ่มใน หอมกลิ่นน้ำปลาชั้นดี ทำง่ายที่สุดใน 5 นาที อร่อยคู่ข้าวสวยร้อนๆ",
+      "image_url": "./assets/images/recipes/kai-jiao-plain.jpg",
+      "prep_minutes": 5,
+      "calories": 260,
+      "spice_level": "none",
+      "appliance": "pan",
+      "servings": 1,
+      "steps": [
+        "ตอกไข่ไก่ 2 ฟองใส่ชาม ปรุงรสด้วยน้ำปลา 1 ช้อนชา (ใส่ต้นหอมซอยตามชอบ) แล้วตีให้ขึ้นฟองละเอียด",
+        "ตั้งกระทะใส่น้ำมันพืช 4–5 ช้อนโต๊ะด้วยไฟแรงจนน้ำมันร้อนจัดมีควันบางๆ",
+        "เทไข่ลงกระทะจากมุมสูงเล็กน้อยเพื่อให้ขอบฟูกรอบ ลดเป็นไฟกลางทอดจนด้านล่างเหลืองทอง",
+        "พลิกกลับด้านทอดต่ออีกประมาณ 30–45 วินาทีจนสุกเหลืองทั่ว ตักขึ้นซับน้ำมัน เสิร์ฟร้อนคู่ข้าวสวยและซอสพริกหรือซอสมะเขือเทศ"
+      ],
+      "ingredients": [
+        {
+          "id": 28,
+          "slug": "egg",
+          "name_th": "ไข่ไก่ / ไข่เป็ด / ไข่เค็ม",
+          "category_slug": "egg_tofu",
+          "icon_path": "assets/icons-3d/egg.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ไข่ไก่ 2 ฟอง",
+          "is_optional": 0,
+          "substitute_note": "ใช้ไข่เป็ดผสมไข่ไก่จะช่วยให้ไข่เจียวฟูกรอบหอมยิ่งขึ้น"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืชสำหรับทอด 4–5 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 19,
+          "slug": "spring_onion",
+          "name_th": "ต้นหอม / ผักชี",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/spring_onion.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ต้นหอมซอย 1 ช้อนโต๊ะ",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ก็ได้ หรือใช้หอมแดงซอย/ชะอมแทนได้"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "slug": "moo-tod-kratiem",
+      "title_th": "หมูทอดกระเทียมพริกไทย",
+      "title_en": "Garlic Pepper Fried Pork",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · เนื้อหมูหมักสามเกลอกระเทียมพริกไทยทอดจนเหลืองหอม โรยกระเทียมเจียวกรุบกรอบ อร่อยคู่ข้าวสวยหรือข้าวเหนียวร้อนๆ",
+      "image_url": "./assets/images/recipes/moo-tod-kratiem.jpg",
+      "prep_minutes": 12,
+      "calories": 430,
+      "spice_level": "none",
+      "appliance": "pan",
+      "servings": 2,
+      "steps": [
+        "โขลกกระเทียมไทย 15 กลีบกับพริกไทยป่น 1 ช้อนชาพอหยาบ แบ่งครึ่งหนึ่งไว้เจียวโรยหน้า และอีกครึ่งนำมาหมักเนื้อหมูหั่นชิ้น 250 กรัม",
+        "เติมน้ำมันหอย 1 ช้อนโต๊ะ น้ำปลา 1/2 ช้อนโต๊ะ ซีอิ๊วขาว 1 ช้อนชา และน้ำตาลทราย 1/2 ช้อนชา ขยำคลุกให้ซึมเข้าเนื้อหมู พักไว้ 10 นาที",
+        "ตั้งกระทะใส่น้ำมันพืช 4 ช้อนโต๊ะไฟอ่อน เจียวกระเทียมที่แบ่งไว้จนเหลืองกรอบแล้วตักขึ้นพักไว้",
+        "เร่งเป็นไฟกลาง ใส่หมูหมักลงทอดในน้ำมันเดิมจนสุกเหลืองหอมและผิวนอกเกรียมเล็กน้อย ตักขึ้นสะเด็ดน้ำมัน",
+        "จัดใส่จาน โรยหน้าด้วยกระเทียมเจียวกรอบและผักชี เสิร์ฟคู่ข้าวสวยหรือข้าวเหนียวร้อนๆ และซอสพริก"
+      ],
+      "ingredients": [
+        {
+          "id": 1,
+          "slug": "minced_pork",
+          "name_th": "หมูสับ / เนื้อหมู",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/minced_pork.png",
+          "is_pantry_staple": 0,
+          "amount_text": "เนื้อหมูสันคอหรือสะโพกหั่นชิ้น 250 กรัม",
+          "is_optional": 0,
+          "substitute_note": "ใช้เนื้อสะโพกไก่ หมูสามชั้น หรือซี่โครงหมูแทนได้"
+        },
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมไทยโขลกหยาบ 15 กลีบ (แบ่งหมักและเจียว)",
+          "is_optional": 0,
+          "substitute_note": "ใช้กระเทียมจีนสับหยาบแทนได้"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1/2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 36,
+          "slug": "oyster_sauce",
+          "name_th": "น้ำมันหอย / ซีอิ๊ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oyster_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันหอย 1 ช้อนโต๊ะ และซีอิ๊วขาว 1 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 37,
+          "slug": "oil",
+          "name_th": "น้ำมันพืช",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/oil.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมันพืช 4 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลทราย 1/2 ช้อนชา",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 19,
+          "slug": "spring_onion",
+          "name_th": "ต้นหอม / ผักชี",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/spring_onion.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ผักชีสำหรับโรยหน้า 1 ต้น",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ก็ได้ หรือเสิร์ฟคู่แตงกวาหั่นแว่นแทน"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "slug": "som-tum-thai",
+      "title_th": "ส้มตำไทย",
+      "title_en": "Classic Thai Green Papaya Salad",
+      "description_th": "เมนูพื้นฐานประจำบ้าน · Batch 3 (ชุดเมนูคลาสสิกไทย) · ระดับง่าย · ส้มตำไทยครกคลาสสิกรสสามรสเปรี้ยวหวานเค็มเผ็ด มะละกอเส้นกรอบคลุกถั่วลิสงคั่ว มะเขือเทศ ถั่วฝักยาว และกุ้งแห้ง",
+      "image_url": "./assets/images/recipes/som-tum-thai.jpg",
+      "prep_minutes": 10,
+      "calories": 170,
+      "spice_level": "medium",
+      "appliance": "mortar",
+      "servings": 2,
+      "steps": [
+        "สับและฝานมะละกอดิบแช่เย็น 1½ ถ้วยเป็นเส้นกรอบ เตรียมถั่วฝักยาวหั่นท่อน มะเขือเทศผ่าครึ่ง และถั่วลิสงคั่ว",
+        "โขลกกระเทียมไทย 3 กลีบกับพริกขี้หนูแดง 4–5 เม็ดในครกพอแหลก ใส่ถั่วฝักยาว 2 ฝักบุบพอแตก",
+        "ปรุงรสด้วยน้ำตาลปี๊บ 1½ ช้อนโต๊ะ น้ำปลา 1½ ช้อนโต๊ะ น้ำมะขามเปียก 1 ช้อนโต๊ะ และน้ำมะนาวสด 2 ช้อนโต๊ะ บดคนจนน้ำตาลละลายเข้ากันดี",
+        "ใส่มะเขือเทศ 3–4 ลูก มะละกอเส้น ถั่วลิสงคั่ว 2 ช้อนโต๊ะ และกุ้งแห้งหรือกุ้งลวก ตำเบาๆ คลุกเคล้าให้น้ำส้มตำซึมทั่วเส้นมะละกอ",
+        "ชิมรสสามรสเปรี้ยวหวานเค็มเผ็ด ตักใส่จานโรยถั่วลิสงคั่วเพิ่ม เสิร์ฟคู่กะหล่ำปลีสด ถั่วฝักยาว และข้าวเหนียว"
+      ],
+      "ingredients": [
+        {
+          "id": 11,
+          "slug": "garlic",
+          "name_th": "กระเทียม",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/garlic.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กระเทียมไทย 3 กลีบ",
+          "is_optional": 0,
+          "substitute_note": "ใช้กระเทียมจีน 2 กลีบแทนได้"
+        },
+        {
+          "id": 12,
+          "slug": "chili",
+          "name_th": "พริกขี้หนู / พริกชี้ฟ้า",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/chili.png",
+          "is_pantry_staple": 0,
+          "amount_text": "พริกขี้หนูแดง 4–5 เม็ด",
+          "is_optional": 0,
+          "substitute_note": "ปรับลดจำนวนพริกตามระดับความเผ็ดที่ชอบ"
+        },
+        {
+          "id": 14,
+          "slug": "lime",
+          "name_th": "มะนาว",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/lime.png",
+          "is_pantry_staple": 0,
+          "amount_text": "น้ำมะนาวสด 2 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": "ใช้มะนาวสดคั้นจะหอมสดชื่นที่สุด"
+        },
+        {
+          "id": 16,
+          "slug": "tomato",
+          "name_th": "มะเขือเทศ",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/tomato.png",
+          "is_pantry_staple": 0,
+          "amount_text": "มะเขือเทศสีดาผ่าครึ่ง 3–4 ลูก",
+          "is_optional": 0,
+          "substitute_note": "ใช้มะเขือเทศราชินีหรือมะเขือเทศท้อหั่นเสี้ยวแทนได้"
+        },
+        {
+          "id": 20,
+          "slug": "long_bean",
+          "name_th": "ถั่วฝักยาว",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/long_bean.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ถั่วฝักยาวหั่นท่อน 2 ฝัก",
+          "is_optional": 0,
+          "substitute_note": "ใช้ถั่วแขกหรือข้าวโพดต้มแทนได้"
+        },
+        {
+          "id": 26,
+          "slug": "papaya",
+          "name_th": "มะละกอดิบ",
+          "category_slug": "veg",
+          "icon_path": "assets/icons-3d/papaya.png",
+          "is_pantry_staple": 0,
+          "amount_text": "มะละกอดิบสับเป็นเส้น 1½ ถ้วย",
+          "is_optional": 0,
+          "substitute_note": "ใช้แตงกวา แครอทขูดเส้น หรือมะม่วงดิบแทนได้"
+        },
+        {
+          "id": 42,
+          "slug": "peanut",
+          "name_th": "ถั่วลิสงคั่ว / ข้าวคั่ว",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/peanut.png",
+          "is_pantry_staple": 0,
+          "amount_text": "ถั่วลิสงคั่ว 2–3 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": "ใช้เม็ดมะม่วงหิมพานต์อบแทนได้หากแพ้ถั่วลิสง"
+        },
+        {
+          "id": 33,
+          "slug": "fish_sauce",
+          "name_th": "น้ำปลา",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/fish_sauce.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำปลา 1½ ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 38,
+          "slug": "palm_sugar",
+          "name_th": "น้ำตาลปี๊บ / น้ำตาล",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/palm_sugar.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำตาลปี๊บ 1½ ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 41,
+          "slug": "tamarind",
+          "name_th": "น้ำมะขามเปียก",
+          "category_slug": "pantry",
+          "icon_path": "assets/icons-3d/tamarind.png",
+          "is_pantry_staple": 1,
+          "amount_text": "น้ำมะขามเปียก 1 ช้อนโต๊ะ",
+          "is_optional": 0,
+          "substitute_note": null
+        },
+        {
+          "id": 5,
+          "slug": "shrimp",
+          "name_th": "กุ้งสด",
+          "category_slug": "meat",
+          "icon_path": "assets/icons-3d/shrimp.png",
+          "is_pantry_staple": 0,
+          "amount_text": "กุ้งแห้งแช่น้ำ 2 ช้อนโต๊ะ (หรือกุ้งสดลวก)",
+          "is_optional": 1,
+          "substitute_note": "ไม่ใส่ได้หากแพ้อาหารทะเล หรือใช้หมูยอลวกแทนได้"
+        }
+      ]
     }
   ]
 }
