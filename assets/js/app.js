@@ -196,11 +196,146 @@
     return `./${trimmed.replace(/^\.?\//, '')}`;
   }
 
+  const FALLBACK_RECIPE_IMG = './assets/branding/logo-app-thaifinder-192.png?v=3';
+  const RECIPE_IMG_ONERROR = `this.onerror=null;this.src='${FALLBACK_RECIPE_IMG}';this.classList.add('img-fallback');`;
+
   function normalizeRecipeImage(url) {
     if (!url || typeof url !== 'string' || !url.trim()) {
-      return './assets/icons-3d/minced_pork.png';
+      return FALLBACK_RECIPE_IMG;
     }
     return url.trim();
+  }
+
+  function renderRecipeImageTag(url, alt, loading = 'lazy') {
+    const src = normalizeRecipeImage(url);
+    const classAttr = src === FALLBACK_RECIPE_IMG ? ' class="img-fallback"' : '';
+    return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}"${classAttr} loading="${loading}" decoding="async" onerror="${RECIPE_IMG_ONERROR}" />`;
+  }
+
+  let toastTimer = null;
+
+  function showToast(message, duration = 2400) {
+    const text = String(message || '').trim();
+    if (!text) return;
+
+    let toast = $('#app-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'app-toast';
+      toast.className = 'app-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      toast.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = text;
+    toast.classList.remove('is-visible');
+    void toast.offsetWidth;
+    toast.classList.add('is-visible');
+
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+    }
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+      toastTimer = null;
+    }, duration);
+  }
+
+  async function copyTextToClipboard(text) {
+    const value = String(text ?? '');
+    if (!value) return false;
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch {
+        // Fallback to textarea + execCommand('copy')
+      }
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = value;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '-9999px';
+    textarea.style.left = '-9999px';
+    textarea.style.opacity = '0';
+    try {
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, value.length);
+      return Boolean(document.execCommand('copy'));
+    } catch {
+      return false;
+    } finally {
+      if (textarea.parentNode) {
+        textarea.parentNode.removeChild(textarea);
+      }
+    }
+  }
+
+  function buildIngredientsCopyText(recipe) {
+    const title = String(recipe?.title_th || recipe?.title_en || 'สูตรอาหารไทย').trim();
+    const baseServings = Math.max(1, Number(recipe?.servings) || 2);
+    const targetServings = Math.max(1, Number(state.currentServings) || baseServings);
+    const ingredients = Array.isArray(recipe?.ingredients) ? recipe.ingredients : [];
+
+    const lines = ingredients.map((ing) => {
+      const name = String(ing?.name_th || ing?.name_en || ing?.slug || '').trim();
+      const amount = scaleAmountText(ing?.amount_text || '', baseServings, targetServings);
+      return amount && amount !== '-' ? `- ${name} (${amount})` : `- ${name}`;
+    });
+
+    if (lines.length === 0) {
+      return `สูตร: ${title}\nวัตถุดิบ:\n- ยังไม่มีรายการวัตถุดิบ`;
+    }
+    return `สูตร: ${title}\nวัตถุดิบ:\n${lines.join('\n')}`;
+  }
+
+  async function handleCopyRecipeIngredients(recipe) {
+    if (!recipe) return;
+    const text = buildIngredientsCopyText(recipe);
+    const ok = await copyTextToClipboard(text);
+    if (ok) {
+      showToast('คัดลอกรายการวัตถุดิบแล้ว');
+    } else {
+      showToast('ไม่สามารถคัดลอกวัตถุดิบได้ในเบราว์เซอร์นี้');
+    }
+  }
+
+  async function handleShareRecipe(recipe) {
+    if (!recipe) return;
+    const title = String(recipe.title_th || recipe.title_en || 'ThaiFinder').trim();
+    const description = String(
+      recipe.description_th || recipe.title_en || 'สูตรอาหารไทยทำง่ายจากวัตถุดิบในตู้เย็น'
+    ).trim();
+    const url = typeof window !== 'undefined' && window.location ? window.location.href : '';
+    const summary = `${title} — ${description}`;
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, text: summary, url });
+        showToast('แชร์เมนูเรียบร้อยแล้ว');
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          return;
+        }
+        // Fallback to copying share summary when Web Share fails
+      }
+    }
+
+    const fallbackText = url ? `${summary}\n${url}` : summary;
+    const ok = await copyTextToClipboard(fallbackText);
+    if (ok) {
+      showToast('คัดลอกสรุปเมนูสำหรับแชร์แล้ว');
+    } else {
+      showToast('ไม่สามารถแชร์หรือคัดลอกข้อความได้ในเบราว์เซอร์นี้');
+    }
   }
 
   async function parseSafeJsonResponse(res) {
@@ -1237,7 +1372,7 @@
     slot.innerHTML = `
       <article class="hero-recipe-card" data-recipe-id="${featured.id}">
         <div class="hero-media">
-          <img src="${escapeHtml(normalizeRecipeImage(featured.image_url))}" alt="${escapeHtml(featured.title_th)}" loading="eager" decoding="async" />
+          ${renderRecipeImageTag(featured.image_url, featured.title_th, 'eager')}
           <div class="hero-top-bar">
             <span class="glass-match-pill">
               <span class="dot-live" aria-hidden="true"></span>
@@ -1324,7 +1459,7 @@
 
       card.innerHTML = `
         <div class="mini-media">
-          <img src="${escapeHtml(normalizeRecipeImage(recipe.image_url))}" alt="${escapeHtml(recipe.title_th)}" loading="lazy" decoding="async" />
+          ${renderRecipeImageTag(recipe.image_url, recipe.title_th, 'lazy')}
           <span class="glass-match-pill sm ${isNear ? '' : 'green'}">${escapeHtml(badgeLabel)}</span>
         </div>
         <div class="mini-body">
@@ -1537,7 +1672,7 @@
 
       card.innerHTML = `
         <div class="result-media">
-          <img src="${escapeHtml(normalizeRecipeImage(recipe.image_url))}" alt="${escapeHtml(recipe.title_th)}" loading="lazy" decoding="async" />
+          ${renderRecipeImageTag(recipe.image_url, recipe.title_th, 'lazy')}
           <div class="result-badges">
             <div class="result-badges-left">
               <span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
@@ -1728,7 +1863,7 @@
 
     container.innerHTML = `
       <div class="detail-hero">
-        <img src="${escapeHtml(normalizeRecipeImage(recipe.image_url))}" alt="${escapeHtml(recipe.title_th)}" loading="eager" decoding="async" />
+        ${renderRecipeImageTag(recipe.image_url, recipe.title_th, 'eager')}
         <div class="detail-topbar">
           <button type="button" id="btn-detail-back" class="detail-float-btn" aria-label="กลับ">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1765,6 +1900,36 @@
           <span class="stat-pill">🔥 ${Number(recipe.calories) || 0} kcal</span>
           <span class="stat-pill ${spicePillClass}">🌶 ${escapeHtml(spiceLabel)}</span>
           <span class="stat-pill">🍳 ${escapeHtml(applianceLabel)}</span>
+        </div>
+
+        <div class="detail-quick-actions" role="group" aria-label="เครื่องมือคัดลอกและแชร์สูตร">
+          <button
+            type="button"
+            class="detail-action-btn"
+            data-detail-action="copy-ingredients"
+            aria-label="คัดลอกรายการวัตถุดิบ"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>คัดลอกวัตถุดิบ</span>
+          </button>
+          <button
+            type="button"
+            class="detail-action-btn detail-action-btn-share"
+            data-detail-action="share-recipe"
+            aria-label="แชร์เมนูนี้"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>แชร์เมนู</span>
+          </button>
         </div>
 
         <div class="serving-row">
@@ -1860,7 +2025,7 @@
 
     card.innerHTML = `
       <div class="profile-recipe-thumb">
-        <img src="${escapeHtml(normalizeRecipeImage(recipe.image_url))}" alt="${escapeHtml(recipe.title_th)}" loading="lazy" decoding="async" />
+        ${renderRecipeImageTag(recipe.image_url, recipe.title_th, 'lazy')}
         <span class="glass-match-pill green">⏱ ${Number(recipe.prep_minutes) || 0} นาที</span>
       </div>
       <div class="profile-recipe-body">
@@ -2727,6 +2892,10 @@
           }
         } else if (action === 'log-cooked') {
           logCookedRecipe(state.currentDetail);
+        } else if (action === 'copy-ingredients') {
+          handleCopyRecipeIngredients(state.currentDetail);
+        } else if (action === 'share-recipe') {
+          handleShareRecipe(state.currentDetail);
         }
       });
     }

@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF8F4" />
   <title>Recipe-Thai-Finder-by-ingredient · วันนี้กินอะไรดี?</title>
+  <meta name="description" content="ThaiFinder (Recipe-Thai-Finder-by-ingredient) — ค้นหาสูตรอาหารไทย 73 เมนูจากวัตถุดิบที่มีในตู้เย็น พร้อมรองรับการกรองเครื่องครัวและภูมิแพ้" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ThaiFinder — ค้นหาสูตรอาหารไทยจากวัตถุดิบในตู้เย็น" />
+  <meta property="og:description" content="ThaiFinder (Recipe-Thai-Finder-by-ingredient) — ค้นหาสูตรอาหารไทย 73 เมนูจากวัตถุดิบที่มีในตู้เย็น พร้อมรองรับการกรองเครื่องครัวและภูมิแพ้" />
+  <meta property="og:url" content="https://aniwatchaywattana.github.io/Recipe-Thai-Finder-by-ingredient/" />
+  <meta property="og:image" content="https://aniwatchaywattana.github.io/Recipe-Thai-Finder-by-ingredient/assets/branding/logo-app-thaifinder.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ThaiFinder — ค้นหาสูตรอาหารไทยจากวัตถุดิบในตู้เย็น" />
+  <meta name="twitter:description" content="ThaiFinder (Recipe-Thai-Finder-by-ingredient) — ค้นหาสูตรอาหารไทย 73 เมนูจากวัตถุดิบที่มีในตู้เย็น พร้อมรองรับการกรองเครื่องครัวและภูมิแพ้" />
+  <meta name="twitter:image" content="https://aniwatchaywattana.github.io/Recipe-Thai-Finder-by-ingredient/assets/branding/logo-app-thaifinder.png" />
   <link rel="icon" type="image/png" href="./assets/branding/logo-app-thaifinder-192.png?v=3" />
   <link rel="apple-touch-icon" href="./assets/branding/logo-app-thaifinder-192.png?v=3" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -432,5 +442,12 @@
   </div>
 
   <script src="./assets/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -54,6 +54,7 @@
 Recipe-Thai-Finder-by-ingredient/
 ├── index.html                      # หน้าหลักของเว็บแอป (ครบทั้ง 5 หน้าจอ Mobile Lite)
 ├── manifest.webmanifest            # ค่าตั้งค่า PWA สำหรับเพิ่มลงหน้าจอมือถือ
+├── sw.js                           # Service Worker สำหรับแคชไฟล์หลัก PWA และรองรับใช้งานออฟไลน์
 ├── .htaccess                       # กฎความปลอดภัย Apache (บล็อก database/, config*, db.php, recipe_matcher.php)
 ├── .gitignore                      # กันไม่ให้ commit api/config.local.php และไฟล์ชั่วคราว
 ├── README.md                       # เอกสารคู่มือโปรเจกต์
@@ -94,6 +95,7 @@ Recipe-Thai-Finder-by-ingredient/
 - **XAMPP**: คัดลอกโฟลเดอร์โปรเจกต์ไปวางที่ `C:\xampp\htdocs\Recipe-Thai-Finder-by-ingredient` (หรือ `/Applications/XAMPP/htdocs/` บน macOS) แล้วเปิดบริการ **Apache** และ **MySQL**
 - **Laragon**: คัดลอกไปวางที่ `C:\laragon\www\Recipe-Thai-Finder-by-ingredient` แล้วกด **Start All**
 - **เซิร์ฟเวอร์ PHP + MySQL ของอาจารย์ / Hosting**: อัปโหลดไฟล์ทั้งหมดขึ้นโฟลเดอร์ `public_html/` หรือโฟลเดอร์ที่กำหนดผ่าน FTP/SFTP/Git
+- **ลดขนาดไฟล์อัปโหลด (Shared Hosting / มหาวิทยาลัย)**: เมื่อสร้างไฟล์ `.zip` สำหรับอัปโหลดขึ้นโฮสต์ร่วม PHP/MySQL ของมหาวิทยาลัย สามารถข้ามโฟลเดอร์ `figma/` และ `figma-lite/` ออกได้เพื่อลดขนาดแพ็กเกจให้เล็กลงมาก (ยกเว้นหากต้องการเก็บไฟล์ภาพสำรอง `./figma/assets/images/kaijiao.jpg` สำหรับสูตรที่ยังไม่มีภาพเฉพาะ หรือปล่อยให้หน้าเว็บแสดงภาพสำรองอัตโนมัติ)
 
 ### ขั้นตอนที่ 2: Import ฐานข้อมูลผ่าน phpMyAdmin (ตามลำดับ 2 ไฟล์)
 > **ปลอดภัยสำหรับโฮสต์มหาวิทยาลัย / cPanel (Shared Hosting):** ไฟล์ `database/schema.sql` และ `database/seed.sql` ได้คอมเมนต์คำสั่ง `CREATE DATABASE` และ `USE` ไว้เป็นค่าเริ่มต้น เพื่อไม่ให้เกิด Error `#1044 Access denied` บน phpMyAdmin แบบแชร์โฮสต์
