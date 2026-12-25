@@ -16,8 +16,14 @@
   ],
   "icons": [
     {
-      "src": "./assets/icons-3d/minced_pork.png",
-      "sizes": "128x128",
+      "src": "./assets/branding/logo-cat-chef-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/branding/logo-cat-chef.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }

@@ -226,17 +226,22 @@ img {
 }
 
 .brand-logo {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
   overflow: hidden;
   flex-shrink: 0;
-  box-shadow: 0 3px 8px rgba(46, 125, 82, 0.2);
+  background: var(--card);
+  border: 1px solid rgba(46, 125, 82, 0.14);
+  box-shadow: 0 3px 10px rgba(30, 36, 33, 0.10), 0 1px 3px rgba(46, 125, 82, 0.10);
 }
 
+.brand-logo-img,
 .brand-logo svg {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -509,7 +514,11 @@ img {
 
 .hero-media {
   position: relative;
-  height: 144px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: 185px;
+  max-height: 255px;
   background: linear-gradient(135deg, #2E7D52 0%, #1E4D34 100%);
   overflow: hidden;
 }
@@ -518,13 +527,15 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(30, 36, 33, 0.06) 0%, rgba(30, 36, 33, 0.22) 48%, rgba(30, 36, 33, 0.80) 100%);
+  background: linear-gradient(180deg, rgba(30, 36, 33, 0.05) 0%, rgba(30, 36, 33, 0.16) 50%, rgba(30, 36, 33, 0.78) 100%);
   pointer-events: none;
 }
 
@@ -801,7 +812,9 @@ img {
 
 .mini-media {
   position: relative;
-  height: 98px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
   background: var(--subtle);
   overflow: hidden;
 }
@@ -810,6 +823,8 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .mini-media .glass-match-pill {
@@ -1466,7 +1481,11 @@ img {
 
 .result-media {
   position: relative;
-  height: 104px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 180px;
+  max-height: 285px;
   background: var(--subtle);
   overflow: hidden;
 }
@@ -1475,13 +1494,15 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .result-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(30, 36, 33, 0.05) 0%, rgba(30, 36, 33, 0.45) 100%);
+  background: linear-gradient(180deg, rgba(30, 36, 33, 0.16) 0%, rgba(30, 36, 33, 0.04) 45%, rgba(30, 36, 33, 0.28) 100%);
   pointer-events: none;
 }
 
@@ -1627,7 +1648,10 @@ img {
 .detail-hero {
   position: relative;
   width: 100%;
-  height: 236px;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 220px;
+  max-height: 310px;
   background: linear-gradient(135deg, #2E7D52 0%, #1C4B32 100%);
   overflow: hidden;
 }
@@ -1636,6 +1660,8 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .detail-hero::before {
@@ -2230,8 +2256,9 @@ img {
 
 .profile-recipe-thumb {
   position: relative;
-  width: 92px;
-  height: 84px;
+  width: 88px;
+  height: 88px;
+  aspect-ratio: 1 / 1;
   border-radius: 12px;
   background: var(--subtle);
   overflow: hidden;
@@ -2242,6 +2269,8 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .profile-recipe-thumb .glass-match-pill {
