@@ -1,4 +1,4 @@
-const CACHE_NAME = 'thaifinder-pwa-v10';
+const CACHE_NAME = 'thaifinder-pwa-v11';
 
 const CORE_ASSETS = [
   './',
